@@ -19,8 +19,7 @@ import (
 	"github.com/xtls/xray-core/core/configpb"
 	. "github.com/xtls/xray-core/infra/conf"
 	"github.com/xtls/xray-core/proxy/vless"
-	"github.com/xtls/xray-core/proxy/vmess"
-	"github.com/xtls/xray-core/proxy/vmess/inbound"
+	vlessinbound "github.com/xtls/xray-core/proxy/vless/inbound"
 	"github.com/xtls/xray-core/transport/internet"
 	"github.com/xtls/xray-core/transport/internet/tls"
 	"github.com/xtls/xray-core/transport/internet/websocket"
@@ -58,12 +57,12 @@ func TestXrayConfig(t *testing.T) {
 						},
 						"security": "tls"
 					},
-					"protocol": "vmess",
+					"protocol": "vless",
 					"port": "443-500",
 					"settings": {
+						"decryption": "none",
 						"clients": [
 							{
-								"security": "aes-128-gcm",
 								"id": "0cdf8a45-303d-4fed-9780-29aa7f54175e"
 							}
 						]
@@ -138,15 +137,13 @@ func TestXrayConfig(t *testing.T) {
 								},
 							},
 						}),
-						ProxySettings: serial.ToTypedMessage(&inbound.Config{
-							User: []*protocol.User{
+						ProxySettings: serial.ToTypedMessage(&vlessinbound.Config{
+							Decryption: "none",
+							Users: []*protocol.User{
 								{
 									Level: 0,
-									Account: serial.ToTypedMessage(&vmess.Account{
+									Account: serial.ToTypedMessage(&vless.Account{
 										Id: "0cdf8a45-303d-4fed-9780-29aa7f54175e",
-										SecuritySettings: &protocol.SecurityConfig{
-											Type: protocol.SecurityType_AES128_GCM,
-										},
 									}),
 								},
 							},
@@ -288,7 +285,7 @@ func TestOutboundMultiplexConfig(t *testing.T) {
 		},
 		{name: "empty native with legacy enabled", legacy: `{"enabled":true}`, native: `{}`},
 	}
-	for _, protoName := range []string{"vless", "vmess"} {
+	for _, protoName := range []string{"vless"} {
 		for _, tc := range tests {
 			t.Run(protoName+"/"+tc.name, func(t *testing.T) {
 				settings := `"address":"127.0.0.1","port":443,"id":"d19768cb-2891-4c3c-b45d-863f8fd64b6d"`
@@ -351,7 +348,6 @@ func TestConfig_Override(t *testing.T) {
 				RouterConfig: &RouterConfig{},
 				DNSConfig:    &DNSConfig{},
 				Policy:       &PolicyConfig{},
-				API:          &APIConfig{},
 				Stats:        &StatsConfig{},
 				Reverse:      &legacyReverse,
 			},
@@ -361,7 +357,6 @@ func TestConfig_Override(t *testing.T) {
 				RouterConfig: &RouterConfig{},
 				DNSConfig:    &DNSConfig{},
 				Policy:       &PolicyConfig{},
-				API:          &APIConfig{},
 				Stats:        &StatsConfig{},
 				Reverse:      &legacyReverse,
 			},

@@ -3,14 +3,12 @@ package core
 import (
 	"context"
 
-	"github.com/xtls/xray-core/app/commander"
 	"github.com/xtls/xray-core/app/dispatcher"
 	"github.com/xtls/xray-core/app/dns"
 	"github.com/xtls/xray-core/app/dns/fakedns"
 	"github.com/xtls/xray-core/app/dns/localdns"
 	"github.com/xtls/xray-core/app/geodata"
 	"github.com/xtls/xray-core/app/log"
-	"github.com/xtls/xray-core/app/metrics"
 	"github.com/xtls/xray-core/app/observatory"
 	"github.com/xtls/xray-core/app/observatory/burst"
 	"github.com/xtls/xray-core/app/policy"
@@ -19,7 +17,6 @@ import (
 	"github.com/xtls/xray-core/app/proxyman/outbound"
 	"github.com/xtls/xray-core/app/router"
 	"github.com/xtls/xray-core/app/stats"
-	"github.com/xtls/xray-core/app/version"
 	"github.com/xtls/xray-core/common"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/platform"
@@ -66,7 +63,6 @@ func AddOutboundHandler(server *Instance, config *OutboundHandlerConfig) error {
 
 type appConfig struct {
 	log         *log.Config
-	version     *version.Config
 	policy      *policy.Config
 	stats       *stats.Config
 	inbound     *proxyman.InboundConfig
@@ -80,8 +76,6 @@ type appConfig struct {
 	burst       *burst.Config
 	preferBurst bool
 	geodata     *geodata.Config
-	commander   *commander.Config
-	metrics     *metrics.Config
 }
 
 func decodeApps(config *Config) (appConfig, error) {
@@ -99,8 +93,6 @@ func decodeApps(config *Config) (appConfig, error) {
 		switch cfg := cfg.(type) {
 		case *log.Config:
 			apps.log = cfg
-		case *version.Config:
-			apps.version = cfg
 		case *policy.Config:
 			apps.policy = cfg
 		case *stats.Config:
@@ -126,10 +118,6 @@ func decodeApps(config *Config) (appConfig, error) {
 			apps.burst = cfg
 		case *geodata.Config:
 			apps.geodata = cfg
-		case *commander.Config:
-			apps.commander = cfg
-		case *metrics.Config:
-			apps.metrics = cfg
 		default:
 			return apps, errors.New("unsupported app configuration: ", message.Type)
 		}
@@ -170,11 +158,6 @@ func initInstanceWithConfig(s *Instance, apps appConfig, config *Config) error {
 	s.AddInbound = func(c *InboundHandlerConfig) error { return AddInboundHandler(s, c) }
 	s.AddOutbound = func(c *OutboundHandlerConfig) error { return AddOutboundHandler(s, c) }
 	var err error
-	if apps.version != nil {
-		if _, err := version.New(ctx, apps.version); err != nil {
-			return err
-		}
-	}
 	if apps.log != nil {
 		s.Logger, err = log.New(ctx, apps.log)
 		if err != nil {
@@ -271,25 +254,6 @@ func initInstanceWithConfig(s *Instance, apps appConfig, config *Config) error {
 	}
 
 	s.AddComponents(s.Outbound)
-	if apps.commander != nil {
-		services := make([]commander.Service, 0, len(apps.commander.Service))
-		for _, message := range apps.commander.Service {
-			build, config, err := decodeConfig(message, CommandServices, "command service")
-			if err != nil {
-				return err
-			}
-			service, err := build(ctx, config)
-			if err != nil {
-				return err
-			}
-			services = append(services, service)
-		}
-		s.AddComponents(commander.New(ctx, apps.commander, services))
-	}
-	if apps.metrics != nil {
-		handler := metrics.NewMetricsHandler(ctx, apps.metrics, s.Outbound, s.Stats, s.Observatory)
-		s.AddComponents(handler)
-	}
 	s.AddComponents(observers...)
 	if apps.geodata != nil {
 		g, err := geodata.New(ctx, apps.geodata, s.Dispatcher)
