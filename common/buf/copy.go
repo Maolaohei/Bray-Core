@@ -9,10 +9,10 @@ import (
 	"github.com/xtls/xray-core/common/signal"
 )
 
-type dataHandler func(MultiBuffer)
-
 type copyHandler struct {
-	onData []dataHandler
+	timer       signal.ActivityUpdater
+	sizeCounter *SizeCounter
+	statCounter stats.Counter
 }
 
 // SizeCounter is for counting bytes copied by Copy().
@@ -26,29 +26,36 @@ type CopyOption func(*copyHandler)
 // UpdateActivity is a CopyOption to update activity on each data copy operation.
 func UpdateActivity(timer signal.ActivityUpdater) CopyOption {
 	return func(handler *copyHandler) {
-		handler.onData = append(handler.onData, func(MultiBuffer) {
-			timer.Update()
-		})
+		handler.timer = timer
 	}
 }
 
 // CountSize is a CopyOption that sums the total size of data copied into the given SizeCounter.
 func CountSize(sc *SizeCounter) CopyOption {
 	return func(handler *copyHandler) {
-		handler.onData = append(handler.onData, func(b MultiBuffer) {
-			sc.Size += int64(b.Len())
-		})
+		handler.sizeCounter = sc
 	}
 }
 
 // AddToStatCounter a CopyOption add to stat counter
 func AddToStatCounter(sc stats.Counter) CopyOption {
 	return func(handler *copyHandler) {
-		handler.onData = append(handler.onData, func(b MultiBuffer) {
-			if sc != nil {
-				sc.Add(int64(b.Len()))
-			}
-		})
+		handler.statCounter = sc
+	}
+}
+
+func (h *copyHandler) onData(buffer MultiBuffer) {
+	if h.timer != nil {
+		h.timer.Update()
+	}
+	if h.sizeCounter != nil || h.statCounter != nil {
+		n := int64(buffer.Len())
+		if h.sizeCounter != nil {
+			h.sizeCounter.Size += n
+		}
+		if h.statCounter != nil {
+			h.statCounter.Add(n)
+		}
 	}
 }
 
@@ -92,9 +99,7 @@ func copyInternal(reader Reader, writer Writer, handler *copyHandler) error {
 	for {
 		buffer, err := reader.ReadMultiBuffer()
 		if !buffer.IsEmpty() {
-			for _, handler := range handler.onData {
-				handler(buffer)
-			}
+			handler.onData(buffer)
 
 			if werr := writer.WriteMultiBuffer(buffer); werr != nil {
 				return writeError{werr}

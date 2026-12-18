@@ -7,7 +7,6 @@ import (
 	gotls "crypto/tls"
 	"encoding/base64"
 	"encoding/json"
-	"fmt"
 	"io"
 	"net/http"
 	"runtime"
@@ -256,7 +255,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		if dataPlacement == PlacementAuto || dataPlacement == PlacementHeader {
 			var headerPayloadChunks []string
 			for i := 0; true; i++ {
-				chunk := request.Header.Get(fmt.Sprintf("%s-%d", uplinkDataKey, i))
+				chunk := request.Header.Get(uplinkDataKey + "-" + strconv.Itoa(i))
 				if chunk == "" {
 					break
 				}
@@ -275,7 +274,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		if dataPlacement == PlacementAuto || dataPlacement == PlacementCookie {
 			var cookiePayloadChunks []string
 			for i := 0; true; i++ {
-				cookieName := fmt.Sprintf("%s_%d", uplinkDataKey, i)
+				cookieName := uplinkDataKey + "_" + strconv.Itoa(i)
 				if c, _ := request.Cookie(cookieName); c != nil {
 					cookiePayloadChunks = append(cookiePayloadChunks, c.Value)
 				} else {

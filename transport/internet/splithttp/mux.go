@@ -2,9 +2,8 @@ package splithttp
 
 import (
 	"context"
-	"crypto/rand"
 	"math"
-	"math/big"
+	mrand "math/rand/v2"
 	"sync/atomic"
 	"time"
 
@@ -151,8 +150,7 @@ func (m *XmuxManager) getXmuxClient(ctx context.Context, create bool) *XmuxClien
 		return m.newXmuxClient()
 	}
 
-	i, _ := rand.Int(rand.Reader, big.NewInt(int64(len(xmuxClients))))
-	xmuxClient := xmuxClients[i.Int64()]
+	xmuxClient := xmuxClients[mrand.IntN(len(xmuxClients))]
 	if xmuxClient.leftUsage > 0 {
 		xmuxClient.leftUsage -= 1
 	}

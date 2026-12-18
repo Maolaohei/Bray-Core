@@ -14,6 +14,7 @@ import (
 	"github.com/xtls/xray-core/common"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/geodata"
+	"github.com/xtls/xray-core/common/log"
 	"github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/session"
 	"github.com/xtls/xray-core/common/utils"
@@ -37,6 +38,12 @@ type DNS struct {
 	matcherInfos           []*DomainMatcherInfo
 	checkSystem            bool
 	script                 *scriptEngine
+
+	// Cached fallback order for the common case without domain rules.
+	defaultClientsOnce  sync.Once
+	defaultClients      []*Client
+	defaultClientNames  []string
+	defaultFallbackUsed bool
 }
 
 // DomainMatcherInfo contains information attached to index returned by Server.domainMatcher.
@@ -324,6 +331,43 @@ func (s *DNS) LookupIP(ctx context.Context, domain string, option dns.IPOption) 
 }
 
 func (s *DNS) sortClients(domain string) []*Client {
+	if s.domainMatcher == nil {
+		s.defaultClientsOnce.Do(func() {
+			clients := make([]*Client, 0, len(s.clients))
+			names := make([]string, 0, len(s.clients))
+			if !s.disableFallback {
+				for _, client := range s.clients {
+					if client.skipFallback {
+						continue
+					}
+					clients = append(clients, client)
+					names = append(names, client.Name())
+					if client.finalQuery {
+						break
+					}
+				}
+			}
+			if len(clients) == 0 && len(s.clients) > 0 {
+				clients = append(clients, s.clients[0])
+				names = append(names, s.clients[0].Name())
+				s.defaultFallbackUsed = true
+			}
+			s.defaultClients = clients
+			s.defaultClientNames = names
+		})
+		if len(s.defaultClients) == 0 {
+			errors.LogError(s.ctx, "no DNS clients available for domain ", domain, " and no default clients configured")
+			return s.defaultClients
+		}
+		if s.defaultFallbackUsed {
+			logDecision(s.ctx, domain, nil, nil)
+			errors.LogWarning(s.ctx, "domain ", domain, " will use the first DNS: ", s.defaultClientNames)
+		} else {
+			logDecision(s.ctx, domain, nil, s.defaultClientNames)
+		}
+		return s.defaultClients
+	}
+
 	clients := make([]*Client, 0, len(s.clients))
 	clientUsed := make([]bool, len(s.clients))
 	clientNames := make([]string, 0, len(s.clients))
@@ -387,6 +431,9 @@ func (s *DNS) sortClients(domain string) []*Client {
 }
 
 func logDecision(ctx context.Context, domain string, domainRules []string, clientNames []string) {
+	if log.GetSeverity() < log.Severity_Debug {
+		return
+	}
 	if len(domainRules) > 0 {
 		errors.LogDebug(ctx, "domain ", domain, " matches following rules: ", domainRules)
 	}

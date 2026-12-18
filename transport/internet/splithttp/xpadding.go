@@ -176,12 +176,11 @@ func ApplyPaddingToQuery(u *url.URL, key, value string) {
 	u.RawQuery = q.Encode()
 }
 
+var defaultXPaddingBytes = &RangeConfig{From: 100, To: 1000}
+
 func (c *Config) GetNormalizedXPaddingBytes() *RangeConfig {
 	if c.XPaddingBytes == nil || c.XPaddingBytes.To == 0 {
-		return &RangeConfig{
-			From: 100,
-			To:   1000,
-		}
+		return defaultXPaddingBytes
 	}
 
 	return c.XPaddingBytes

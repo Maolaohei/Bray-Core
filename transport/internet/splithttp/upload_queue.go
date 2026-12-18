@@ -75,6 +75,16 @@ func (h *uploadQueue) Read(b []byte) (int, error) {
 			if p.Reader != nil {
 				return p.Reader.Read(b)
 			}
+			if p.Seq == h.nextSeq {
+				n := copy(b, p.Payload)
+				if n < len(p.Payload) {
+					p.Payload = p.Payload[n:]
+					heap.Push(&h.heap, p)
+				} else {
+					h.nextSeq = p.Seq + 1
+				}
+				return n, nil
+			}
 			heap.Push(&h.heap, p)
 		case <-h.closed.Wait():
 			return 0, io.EOF

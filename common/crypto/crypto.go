@@ -3,7 +3,7 @@ package crypto // import "github.com/xtls/xray-core/common/crypto"
 
 import (
 	"crypto/rand"
-	"math/big"
+	"encoding/binary"
 
 	"github.com/xtls/xray-core/common"
 )
@@ -16,8 +16,18 @@ func RandBetween(from int64, to int64) int64 {
 	if d := to - from; d == 0 || d == 1 {
 		return from
 	}
-	bigInt, _ := rand.Int(rand.Reader, big.NewInt(to-from))
-	return from + bigInt.Int64()
+	n := uint64(to - from)
+	// Reject the 2^64 mod n values that would otherwise bias the modulo
+	// reduction, so every value in [from, to) is equally likely.
+	threshold := -n % n
+	var b [8]byte
+	for {
+		common.Must2(rand.Read(b[:]))
+		v := binary.LittleEndian.Uint64(b[:])
+		if v >= threshold {
+			return from + int64(v%n)
+		}
+	}
 }
 
 // [,]

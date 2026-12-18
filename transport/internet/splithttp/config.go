@@ -3,10 +3,10 @@ package splithttp
 import (
 	"bytes"
 	"encoding/base64"
-	"fmt"
 	"io"
 	"math/rand/v2"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"github.com/xtls/xray-core/common/buf"
@@ -70,7 +70,7 @@ func (c *Config) GetRequestHeaderWithPayload(payload []byte) http.Header {
 		chunkSize := min(int(c.GetNormalizedUplinkChunkSize().rand()), len(encodedData))
 		chunk := encodedData[:chunkSize]
 		encodedData = encodedData[chunkSize:]
-		headerKey := fmt.Sprintf("%s-%d", key, i)
+		headerKey := key + "-" + strconv.Itoa(i)
 		header.Set(headerKey, chunk)
 	}
 
@@ -87,7 +87,7 @@ func (c *Config) GetRequestCookiesWithPayload(payload []byte) []*http.Cookie {
 		chunkSize := min(int(c.GetNormalizedUplinkChunkSize().rand()), len(encodedData))
 		chunk := encodedData[:chunkSize]
 		encodedData = encodedData[chunkSize:]
-		cookieName := fmt.Sprintf("%s_%d", key, i)
+		cookieName := key + "_" + strconv.Itoa(i)
 		cookies = append(cookies, &http.Cookie{Name: cookieName, Value: chunk})
 	}
 
@@ -135,12 +135,17 @@ func (c *Config) GetNormalizedUplinkHTTPMethod() string {
 	return c.UplinkHTTPMethod
 }
 
+var (
+	defaultScMaxEachPostBytes   = &RangeConfig{From: 1000000, To: 1000000}
+	defaultScMinPostsIntervalMs = &RangeConfig{From: 30, To: 30}
+	defaultScStreamUpServerSecs = &RangeConfig{From: 20, To: 80}
+	defaultUplinkChunkCookie    = &RangeConfig{From: 2 * 1024, To: 3 * 1024}
+	defaultUplinkChunkHeader    = &RangeConfig{From: 3 * 1000, To: 4 * 1000}
+)
+
 func (c *Config) GetNormalizedScMaxEachPostBytes() *RangeConfig {
 	if c.ScMaxEachPostBytes == nil || c.ScMaxEachPostBytes.To == 0 {
-		return &RangeConfig{
-			From: 1000000,
-			To:   1000000,
-		}
+		return defaultScMaxEachPostBytes
 	}
 
 	return c.ScMaxEachPostBytes
@@ -148,10 +153,7 @@ func (c *Config) GetNormalizedScMaxEachPostBytes() *RangeConfig {
 
 func (c *Config) GetNormalizedScMinPostsIntervalMs() *RangeConfig {
 	if c.ScMinPostsIntervalMs == nil || c.ScMinPostsIntervalMs.To == 0 {
-		return &RangeConfig{
-			From: 30,
-			To:   30,
-		}
+		return defaultScMinPostsIntervalMs
 	}
 
 	return c.ScMinPostsIntervalMs
@@ -167,10 +169,7 @@ func (c *Config) GetNormalizedScMaxBufferedPosts() int {
 
 func (c *Config) GetNormalizedScStreamUpServerSecs() *RangeConfig {
 	if c.ScStreamUpServerSecs == nil || c.ScStreamUpServerSecs.To == 0 {
-		return &RangeConfig{
-			From: 20,
-			To:   80,
-		}
+		return defaultScStreamUpServerSecs
 	}
 
 	return c.ScStreamUpServerSecs
@@ -180,15 +179,9 @@ func (c *Config) GetNormalizedUplinkChunkSize() *RangeConfig {
 	if c.UplinkChunkSize == nil || c.UplinkChunkSize.To == 0 {
 		switch c.UplinkDataPlacement {
 		case PlacementCookie:
-			return &RangeConfig{
-				From: 2 * 1024, // 2 KiB
-				To:   3 * 1024, // 3 KiB
-			}
+			return defaultUplinkChunkCookie
 		case PlacementHeader:
-			return &RangeConfig{
-				From: 3 * 1000, // 3 KB
-				To:   4 * 1000, // 4 KB
-			}
+			return defaultUplinkChunkHeader
 		default:
 			return c.GetNormalizedScMaxEachPostBytes()
 		}

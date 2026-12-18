@@ -1,6 +1,7 @@
 package encoding
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"net"
@@ -14,17 +15,28 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
+var visionAddons = append([]byte{0x0a, byte(len(vless.XRV))}, []byte(vless.XRV)...)
+
 func EncodeHeaderAddons(buffer *buf.Buffer, addons *Addons) error {
 	switch addons.Flow {
 	case vless.XRV:
-		bytes, err := proto.Marshal(addons)
+		if len(addons.Seed) == 0 {
+			if err := buffer.WriteByte(byte(len(visionAddons))); err != nil {
+				return errors.New("failed to write addons protobuf length").Base(err)
+			}
+			if _, err := buffer.Write(visionAddons); err != nil {
+				return errors.New("failed to write addons protobuf value").Base(err)
+			}
+			return nil
+		}
+		encoded, err := proto.Marshal(addons)
 		if err != nil {
 			return errors.New("failed to marshal addons protobuf value").Base(err)
 		}
-		if err := buffer.WriteByte(byte(len(bytes))); err != nil {
+		if err := buffer.WriteByte(byte(len(encoded))); err != nil {
 			return errors.New("failed to write addons protobuf length").Base(err)
 		}
-		if _, err := buffer.Write(bytes); err != nil {
+		if _, err := buffer.Write(encoded); err != nil {
 			return errors.New("failed to write addons protobuf value").Base(err)
 		}
 	default:
@@ -49,8 +61,12 @@ func DecodeHeaderAddons(buffer *buf.Buffer, reader io.Reader) (*Addons, error) {
 			return nil, errors.New("failed to read addons protobuf value").Base(err)
 		}
 
-		if err := proto.Unmarshal(buffer.Bytes(), addons); err != nil {
-			return nil, errors.New("failed to unmarshal addons protobuf value").Base(err)
+		if length == int32(len(visionAddons)) && bytes.Equal(buffer.Bytes(), visionAddons) {
+			addons.Flow = vless.XRV
+		} else {
+			if err := proto.Unmarshal(buffer.Bytes(), addons); err != nil {
+				return nil, errors.New("failed to unmarshal addons protobuf value").Base(err)
+			}
 		}
 
 		// Verification.
@@ -95,27 +111,28 @@ type MultiLengthPacketWriter struct {
 }
 
 func (w *MultiLengthPacketWriter) WriteMultiBuffer(mb buf.MultiBuffer) error {
-	defer buf.ReleaseMulti(mb)
-	mb2Write := make(buf.MultiBuffer, 0, len(mb)+1)
+	mb2Write := make(buf.MultiBuffer, 0, len(mb)*2)
 	for _, b := range mb {
 		length := b.Len()
 		if length == 0 || length+2 > buf.Size {
+			b.Release()
 			continue
 		}
 		eb := buf.New()
 		if err := eb.WriteByte(byte(length >> 8)); err != nil {
 			eb.Release()
+			b.Release()
 			continue
 		}
 		if err := eb.WriteByte(byte(length)); err != nil {
 			eb.Release()
+			b.Release()
 			continue
 		}
-		if _, err := eb.Write(b.Bytes()); err != nil {
-			eb.Release()
-			continue
-		}
-		mb2Write = append(mb2Write, eb)
+		// Keep the payload in its original buffer instead of copying it into eb.
+		// buf.Writer keeps buffer order, so the length prefix and payload stay
+		// consecutive on the wire while saving one full copy per datagram.
+		mb2Write = append(mb2Write, eb, b)
 	}
 	if mb2Write.IsEmpty() {
 		return nil
