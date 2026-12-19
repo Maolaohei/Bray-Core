@@ -92,8 +92,23 @@ func executeRun(cmd *base.Command, args []string) {
 		os.Exit(0)
 	}
 
+	// Install the optional kernel-level ingress filter before opening the
+	// application listeners. Disabled/non-Linux builds return (nil, nil).
+	xdpHandle, xdpErr := startXDP()
+	if xdpErr != nil {
+		fmt.Println("Failed to start XDP:", xdpErr)
+		server.Close()
+		os.Exit(-1)
+	}
+	if xdpHandle != nil {
+		defer xdpHandle.Close()
+	}
+
 	if err := server.Start(); err != nil {
 		fmt.Println("Failed to start:", err)
+		if xdpHandle != nil {
+			_ = xdpHandle.Close()
+		}
 		os.Exit(-1)
 	}
 	defer server.Close()

@@ -11,6 +11,7 @@ Bray-Core 是面向 **VLESS + XHTTP** 场景精简和优化的 [Xray-core](https
 - **安全层完整**：TLS、REALITY、VLESS Encryption、`xtls-rprx-vision`。
 - **基础能力**：XUDP、mux、DNS、路由分流、TLS 工具命令。
 - **性能优化**：覆盖 XHTTP、VLESS 编解码、数据面复制与 DNS 排序热路径。
+- **内核防护（Linux，可选）**：eBPF/XDP 在网卡收包路径丢弃扫描包、非法 TCP flags 与异常 UDP，并支持每源 SYN 令牌桶限速；默认关闭，不影响非 Linux 构建。
 - **兼容 Xray 配置**：继续使用 Xray JSON 配置格式，VLESS 出站使用扁平 `settings` 字段（旧版嵌套 `vnext` 已移除）。
 
 ## 保留与移除范围
@@ -58,6 +59,36 @@ Bray-Core 是面向 **VLESS + XHTTP** 场景精简和优化的 [Xray-core](https
 - 移动模式启用快速失败超时（XHTTP `OpenStream` 8s、H2 `ReadIdleTimeout` 10s、HTTP/1.1 `ResponseHeaderTimeout` 10s、TCP KeepAlive 15s/5s/3）。
 - XHTTP `packet-up` 支持同 seq 最多 3 次重试及服务端 `uploadQueue` 去重。
 - 只有调用 `core.NotifyNetworkChanged()` 后才切换到移动模式；未调用时保持原默认，不影响桌面与服务端。接入方式与推荐配置见 [docs/mobile-stability-optimization.md](docs/mobile-stability-optimization.md)。
+
+## eBPF/XDP 内核防探测（Linux，可选）
+
+在配置顶层加 `xdp` 块即可启用。程序编译为 BPF ELF 并嵌入二进制，用纯 Go 的 `cilium/ebpf` 加载；不依赖用户态代理进程，不写 `xdp.enabled` 时完全不走这条路径。
+
+```json
+{
+  "inbounds": [{ "protocol": "vless", "port": 443, "settings": {} }],
+  "xdp": {
+    "enabled": true,
+    "interfaces": ["eth0"],
+    "udpPorts": [8443],
+    "synRateLimit": { "perSecond": 20, "burst": 200 },
+    "dropInvalidTCPFlags": true,
+    "udpFilter": true,
+    "exemptCIDRs": ["10.0.0.0/8"],
+    "statsInterval": 30,
+    "strict": false
+  }
+}
+```
+
+- `allowedPorts` 留空时自动从 `inbounds[].port` 收集（支持端口范围）；显式写 `allowedPorts` 则覆盖。
+- `synRateLimit` 仅对纯 SYN 生效，按源 IP（IPv4/IPv6 分开）使用令牌桶；`udpPorts` 可单独列出 UDP 端口，或为 `allowedPorts` 中的端口追加 UDP 白名单。
+- 仅保护命中端口集合的流量，其余全部 `XDP_PASS`；非 Linux 返回不支持，默认 fail-open，`strict: true` 才中止启动。
+- 需要 root 或 `CAP_BPF` + `CAP_NET_ADMIN`；先尝试 native XDP，驱动不支持自动回退 generic 模式。
+- 只做 L3/L4 ingress 过滤，不解密 TLS，也拦不住已占满带宽的流量；L7 探测仍由 REALITY/XHTTP 负责。
+- 已在 Debian 13 / Linux 6.12 / `virtio_net` 的真实 VPS 上验证 native driver mode 挂载、生产流量放行、非法报文丢弃与每源 SYN 限速。上线前请确认受保护端口在主机防火墙中同样放行，并为共享出口 NAT、反向代理或健康检查配置合适的限速与 `exemptCIDRs`。
+
+完整字段、BPF maps、构建命令与 Linux 实机验证结果见 [docs/xdp-kernel-defense.md](docs/xdp-kernel-defense.md)。
 
 ## 构建
 
@@ -147,6 +178,7 @@ transport/internet/splithttp/ XHTTP 传输
 transport/internet/           其他传输与 TLS/REALITY
 app/dns/                      DNS 服务
 app/router/                   路由分流
+app/xdp/                      eBPF/XDP 内核防探测与限速
 infra/conf/                   JSON 配置解析
 docs/                         裁剪记录与性能报告
 ```
@@ -155,7 +187,7 @@ docs/                         裁剪记录与性能报告
 
 ```powershell
 go test -count=1 ./common/buf ./common/crypto ./proxy/vless/encoding
-go test -count=1 ./infra/conf
+go test -count=1 ./app/xdp ./infra/conf ./main
 go test -count=1 ./testing/scenarios -run '^TestVless$'
 ```
 

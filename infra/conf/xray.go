@@ -10,6 +10,7 @@ import (
 	"github.com/xtls/xray-core/app/dispatcher"
 	"github.com/xtls/xray-core/app/proxyman"
 	"github.com/xtls/xray-core/app/stats"
+	"github.com/xtls/xray-core/app/xdp"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/geodata"
 	"github.com/xtls/xray-core/common/net"
@@ -31,15 +32,15 @@ var (
 	}, "protocol", "settings")
 
 	outboundConfigLoader = NewJSONConfigLoader(ConfigCreatorCache{
-		"block":       func() interface{} { return new(BlackholeConfig) },
-		"blackhole":   func() interface{} { return new(BlackholeConfig) },
-		"loopback":    func() interface{} { return new(LoopbackConfig) },
-		"direct":      func() interface{} { return new(FreedomConfig) },
-		"freedom":     func() interface{} { return new(FreedomConfig) },
-		"http":        func() interface{} { return new(HTTPClientConfig) },
-		"socks":       func() interface{} { return new(SocksClientConfig) },
-		"vless":       func() interface{} { return new(VLessOutboundConfig) },
-		"dns":         func() interface{} { return new(DNSOutboundConfig) },
+		"block":     func() interface{} { return new(BlackholeConfig) },
+		"blackhole": func() interface{} { return new(BlackholeConfig) },
+		"loopback":  func() interface{} { return new(LoopbackConfig) },
+		"direct":    func() interface{} { return new(FreedomConfig) },
+		"freedom":   func() interface{} { return new(FreedomConfig) },
+		"http":      func() interface{} { return new(HTTPClientConfig) },
+		"socks":     func() interface{} { return new(SocksClientConfig) },
+		"vless":     func() interface{} { return new(VLessOutboundConfig) },
+		"dns":       func() interface{} { return new(DNSOutboundConfig) },
 	}, "protocol", "settings")
 )
 
@@ -367,6 +368,9 @@ type Config struct {
 	Observatory      *ObservatoryConfig      `json:"observatory"`
 	BurstObservatory *BurstObservatoryConfig `json:"burstObservatory"`
 	Geodata          *GeodataConfig          `json:"geodata"`
+	// XDP is an optional Bray-Core extension for Linux eBPF/XDP filtering.
+	// Stock Xray ignores unknown top-level fields, so old binaries keep working.
+	XDP *xdp.Config `json:"xdp"`
 }
 
 func (c *Config) findInboundTag(tag string) int {
@@ -437,6 +441,10 @@ func (c *Config) Override(o *Config, fn string) {
 
 	if o.Geodata != nil {
 		c.Geodata = o.Geodata
+	}
+
+	if o.XDP != nil {
+		c.XDP = o.XDP
 	}
 
 	// update the Inbound in slice if the only one in override config has same tag
