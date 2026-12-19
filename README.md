@@ -52,6 +52,13 @@ Bray-Core 是面向 **VLESS + XHTTP** 场景精简和优化的 [Xray-core](https
 
 完整基准、复现命令和稳定性说明见 [docs/performance-optimization-result.md](docs/performance-optimization-result.md)。
 
+## 移动端网络切换稳定性
+
+- 新增 `core.NotifyNetworkChanged()` 入口，供 Android `ConnectivityManager.NetworkCallback` / iOS `NWPathMonitor` 调用；收到通知后清空 XHTTP XMUX、DNS 缓存和 VLESS mux 连接池。
+- 移动模式启用快速失败超时（XHTTP `OpenStream` 8s、H2 `ReadIdleTimeout` 10s、HTTP/1.1 `ResponseHeaderTimeout` 10s、TCP KeepAlive 15s/5s/3）。
+- XHTTP `packet-up` 支持同 seq 最多 3 次重试及服务端 `uploadQueue` 去重。
+- 只有调用 `core.NotifyNetworkChanged()` 后才切换到移动模式；未调用时保持原默认，不影响桌面与服务端。接入方式与推荐配置见 [docs/mobile-stability-optimization.md](docs/mobile-stability-optimization.md)。
+
 ## 构建
 
 需要 Go 1.27 或更高版本（以 `go.mod` 为准）。

@@ -12,7 +12,9 @@ import (
 	"github.com/xtls/xray-core/app/outbound"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/net"
+	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/session"
+	"google.golang.org/protobuf/proto"
 )
 
 var (
@@ -118,15 +120,29 @@ func (d *DefaultSystemDialer) Dial(ctx context.Context, src net.Address, dest ne
 			Dest:       destAddr,
 		}, nil
 	}
-	// Chrome defaults
+	// Chrome defaults. After a host network change (mobile embeddings call
+	// core.NotifyNetworkChanged), use tighter values to detect a dead path in
+	// seconds. Explicit sockopt values below still override these.
 	keepAliveConfig := net.KeepAliveConfig{
 		Enable:   true,
 		Idle:     45 * time.Second,
 		Interval: 45 * time.Second,
 		Count:    -1,
 	}
+	if netmon.Epoch() > 0 {
+		keepAliveConfig.Idle = 15 * time.Second
+		keepAliveConfig.Interval = 5 * time.Second
+		keepAliveConfig.Count = 3
+	}
 	keepAlive := time.Duration(0)
 	if sockopt != nil {
+		if netmon.Epoch() > 0 && runtime.GOOS == "linux" && sockopt.TcpUserTimeout == 0 {
+			// Cap unacknowledged retransmission time so a dead mobile path
+			// fails in about 15 seconds instead of the kernel default.
+			sc := proto.Clone(sockopt).(*SocketConfig)
+			sc.TcpUserTimeout = 15000
+			sockopt = sc
+		}
 		if sockopt.TcpKeepAliveIdle*sockopt.TcpKeepAliveInterval < 0 {
 			return nil, errors.New("invalid TcpKeepAliveIdle or TcpKeepAliveInterval value: ", sockopt.TcpKeepAliveIdle, " ", sockopt.TcpKeepAliveInterval)
 		}

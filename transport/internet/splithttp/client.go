@@ -9,6 +9,7 @@ import (
 	"net/http/httptrace"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/apernet/quic-go/http3"
 	"github.com/xtls/xray-core/common"
@@ -16,6 +17,7 @@ import (
 	xctx "github.com/xtls/xray-core/common/ctx"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/net"
+	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/signal/done"
 )
 
@@ -29,6 +31,16 @@ type DialerClient interface {
 	// ctx, url, sessionId, seqStr, body, contentLength
 	PostPacket(context.Context, string, string, string, buf.MultiBuffer) error
 }
+
+type packetHTTPStatusError struct {
+	code int
+}
+
+func (e *packetHTTPStatusError) Error() string {
+	return fmt.Sprintf("bad status code: %d", e.code)
+}
+
+func (e *packetHTTPStatusError) StatusCode() int { return e.code }
 
 // implements splithttp.DialerClient in terms of direct network connections
 type DefaultDialerClient struct {
@@ -73,7 +85,8 @@ func (c *DefaultDialerClient) OpenStream(ctx context.Context, url string, sessio
 	}
 	c.transportConfig.FillStreamRequest(req, sessionId, "")
 
-	wrc = &WaitReadCloser{wait: done.New(), cancel: cancelReq}
+	waitReadCloser := &WaitReadCloser{wait: done.New(), cancel: cancelReq}
+	wrc = waitReadCloser
 	go func() {
 		resp, err := c.client.Do(req)
 		if err != nil {
@@ -83,7 +96,7 @@ func (c *DefaultDialerClient) OpenStream(ctx context.Context, url string, sessio
 			}
 			gotConn.Close()
 			common.Close(body)
-			wrc.Close()
+			waitReadCloser.Close()
 			return
 		}
 		if resp.StatusCode != 200 && !uploadOnly {
@@ -93,14 +106,29 @@ func (c *DefaultDialerClient) OpenStream(ctx context.Context, url string, sessio
 			io.Copy(io.Discard, resp.Body)
 			resp.Body.Close() // if it is called immediately, the upload will be interrupted also
 			common.Close(body)
-			wrc.Close()
+			waitReadCloser.Close()
 			return
 		}
-		wrc.(*WaitReadCloser).Set(resp.Body)
+		waitReadCloser.Set(resp.Body)
 	}()
 
-	<-gotConn.Wait()
-	return
+	if netmon.Epoch() == 0 {
+		<-gotConn.Wait()
+		return
+	}
+
+	timer := time.NewTimer(openStreamConnectionTimeout)
+	defer timer.Stop()
+	select {
+	case <-gotConn.Wait():
+		return
+	case <-timer.C:
+		c.closed.Store(true)
+		cancelReq()
+		waitReadCloser.Close()
+		errors.LogInfo(ctx, "xhttp: timed out waiting for connection")
+		return nil, nil, nil, errors.New("xhttp: timeout waiting for connection")
+	}
 }
 
 func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessionId string, seqStr string, payload buf.MultiBuffer) error {
@@ -124,7 +152,7 @@ func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessio
 		defer resp.Body.Close()
 
 		if resp.StatusCode != 200 {
-			return errors.New("bad status code:", resp.Status)
+			return &packetHTTPStatusError{code: resp.StatusCode}
 		}
 	} else {
 		// HTTP/1.1 upload connections are pooled across PostPacket calls (idle timeout TBD), so do not cancel connCtx on return.
@@ -165,12 +193,12 @@ func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessio
 					resp, err := http.ReadResponse(h1UploadConn.RespBufReader, req)
 					if err != nil {
 						c.closed.Store(true)
-						return fmt.Errorf("error while reading response: %s", err.Error())
+						return fmt.Errorf("error while reading response: %w", err)
 					}
 					io.Copy(io.Discard, resp.Body)
 					defer resp.Body.Close()
 					if resp.StatusCode != 200 {
-						return fmt.Errorf("got non-200 error response code: %d", resp.StatusCode)
+						return &packetHTTPStatusError{code: resp.StatusCode}
 					}
 				}
 			}

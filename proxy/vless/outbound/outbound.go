@@ -17,6 +17,7 @@ import (
 	xctx "github.com/xtls/xray-core/common/ctx"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/net"
+	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/protocol"
 	"github.com/xtls/xray-core/common/retry"
 	"github.com/xtls/xray-core/common/session"
@@ -45,6 +46,7 @@ type Handler struct {
 	ctx           context.Context
 	stop          context.CancelFunc
 	multiplex     *multiplex.Client
+	netmonCancel  func()
 
 	testpre  uint32
 	initpre  sync.Once
@@ -126,6 +128,7 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 			func(ctx context.Context) (context.Context, *buf.Link, error) {
 				return handler.process(ctx, nil, protocol.RequestCommandMux)
 			})
+		handler.netmonCancel = netmon.Subscribe(handler.multiplex.Reset)
 	}
 
 	return handler, nil
@@ -133,6 +136,10 @@ func New(ctx context.Context, config *Config) (*Handler, error) {
 
 // Close implements common.Closable.Close().
 func (h *Handler) Close() error {
+	if h.netmonCancel != nil {
+		h.netmonCancel()
+		h.netmonCancel = nil
+	}
 	h.stop()
 	if h.closeReverse != nil {
 		h.closeReverse()

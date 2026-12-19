@@ -6,6 +6,7 @@ package splithttp
 import (
 	"container/heap"
 	"io"
+	"sync"
 	"sync/atomic"
 
 	"github.com/xtls/xray-core/common/errors"
@@ -22,7 +23,9 @@ type uploadQueue struct {
 	reader        atomic.Pointer[httpServerConn]
 	pushedPackets chan Packet
 	heap          uploadHeap
-	nextSeq       uint64
+	nextSeq       atomic.Uint64
+	seen          map[uint64]struct{}
+	seenMu        sync.Mutex
 	maxPackets    int
 	closed        *done.Instance
 }
@@ -31,15 +34,44 @@ func NewUploadQueue(maxPackets int) *uploadQueue {
 	return &uploadQueue{
 		pushedPackets: make(chan Packet, maxPackets),
 		heap:          uploadHeap{},
-		nextSeq:       0,
+		seen:          make(map[uint64]struct{}),
 		closed:        done.New(),
 		maxPackets:    maxPackets,
 	}
 }
 
+// reserveSeq records a packet-up sequence number. It returns false for a
+// duplicate (a retried POST after a lost response) and for a sequence that has
+// already been consumed, both of which the caller should treat as success.
+func (h *uploadQueue) reserveSeq(seq uint64) bool {
+	if seq < h.nextSeq.Load() {
+		return false
+	}
+	h.seenMu.Lock()
+	defer h.seenMu.Unlock()
+	if seq < h.nextSeq.Load() {
+		return false
+	}
+	if _, ok := h.seen[seq]; ok {
+		return false
+	}
+	h.seen[seq] = struct{}{}
+	return true
+}
+
+func (h *uploadQueue) consumeSeq(seq uint64) {
+	h.nextSeq.Store(seq + 1)
+	h.seenMu.Lock()
+	delete(h.seen, seq)
+	h.seenMu.Unlock()
+}
+
 func (h *uploadQueue) Push(p Packet) error {
 	if h.reader.Load() != nil || (p.Reader != nil && !h.reader.CompareAndSwap(nil, p.Reader)) {
 		return errors.New("h.reader already exists")
+	}
+	if p.Reader == nil && !h.reserveSeq(p.Seq) {
+		return nil
 	}
 	select {
 	case h.pushedPackets <- p: // no panic
@@ -75,13 +107,13 @@ func (h *uploadQueue) Read(b []byte) (int, error) {
 			if p.Reader != nil {
 				return p.Reader.Read(b)
 			}
-			if p.Seq == h.nextSeq {
+			if p.Seq == h.nextSeq.Load() {
 				n := copy(b, p.Payload)
 				if n < len(p.Payload) {
 					p.Payload = p.Payload[n:]
 					heap.Push(&h.heap, p)
 				} else {
-					h.nextSeq = p.Seq + 1
+					h.consumeSeq(p.Seq)
 				}
 				return n, nil
 			}
@@ -95,7 +127,7 @@ func (h *uploadQueue) Read(b []byte) (int, error) {
 		packet := heap.Pop(&h.heap).(Packet)
 		n := 0
 
-		if packet.Seq == h.nextSeq {
+		if packet.Seq == h.nextSeq.Load() {
 			copy(b, packet.Payload)
 			n = min(len(b), len(packet.Payload))
 
@@ -104,14 +136,14 @@ func (h *uploadQueue) Read(b []byte) (int, error) {
 				packet.Payload = packet.Payload[n:]
 				heap.Push(&h.heap, packet)
 			} else {
-				h.nextSeq = packet.Seq + 1
+				h.consumeSeq(packet.Seq)
 			}
 
 			return n, nil
 		}
 
 		// misordered packet
-		if packet.Seq > h.nextSeq {
+		if packet.Seq > h.nextSeq.Load() {
 			if len(h.heap) > h.maxPackets {
 				// the "reassembly buffer" is too large, and we want to
 				// constrain memory usage somehow. let's tear down the

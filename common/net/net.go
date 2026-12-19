@@ -28,6 +28,12 @@ type localIPCacheEntry struct {
 
 var localIPCache = atomic.Pointer[localIPCacheEntry]{}
 
+// ClearLocalIPCache drops the cached result of net.InterfaceAddrs. Callers
+// should use it after a host network change (for example on mobile).
+func ClearLocalIPCache() {
+	localIPCache.Store(nil)
+}
+
 func IsLocal(ip net.IP) (bool, error) {
 	var addrs []net.Addr
 	if entry := localIPCache.Load(); entry == nil || time.Since(entry.lastUpdate) > time.Minute {

@@ -10,6 +10,7 @@ import (
 	dns_feature "github.com/xtls/xray-core/app/dns/types"
 	"github.com/xtls/xray-core/common"
 	"github.com/xtls/xray-core/common/errors"
+	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/signal/pubsub"
 	"github.com/xtls/xray-core/common/task"
 
@@ -38,6 +39,9 @@ type CacheController struct {
 	cacheCleanup  *task.Periodic
 	highWatermark int
 	requestGroup  singleflight.Group
+
+	generation   uint64
+	netmonCancel func()
 }
 
 func NewCacheController(name string, disableCache bool, serveStale bool, serveExpiredTTL uint32) *CacheController {
@@ -54,12 +58,28 @@ func NewCacheController(name string, disableCache bool, serveStale bool, serveEx
 		Interval: 300 * time.Second,
 		Execute:  c.CacheCleanup,
 	}
+	c.netmonCancel = netmon.Subscribe(c.Purge)
 	return c
 }
 
 // Close implements common.Closable.
 func (c *CacheController) Close() error {
+	if c.netmonCancel != nil {
+		c.netmonCancel()
+		c.netmonCancel = nil
+	}
 	return c.cacheCleanup.Close()
+}
+
+// Purge drops all cached DNS records. It is called on a host network change
+// so that answers learned on the previous network are not reused.
+func (c *CacheController) Purge() {
+	c.Lock()
+	c.generation++
+	c.ips = make(map[string]*record)
+	c.dirtyips = nil
+	c.highWatermark = 0
+	c.Unlock()
 }
 
 // CacheCleanup clears expired items from cache
@@ -196,6 +216,7 @@ func (c *CacheController) migrate() {
 
 	c.RLock()
 	dirtyips := c.dirtyips
+	generation := c.generation
 	c.RUnlock()
 
 	// double check to prevent upper call multiple cleanup tasks
@@ -210,25 +231,31 @@ func (c *CacheController) migrate() {
 		batch = append(batch, migrationEntry{domain, recD})
 
 		if len(batch) >= migrationBatchSize {
-			c.flush(batch)
+			c.flush(batch, generation)
 			batch = batch[:0]
 			runtime.Gosched()
 		}
 	}
 	if len(batch) > 0 {
-		c.flush(batch)
+		c.flush(batch, generation)
 	}
 
 	c.Lock()
-	c.dirtyips = nil
+	if c.generation == generation {
+		c.dirtyips = nil
+	}
 	c.Unlock()
 
 	errors.LogDebug(context.Background(), c.name, " cache migration completed")
 }
 
-func (c *CacheController) flush(batch []migrationEntry) {
+func (c *CacheController) flush(batch []migrationEntry, generation uint64) {
 	c.Lock()
 	defer c.Unlock()
+
+	if c.generation != generation {
+		return
+	}
 
 	for _, dirty := range batch {
 		if cur := c.ips[dirty.key]; cur != nil {

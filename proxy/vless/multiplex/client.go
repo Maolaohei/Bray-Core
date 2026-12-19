@@ -23,6 +23,20 @@ type Client struct {
 	udp    *Pool
 }
 
+// Reset closes every pooled multiplex worker so the next logical stream opens
+// a fresh physical connection. It is used after a host network change.
+func (c *Client) Reset() {
+	if c == nil {
+		return
+	}
+	if c.tcp != nil {
+		c.tcp.Reset()
+	}
+	if c.udp != nil {
+		c.udp.Reset()
+	}
+}
+
 func NewClient(ctx context.Context, config *vless.Multiplex, network string, open func(context.Context) (context.Context, *buf.Link, error)) *Client {
 	c := &Client{config: config}
 	pool := func(maxInnerConns, maxReuseTimes int32) *Pool {
@@ -110,6 +124,16 @@ type Pool struct {
 	workers  []*ClientWorker
 	strategy ClientStrategy
 	open     func(context.Context) (context.Context, *buf.Link, error)
+}
+
+func (p *Pool) Reset() {
+	p.access.Lock()
+	workers := p.workers
+	p.workers = nil
+	p.access.Unlock()
+	for _, worker := range workers {
+		_ = worker.Close()
+	}
 }
 
 // NewPool borrows ctx; open must return a context derived from its input context.

@@ -3,8 +3,10 @@ package splithttp
 import (
 	"context"
 	gotls "crypto/tls"
+	stderrors "errors"
 	"fmt"
 	"io"
+	stdnet "net"
 	"net/http"
 	"net/http/httptrace"
 	"net/url"
@@ -20,6 +22,7 @@ import (
 	"github.com/xtls/xray-core/common/buf"
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/net"
+	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/pipe"
 	"github.com/xtls/xray-core/common/signal/done"
 	"github.com/xtls/xray-core/transport/internet"
@@ -30,6 +33,17 @@ import (
 	"github.com/xtls/xray-core/transport/internet/stat"
 	"github.com/xtls/xray-core/transport/internet/tls"
 	"golang.org/x/net/http2"
+)
+
+const (
+	defaultH2ReadIdleTimeout          = 10 * time.Second
+	defaultHTTP1ResponseHeaderTimeout = 10 * time.Second
+	uploadPacketMaxAttempts           = 3
+)
+
+var (
+	openStreamConnectionTimeout = 8 * time.Second
+	uploadPacketRetryDelay      = 200 * time.Millisecond
 )
 
 type dialerConf struct {
@@ -44,17 +58,26 @@ type dialer struct {
 	mu     sync.Mutex
 	closed bool
 	xmux   map[dialerConf]*XmuxManager
+
+	netmonCancel func()
 }
 
 func NewDialer(ctx context.Context, streamSettings *internet.MemoryStreamConfig) (internet.Dialer, error) {
-	return &dialer{
+	d := &dialer{
 		ctx:      ctx,
 		settings: streamSettings,
 		xmux:     make(map[dialerConf]*XmuxManager),
-	}, nil
+	}
+	d.netmonCancel = netmon.Subscribe(d.resetXmux)
+	return d, nil
 }
 
 func (d *dialer) Close() error {
+	if d.netmonCancel != nil {
+		d.netmonCancel()
+		d.netmonCancel = nil
+	}
+
 	d.mu.Lock()
 	d.closed = true
 	managers := d.xmux
@@ -67,6 +90,26 @@ func (d *dialer) Close() error {
 
 	closeXmuxClients(clients)
 	return nil
+}
+
+// resetXmux drops all pooled XHTTP clients after a host network change.
+// Sockets created on the old network may be black-holed until their kernel
+// timeout; never hand them out for new streams.
+func (d *dialer) resetXmux() {
+	d.mu.Lock()
+	if d.closed {
+		d.mu.Unlock()
+		return
+	}
+	managers := d.xmux
+	d.xmux = make(map[dialerConf]*XmuxManager)
+	var clients []*XmuxClient
+	for _, m := range managers {
+		clients = append(clients, m.detachClients()...)
+	}
+	d.mu.Unlock()
+
+	closeXmuxClients(clients)
 }
 
 func (d *dialer) getHTTPClient(ctx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig) (DialerClient, *XmuxClient, error) {
@@ -250,6 +293,9 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 	} else if httpVersion == "2" {
 		if keepAlivePeriod == 0 {
 			keepAlivePeriod = net.ChromeH2KeepAlivePeriod
+			if netmon.Epoch() > 0 {
+				keepAlivePeriod = defaultH2ReadIdleTimeout
+			}
 		}
 		if keepAlivePeriod < 0 {
 			keepAlivePeriod = 0
@@ -266,10 +312,17 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 			return dialContext(ctxInner)
 		}
 
+		responseHeaderTimeout := time.Duration(0)
+		if netmon.Epoch() > 0 {
+			responseHeaderTimeout = defaultHTTP1ResponseHeaderTimeout
+		}
 		transport = &http.Transport{
 			DialTLSContext:  httpDialContext,
 			DialContext:     httpDialContext,
 			IdleConnTimeout: net.ConnIdleTimeout,
+			// Fail fast when a stale network path accepts a connection but
+			// never returns response headers (common after WiFi/cellular handover).
+			ResponseHeaderTimeout: responseHeaderTimeout,
 			// chunked transfer download with KeepAlives is buggy with
 			// http.Client and our custom dial context.
 			DisableKeepAlives: true,
@@ -511,6 +564,9 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 
 				seqStr := strconv.FormatInt(seq, 10)
 				seq += 1
+				payload := make([]byte, chunk.Len())
+				chunk.Copy(payload)
+				buf.ReleaseMulti(chunk)
 
 				if scMinPostsIntervalMs.From > 0 {
 					time.Sleep(time.Duration(scMinPostsIntervalMs.rand())*time.Millisecond - time.Since(lastWrite))
@@ -523,7 +579,6 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 					var err error
 					dynamicHTTPClient, dynamicXmuxClient, err = d.getHTTPClient(ctx, dest, streamSettings)
 					if err != nil {
-						buf.ReleaseMulti(chunk)
 						buf.ReleaseMulti(remainder)
 						errors.LogInfoInner(ctx, err, "failed to get upload client")
 						uploadPipeReader.Interrupt()
@@ -532,13 +587,7 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 				}
 
 				go func(hClient DialerClient) {
-					err := hClient.PostPacket(
-						ctx,
-						requestURL.String(),
-						sessionId,
-						seqStr,
-						chunk,
-					)
+					err := postPacketWithRetry(hClient, ctx, requestURL.String(), sessionId, seqStr, payload)
 					wroteRequest.Close()
 					if err != nil {
 						errors.LogInfoInner(ctx, err, "failed to send upload")
@@ -555,6 +604,56 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 	}()
 
 	return stat.Connection(&conn), nil
+}
+
+// postPacketWithRetry retries the same sequence number on the same dialer
+// client. XHTTP packet-up is idempotent at the server's upload queue, which
+// discards a sequence number it has already accepted. A dropped upload POST
+// during a network handover therefore heals without tearing down the whole
+// stream.
+func postPacketWithRetry(client DialerClient, ctx context.Context, url string, sessionId string, seqStr string, payload []byte) error {
+	var err error
+	for attempt := 0; attempt < uploadPacketMaxAttempts; attempt++ {
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return ctxErr
+		}
+		if attempt > 0 {
+			timer := time.NewTimer(uploadPacketRetryDelay * time.Duration(1<<(attempt-1)))
+			select {
+			case <-ctx.Done():
+				timer.Stop()
+				return ctx.Err()
+			case <-timer.C:
+			}
+		}
+		err = client.PostPacket(ctx, url, sessionId, seqStr, buf.MultiBuffer{buf.FromBytes(payload)})
+		if err == nil {
+			return nil
+		}
+		if !isRetryableUploadError(err) {
+			return err
+		}
+		errors.LogInfoInner(ctx, err, "failed to send upload, attempt ", attempt+1)
+	}
+	return err
+}
+
+func isRetryableUploadError(err error) bool {
+	if err == nil {
+		return false
+	}
+	if stderrors.Is(err, context.Canceled) || stderrors.Is(err, context.DeadlineExceeded) {
+		return false
+	}
+	var statusErr *packetHTTPStatusError
+	if stderrors.As(err, &statusErr) {
+		return statusErr.code == 408 || statusErr.code == 425 || statusErr.code == 429 || statusErr.code >= 500
+	}
+	var netErr stdnet.Error
+	if stderrors.As(err, &netErr) {
+		return true
+	}
+	return stderrors.Is(err, io.EOF) || stderrors.Is(err, io.ErrUnexpectedEOF)
 }
 
 // A wrapper around pipe that ensures the size limit is exactly honored.

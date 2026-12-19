@@ -11,6 +11,7 @@ import (
 	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/net/cnc"
+	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/protocol/udp"
 	"github.com/xtls/xray-core/common/signal/done"
 	xruntime "github.com/xtls/xray-core/core/runtime"
@@ -76,6 +77,18 @@ func DialUDP(ctx context.Context, v *Instance) (net.PacketConn, error) {
 		return nil, errors.New("routing.Dispatcher is not registered in Xray core")
 	}
 	return newUDPPacketConn(ctx, dispatcher), nil
+}
+
+// NotifyNetworkChanged tells the core that the host network has changed.
+// Mobile embeddings should call it from their platform network monitor
+// (for example Android ConnectivityManager.NetworkCallback) after the active
+// network changes. It resets cached dial state and DNS state so subsequent
+// connections do not reuse sockets bound to the previous network.
+//
+// xray:api:beta
+func NotifyNetworkChanged() {
+	net.ClearLocalIPCache()
+	netmon.Notify()
 }
 
 type udpPacketConn struct {
