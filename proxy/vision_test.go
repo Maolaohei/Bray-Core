@@ -133,3 +133,51 @@ func TestTlsRecordEnd(t *testing.T) {
 		}
 	}
 }
+
+func TestVisionWriterFlushesBufferedHeaderBeforeDirectCopy(t *testing.T) {
+	const header = "VLESS-HEADER:"
+	uuid := make([]byte, 16)
+	rand.Read(uuid)
+	state := NewTrafficState(uuid)
+	state.NumberOfPacketToFilter = 0
+	state.IsTLS, state.IsTLS12orAbove, state.EnableXtls = true, true, true
+
+	raw := &recordConn{}
+	buffered := buf.NewBufferedWriter(buf.NewWriter(raw))
+	if _, err := buffered.Write([]byte(header)); err != nil {
+		t.Fatal(err)
+	}
+	w := NewVisionWriter(buffered, state, true, context.Background(), raw, nil, nil)
+	stream := tlsRecord(0x14, 1)
+	stream = append(stream, tlsRecord(0x17, 53)...)
+	stream = append(stream, tlsRecord(0x17, 100)...)
+	stream = append(stream, tlsRecord(0x17, 200)...)
+	stream = append(stream, tlsRecord(0x17, 200)[:50]...)
+	if err := w.WriteMultiBuffer(toMultiBuffer(stream)); err != nil {
+		t.Fatal(err)
+	}
+
+	// Switching to the raw connection must already have flushed the buffered
+	// header and padded records. Nothing may be left for this later flush.
+	wire := append([]byte(nil), raw.written.Bytes()...)
+	if err := buffered.SetBuffered(false); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(wire, raw.written.Bytes()) {
+		t.Fatalf("buffered data was written after direct data: %d bytes before flush, %d bytes after", len(wire), raw.written.Len())
+	}
+	if !bytes.HasPrefix(wire, []byte(header)) {
+		t.Fatalf("connection did not receive the buffered header first: %q", wire[:min(len(wire), 16)])
+	}
+
+	encoded := buf.New()
+	encoded.Write(wire[len(header):])
+	reader := NewTrafficState(uuid)
+	content := XtlsUnpadding(encoded, reader, true, context.Background()).Bytes()
+	if reader.Inbound.CurrentCommand != int(CommandPaddingDirect) {
+		t.Fatalf("padding did not end with CommandPaddingDirect: got %d", reader.Inbound.CurrentCommand)
+	}
+	if !bytes.Equal(content, stream) {
+		t.Fatalf("received %d bytes, want the original %d-byte stream", len(content), len(stream))
+	}
+}

@@ -329,6 +329,15 @@ func (w *VisionWriter) WriteMultiBuffer(mb buf.MultiBuffer) error {
 	}
 
 	if *switchToDirectCopy {
+		// The caller may still be buffering the VLESS header together with the
+		// last padded records. Flush it before replacing the writer with the
+		// raw connection; otherwise unpadded data can overtake those records.
+		if flusher, ok := w.Writer.(interface{ Flush() error }); ok {
+			if err := flusher.Flush(); err != nil {
+				buf.ReleaseMulti(mb)
+				return err
+			}
+		}
 		if inbound := session.InboundFromContext(w.ctx); inbound != nil {
 			if !w.isUplink && inbound.CanSpliceCopy == 2 {
 				spliceReadyInbound = inbound
