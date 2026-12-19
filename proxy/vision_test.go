@@ -67,6 +67,7 @@ func TestVisionWriterSwitchesOnBackToBackRecords(t *testing.T) {
 		{"upload, boundary inside a short batch", up, []int{100}, 64},
 		{"download, records cut by every batch", down, []int{1684, 8192, 16384}, 1684 + 16406},
 		{"download, 64 KiB batches", down, []int{1684}, 1684 + 3*16406},
+		{"download, handshake and first app record in one batch", down, []int{1684 + 16406}, 1684 + 16406},
 	}
 	for _, c := range cases {
 		state := NewTrafficState(uuid)
@@ -109,27 +110,70 @@ func TestTlsRecordEnd(t *testing.T) {
 	ad := tlsRecord(0x17, 100)
 	join := func(b ...[]byte) []byte { return bytes.Join(b, nil) }
 	cases := []struct {
-		name           string
-		data           []byte
-		skip           int32
-		typ            byte
-		end, remaining int32
-		lastType       byte
+		name               string
+		data               []byte
+		remaining          int32
+		recordType         byte
+		end, wantRemaining int32
+		wantType           byte
+		wantHeaderBytes    byte
 	}{
-		{"aligned", join(ad, ad), 0, 0, 210, 0, 0x17},
-		{"cut", join(ad, ad[:50]), 0, 0, 105, 55, 0x17},
-		{"carried data", join(ad[60:], ad), 45, 0x17, 150, 0, 0x17},
-		{"carried data, cut", join(ad[60:], ad[:50]), 45, 0x17, 45, 55, 0x17},
-		{"carried handshake", join(hs[60:], ad), 45, 0x16, 0, 0, 0x17},
-		{"inside a record", ad[:50], 80, 0x17, 0, 30, 0x17},
-		{"handshake", join(hs, ad), 0, 0, 0, 0, 0x17},
-		{"cut header", join(ad, ad[:3]), 0, 0, 105, -1, 0},
-		{"not tls", []byte("GET / HTTP/1.1\r\n\r\n"), 0, 0, 0, -1, 0},
+		{"aligned", join(ad, ad), 0, 0, 210, 0, 0, 0},
+		{"cut", join(ad, ad[:50]), 0, 0, 105, 55, 0x17, 0},
+		{"carried data", join(ad[60:], ad), 45, 0x17, 150, 0, 0, 0},
+		{"carried data, cut", join(ad[60:], ad[:50]), 45, 0x17, 45, 55, 0x17, 0},
+		{"carried handshake", join(hs[60:], ad), 45, 0x16, 150, 0, 0, 0},
+		{"inside a record", ad[:50], 80, 0x17, 0, 30, 0x17, 0},
+		{"handshake then app in same write", join(hs, ad), 0, 0, 210, 0, 0, 0},
+		{"handshake only", hs, 0, 0, 0, 0, 0, 0},
+		{"cut header", join(ad, ad[:3]), 0, 0, 105, 0, 0, 3},
+		{"cut after header", join(ad, ad[:5]), 0, 0, 105, 100, 0x17, 0},
+		{"not tls", []byte("GET / HTTP/1.1\r\n\r\n"), 0, 0, 0, 0, 0, 0},
 	}
 	for _, c := range cases {
-		end, remaining, lastType := tlsRecordEnd(toMultiBuffer(c.data), c.skip, c.typ)
-		if end != c.end || remaining != c.remaining || lastType != c.lastType {
-			t.Errorf("%s: got (%d, %d, %#x), want (%d, %d, %#x)", c.name, end, remaining, lastType, c.end, c.remaining, c.lastType)
+		state := &tlsRecordState{remaining: c.remaining, recordType: c.recordType}
+		end := tlsRecordEnd(toMultiBuffer(c.data), state)
+		if end != c.end || state.remaining != c.wantRemaining || state.recordType != c.wantType || state.headerBytes != c.wantHeaderBytes {
+			t.Errorf("%s: got (%d, %d, %#x, %d), want (%d, %d, %#x, %d)", c.name, end, state.remaining, state.recordType, state.headerBytes, c.end, c.wantRemaining, c.wantType, c.wantHeaderBytes)
+		}
+	}
+}
+
+func TestVisionWriterSwitchesAfterRecordHeaderIsSplit(t *testing.T) {
+	uuid := make([]byte, 16)
+	rand.Read(uuid)
+	ad := tlsRecord(0x17, 100)
+	stream := bytes.Join([][]byte{ad, ad, ad}, nil)
+	for _, cuts := range [][]int{{3}, {5}, {2, 2, 1}} {
+		state := NewTrafficState(uuid)
+		state.NumberOfPacketToFilter = 0
+		state.IsTLS, state.IsTLS12orAbove, state.EnableXtls = true, true, true
+		padded, raw := &recordWriter{}, &recordConn{}
+		w := NewVisionWriter(padded, state, true, context.Background(), raw, nil, nil)
+		for i, j := 0, 0; i < len(stream); j++ {
+			n := 65536
+			if j < len(cuts) {
+				n = cuts[j]
+			}
+			n = min(n, len(stream)-i)
+			if err := w.WriteMultiBuffer(toMultiBuffer(stream[i : i+n])); err != nil {
+				t.Fatal(err)
+			}
+			i += n
+		}
+		reader := NewTrafficState(uuid)
+		var content []byte
+		for _, b := range padded.mb {
+			content = append(content, XtlsUnpadding(b, reader, true, context.Background()).Bytes()...)
+		}
+		if reader.Inbound.CurrentCommand != int(CommandPaddingDirect) {
+			t.Errorf("cuts %v: padding did not end with CommandPaddingDirect", cuts)
+		}
+		if len(content) != len(stream) {
+			t.Errorf("cuts %v: padding ended at %d, want %d", cuts, len(content), len(stream))
+		}
+		if !bytes.Equal(append(content, raw.written.Bytes()...), stream) {
+			t.Errorf("cuts %v: padded %d + raw %d bytes do not match the stream", cuts, len(content), raw.written.Len())
 		}
 	}
 }

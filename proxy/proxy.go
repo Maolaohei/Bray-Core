@@ -290,9 +290,7 @@ type VisionWriter struct {
 	// internal
 	writeOnceUserUUID  []byte
 	directWriteCounter stats.Counter
-	// bytes of the current inner TLS record that earlier writes have not covered, -1 if unknown
-	recordRemaining int32
-	recordType      byte
+	recordState        tlsRecordState
 
 	testseed []uint32
 }
@@ -366,8 +364,7 @@ func (w *VisionWriter) WriteMultiBuffer(mb buf.MultiBuffer) error {
 		} else {
 			// Records can span writes, so end the padding on the last record boundary
 			// in this write and send the rest after the switch (rest)
-			var end int32
-			end, w.recordRemaining, w.recordType = tlsRecordEnd(mb, max(w.recordRemaining, 0), w.recordType)
+			end := tlsRecordEnd(mb, &w.recordState)
 			isComplete := w.trafficState.IsTLS && end > 0
 			if isComplete && end < mb.Len() {
 				var head buf.MultiBuffer
@@ -428,38 +425,65 @@ func (w *VisionWriter) WriteMultiBuffer(mb buf.MultiBuffer) error {
 	return nil
 }
 
-// tlsRecordEnd walks mb as TLS records. The first skip bytes finish a record of
-// type typ from an earlier write. It returns the end of the last complete
-// application data record (0 if there is none, or if mb holds a handshake
-// record), how many bytes of the last record are still to come (-1 if mb is not
-// TLS records or ends inside a record header) and the type of that record.
-func tlsRecordEnd(mb buf.MultiBuffer, skip int32, typ byte) (end int32, remaining int32, lastType byte) {
+// tlsRecordState remembers an inner TLS record split across writes. A record
+// header may itself be split, so those bytes are kept too.
+type tlsRecordState struct {
+	remaining   int32
+	recordType  byte
+	header      [5]byte
+	headerBytes byte
+}
+
+// tlsRecordEnd continues the TLS record walk from state through mb. It returns
+// the end of the last complete application data record in this write, or zero
+// if this write has none. Complete records after a handshake record still
+// qualify: a record boundary is safe regardless of which earlier records were
+// in the same write. Invalid records reset the walk.
+func tlsRecordEnd(mb buf.MultiBuffer, state *tlsRecordState) (end int32) {
 	b := make([]byte, mb.Len())
 	mb.Copy(b)
-	i := int(skip)
-	handshake := skip > 0 && typ == 0x16
-	if skip > 0 && typ == 0x17 && i <= len(b) {
-		end = skip
-	}
-	for i+5 <= len(b) {
-		typ = b[i]
-		if typ < 0x14 || typ > 0x17 || b[i+1] != 0x03 {
-			return 0, -1, 0
+	i := 0
+
+	if state.remaining > 0 {
+		if int(state.remaining) > len(b) {
+			state.remaining -= int32(len(b))
+			return 0
 		}
-		handshake = handshake || typ == 0x16
-		next := i + 5 + (int(b[i+3])<<8 | int(b[i+4]))
-		if typ == 0x17 && next <= len(b) {
-			end = int32(next)
+		i = int(state.remaining)
+		if state.recordType == 0x17 {
+			end = int32(i)
 		}
-		i = next
+		state.remaining, state.recordType = 0, 0
 	}
-	if handshake {
-		end = 0
+
+	for i < len(b) {
+		headerBytes := int(state.headerBytes)
+		n := min(5-headerBytes, len(b)-i)
+		copy(state.header[headerBytes:], b[i:i+n])
+		headerBytes += n
+		i += n
+		state.headerBytes = byte(headerBytes)
+		if headerBytes < 5 {
+			return end
+		}
+		state.headerBytes = 0
+		typ := state.header[0]
+		if typ < 0x14 || typ > 0x17 || state.header[1] != 0x03 {
+			*state = tlsRecordState{}
+			return 0
+		}
+		bodyLen := int(state.header[3])<<8 | int(state.header[4])
+		if bodyLen > len(b)-i {
+			state.remaining = int32(bodyLen - (len(b) - i))
+			state.recordType = typ
+			return end
+		}
+		i += bodyLen
+		if typ == 0x17 {
+			end = int32(i)
+		}
 	}
-	if i < len(b) {
-		return end, -1, 0
-	}
-	return end, int32(i - len(b)), typ
+	return end
 }
 
 // ReshapeMultiBuffer prepare multi buffer for padding structure (max 21 bytes)
