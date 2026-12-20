@@ -10,6 +10,7 @@ Bray-Core 是面向 **VLESS + XHTTP** 场景精简和优化的 [Xray-core](https
 - **传输保留**：RAW/TCP、XHTTP（含 packet-up、stream-up、stream-one 与 XMUX）、WebSocket、gRPC。
 - **安全层完整**：TLS、REALITY、VLESS Encryption、`xtls-rprx-vision`。
 - **基础能力**：XUDP、mux、DNS、路由分流、TLS 工具命令。
+- **TUN 入站**：`proxy/tun` 支持 Linux、macOS、Windows、FreeBSD 与 Android（`xray.tun.fd`），覆盖 TCP、UDP 与本地 ICMP Echo。
 - **性能优化**：覆盖 XHTTP、VLESS 编解码、数据面复制与 DNS 排序热路径。
 - **内核防护（Linux，可选）**：eBPF/XDP 在网卡收包路径丢弃扫描包、非法 TCP flags 与异常 UDP，并支持每源 SYN 令牌桶限速；默认关闭，不影响非 Linux 构建。
 - **兼容 Xray 配置**：继续使用 Xray JSON 配置格式，VLESS 出站使用扁平 `settings` 字段（旧版嵌套 `vnext` 已移除）。
@@ -18,15 +19,16 @@ Bray-Core 是面向 **VLESS + XHTTP** 场景精简和优化的 [Xray-core](https
 
 | 类别 | 保留 |
 | --- | --- |
-| 入站 | `vless`、`socks`、`mixed`、`http`、`dokodemo-door` |
+| 入站 | `vless`、`socks`、`mixed`、`http`、`dokodemo-door`、`tun` |
 | 出站 | `vless`、`freedom`、`blackhole`、`loopback`、`dns`、`socks`、`http` |
 | 传输 | `raw`/`tcp`、`xhttp`、`websocket`、`grpc` |
 | 安全 | `tls`、`reality`、VLESS Encryption、Vision |
 | 功能 | XUDP/mux、DNS、router/routing、TLS 工具 |
 
-已移除：vmess、trojan、shadowsocks、shadowsocks-2022、hysteria、masque、tun、wireguard，以及 KCP、HTTPUpgrade、XHTTP finalmask、`xray api`、`xray wg`、Prometheus metrics 等。
+已移除：vmess、trojan、shadowsocks、shadowsocks-2022、hysteria、masque、wireguard，以及 KCP、HTTPUpgrade、XHTTP finalmask、`xray api`、`xray wg`、Prometheus metrics 等。
 
 详细裁剪记录见 [docs/go-trim-result.md](docs/go-trim-result.md)。
+2026-12-21 恢复了 TUN 入站并优化其热路径，见 [docs/xray-tun-restore-optimization.md](docs/xray-tun-restore-optimization.md)。
 
 ## 性能优化
 
@@ -179,6 +181,7 @@ transport/internet/           其他传输与 TLS/REALITY
 app/dns/                      DNS 服务
 app/router/                   路由分流
 app/xdp/                      eBPF/XDP 内核防探测与限速
+proxy/tun/                    TUN 入站与用户态 TCP/IP 栈
 infra/conf/                   JSON 配置解析
 docs/                         裁剪记录与性能报告
 ```

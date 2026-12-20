@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"net"
+	"net/netip"
 	"strings"
 
 	"github.com/xtls/xray-core/common/errors"
@@ -117,6 +118,31 @@ func IPAddress(ip []byte) Address {
 	default:
 		errors.LogError(context.Background(), "invalid IP format: ", ip)
 		return nil
+	}
+}
+
+// IPAddressFromAddr creates an Address from a netip.Addr without first
+// allocating the byte slice that IPAddress would take.
+func IPAddressFromAddr(addr netip.Addr) Address {
+	addr = addr.Unmap()
+	if addr.Is4() {
+		return ipv4Address(addr.As4())
+	}
+	if addr.Is6() {
+		return ipv6Address(addr.As16())
+	}
+	return nil
+}
+
+// AddrFromAddress returns the netip form of an IP Address without allocating.
+func AddrFromAddress(a Address) (netip.Addr, bool) {
+	switch a := a.(type) {
+	case ipv4Address:
+		return netip.AddrFrom4([4]byte(a)), true
+	case ipv6Address:
+		return netip.AddrFrom16([16]byte(a)), true
+	default:
+		return netip.Addr{}, false
 	}
 }
 

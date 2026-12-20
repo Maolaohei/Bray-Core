@@ -12,6 +12,7 @@ import (
 	"github.com/xtls/xray-core/proxy/http"
 	"github.com/xtls/xray-core/proxy/loopback"
 	"github.com/xtls/xray-core/proxy/socks"
+	"github.com/xtls/xray-core/proxy/tun"
 	vlessinbound "github.com/xtls/xray-core/proxy/vless/inbound"
 	vlessoutbound "github.com/xtls/xray-core/proxy/vless/outbound"
 	"google.golang.org/protobuf/proto"
@@ -24,8 +25,8 @@ type Creator[F any] struct {
 }
 
 type (
-	ProxyInboundCreator   = Creator[func(context.Context, proto.Message) (proxy.Inbound, error)]
-	ProxyOutboundCreator  = Creator[func(context.Context, proto.Message) (proxy.Outbound, error)]
+	ProxyInboundCreator  = Creator[func(context.Context, proto.Message) (proxy.Inbound, error)]
+	ProxyOutboundCreator = Creator[func(context.Context, proto.Message) (proxy.Outbound, error)]
 )
 
 // ProxyInbounds maps protobuf message names to inbound creators. Update it before creating instances or handlers.
@@ -33,17 +34,18 @@ var ProxyInbounds = map[string]ProxyInboundCreator{
 	serial.GetMessageType((*dokodemo.Config)(nil)):     inboundCreator(dokodemo.New),
 	serial.GetMessageType((*http.ServerConfig)(nil)):   inboundCreator(http.NewServer),
 	serial.GetMessageType((*socks.ServerConfig)(nil)):  inboundCreator(socks.NewServer),
+	serial.GetMessageType((*tun.Config)(nil)):          inboundCreator(tun.New),
 	serial.GetMessageType((*vlessinbound.Config)(nil)): inboundCreator(vlessinbound.New),
 }
 
 // ProxyOutbounds maps protobuf message names to outbound creators. Update it before creating instances or handlers.
 var ProxyOutbounds = map[string]ProxyOutboundCreator{
-	serial.GetMessageType((*dns.Config)(nil)):            outboundCreator(dns.New),
-	serial.GetMessageType((*freedom.Config)(nil)):        outboundCreator(freedom.New),
-	serial.GetMessageType((*http.ClientConfig)(nil)):     outboundCreator(http.NewClient),
-	serial.GetMessageType((*loopback.Config)(nil)):       outboundCreator(loopback.New),
-	serial.GetMessageType((*socks.ClientConfig)(nil)):    outboundCreator(socks.NewClient),
-	serial.GetMessageType((*vlessoutbound.Config)(nil)):  outboundCreator(vlessoutbound.New),
+	serial.GetMessageType((*dns.Config)(nil)):           outboundCreator(dns.New),
+	serial.GetMessageType((*freedom.Config)(nil)):       outboundCreator(freedom.New),
+	serial.GetMessageType((*http.ClientConfig)(nil)):    outboundCreator(http.NewClient),
+	serial.GetMessageType((*loopback.Config)(nil)):      outboundCreator(loopback.New),
+	serial.GetMessageType((*socks.ClientConfig)(nil)):   outboundCreator(socks.NewClient),
+	serial.GetMessageType((*vlessoutbound.Config)(nil)): outboundCreator(vlessoutbound.New),
 }
 
 func inboundCreator[T proxy.Inbound, C any, P interface {

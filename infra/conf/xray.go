@@ -28,6 +28,7 @@ var (
 		"http":          func() interface{} { return new(HTTPServerConfig) },
 		"mixed":         func() interface{} { return new(SocksServerConfig) },
 		"socks":         func() interface{} { return new(SocksServerConfig) },
+		"tun":           func() interface{} { return new(TunConfig) },
 		"vless":         func() interface{} { return new(VLessInboundConfig) },
 	}, "protocol", "settings")
 
