@@ -23,6 +23,7 @@ func (c *countingStatCounter) Set(v int64) int64 {
 	c.value = v
 	return old
 }
+
 func (c *countingStatCounter) Add(delta int64) int64 {
 	old := c.value
 	c.value += delta

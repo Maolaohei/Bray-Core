@@ -26,6 +26,7 @@ func (*benchTun) Close() error          { return nil }
 func (*benchTun) ReadPacket([]byte) ([]byte, error) {
 	return nil, io.EOF
 }
+
 func (t *benchTun) WritePacket(header, payload []byte) error {
 	t.bytes += len(header) + len(payload)
 	return nil

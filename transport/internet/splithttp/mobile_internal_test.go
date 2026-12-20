@@ -85,6 +85,7 @@ func (*retryDialerClient) IsClosed() bool { return false }
 func (*retryDialerClient) OpenStream(context.Context, string, string, io.Reader, bool) (io.ReadCloser, xnet.Addr, xnet.Addr, error) {
 	return nil, nil, nil, nil
 }
+
 func (c *retryDialerClient) PostPacket(_ context.Context, _, _, _ string, payload buf.MultiBuffer) error {
 	data := make([]byte, payload.Len())
 	payload.Copy(data)
