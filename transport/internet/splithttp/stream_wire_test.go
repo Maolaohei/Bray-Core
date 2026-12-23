@@ -265,6 +265,25 @@ func TestChromiumStreamWirePrototype(t *testing.T) {
 	}
 }
 
+func TestChromiumStreamPolicyWire(t *testing.T) {
+	if runtime.GOARCH == "arm64" {
+		t.Skip("TLS tests are skipped on arm64 in this package")
+	}
+	payload := wirePayload(2 << 20)
+	sum := sha256.Sum256(payload)
+	for _, policy := range []string{"chromium", "source"} {
+		for _, mode := range []string{"stream-one", "stream-up"} {
+			for _, serverChromium := range []bool{false, true} {
+				t.Run(fmt.Sprintf("%s/%s/server-chromium-%v/upload", policy, mode, serverChromium), func(t *testing.T) {
+					retryWireAttempt(t, func() error {
+						return runWireUploadAttemptWithPolicy(t, mode, serverChromium, payload, sum[:], policy)
+					})
+				})
+			}
+		}
+	}
+}
+
 // Retry only the transport errors already observed in the package's TLS/ALPN
 // loopback harness. Digest, timeout, flow-control and record-size failures are
 // never retried.
@@ -285,11 +304,19 @@ func retryWireAttempt(t *testing.T, attempt func() error) {
 }
 
 func newWireClient(t testing.TB, proxy *wireProxy, mode string, sec *tls.Config) (stat.Connection, func(), error) {
+	return newWireClientWithPolicy(t, proxy, mode, sec, "")
+}
+
+func newWireClientWithPolicy(t testing.TB, proxy *wireProxy, mode string, sec *tls.Config, policy string) (stat.Connection, func(), error) {
 	t.Helper()
+	h2 := `{"h2Browser":"chromium"}`
+	if policy != "" {
+		h2 = fmt.Sprintf(`{"h2Browser":"chromium","streamChunkPolicy":%q}`, policy)
+	}
 	clientConfig := &internet.MemoryStreamConfig{
 		ProtocolName: "xhttp",
 		ProtocolSettings: &Config{
-			Path: "/sh", Mode: mode, H2Params: []byte(`{"h2Browser":"chromium"}`),
+			Path: "/sh", Mode: mode, H2Params: []byte(h2),
 		},
 		SecurityType: "tls", SecuritySettings: sec,
 	}
@@ -313,6 +340,10 @@ func newWireClient(t testing.TB, proxy *wireProxy, mode string, sec *tls.Config)
 }
 
 func runWireUploadAttempt(t *testing.T, mode string, serverChromium bool, payload, sum []byte) error {
+	return runWireUploadAttemptWithPolicy(t, mode, serverChromium, payload, sum, "")
+}
+
+func runWireUploadAttemptWithPolicy(t *testing.T, mode string, serverChromium bool, payload, sum []byte, policy string) error {
 	results := make(chan error, 1)
 	port, sec, closeBackend := startWireBackend(t, mode, serverChromium, func(conn stat.Connection) {
 		defer conn.Close()
@@ -331,7 +362,7 @@ func runWireUploadAttempt(t *testing.T, mode string, serverChromium bool, payloa
 	defer closeBackend()
 	proxy := newWireProxy(t, fmt.Sprintf("127.0.0.1:%d", port))
 	defer proxy.close()
-	conn, closeClient, err := newWireClient(t, proxy, mode, sec)
+	conn, closeClient, err := newWireClientWithPolicy(t, proxy, mode, sec, policy)
 	if err != nil {
 		return err
 	}

@@ -1,110 +1,155 @@
 package splithttp
 
 import (
-	"bytes"
-	"io"
-	"net"
+	"encoding/json"
 	"strings"
+	"sync"
 	"testing"
-	"time"
+
+	"github.com/xtls/xray-core/common/log"
 )
 
-func TestStreamSourceChunkReaderPreservesWriteBoundaries(t *testing.T) {
-	cases := []struct {
-		name   string
-		writes []int
-		want   []int
-	}{
-		{"sixty-four KiB becomes four full slices and its natural tail", []int{65536}, []int{16375, 16375, 16375, 16375, 36}},
-		{"eighty-two byte writes stay separate", []int{8192, 8192, 8192}, []int{8192, 8192, 8192}},
-		{"a large write is split only at the frame cap", []int{20000}, []int{16375, 3625}},
-		{"tiny write boundaries are not glued by a timer", []int{1000, 2000}, []int{1000, 2000}},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			a, b := net.Pipe()
-			reader := newStreamSourceChunkReader(a, chromiumStreamChunkSize)
-			defer reader.Close()
-			all := make([]byte, 0)
-			for i, n := range tc.writes {
-				all = append(all, bytes.Repeat([]byte{byte(i + 1)}, n)...)
-			}
-			errc := make(chan error, 1)
-			go func() {
-				for i, n := range tc.writes {
-					p := bytes.Repeat([]byte{byte(i + 1)}, n)
-					for len(p) > 0 {
-						nn, err := b.Write(p)
-						if err != nil {
-							errc <- err
-							return
-						}
-						p = p[nn:]
-					}
-				}
-				_ = b.Close()
-				errc <- nil
-			}()
+type capturedLogEntry struct {
+	severity log.Severity
+	text     string
+}
 
-			got := make([]int, 0, len(tc.want))
-			combined := make([]byte, 0)
-			for {
-				_ = reader.pipe.SetReadDeadline(time.Now().Add(5 * time.Second))
-				p := make([]byte, chromiumStreamChunkSize)
-				n, err := reader.Read(p)
-				if err == io.EOF {
-					break
-				}
-				if err != nil {
-					t.Fatalf("Read: %v", err)
-				}
-				got = append(got, n)
-				combined = append(combined, p[:n]...)
-			}
-			if err := <-errc; err != nil {
-				t.Fatal(err)
-			}
-			if len(got) != len(tc.want) {
-				t.Fatalf("chunk lengths = %v, want %v", got, tc.want)
-			}
-			for i := range got {
-				if got[i] != tc.want[i] {
-					t.Fatalf("chunk %d = %d, want %d (all %v)", i, got[i], tc.want[i], got)
-				}
-			}
-			if !bytes.Equal(combined, all) {
-				t.Fatal("payload changed while shaping")
-			}
-		})
+type capturedLogHandler struct {
+	mu      sync.Mutex
+	entries []capturedLogEntry
+}
+
+func (h *capturedLogHandler) Handle(msg log.Message) {
+	entry := capturedLogEntry{text: msg.String()}
+	if general, ok := msg.(*log.GeneralMessage); ok {
+		entry.severity = general.Severity
 	}
+	h.mu.Lock()
+	h.entries = append(h.entries, entry)
+	h.mu.Unlock()
+}
+
+func (h *capturedLogHandler) snapshot() []capturedLogEntry {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return append([]capturedLogEntry(nil), h.entries...)
+}
+
+func captureSplithttpLogs(t *testing.T) *capturedLogHandler {
+	t.Helper()
+	handler := &capturedLogHandler{}
+	log.RegisterHandler(handler)
+	t.Cleanup(func() {
+		log.RegisterHandler(log.NewLogger(log.CreateStdoutLogWriter()))
+	})
+	return handler
 }
 
 func TestStreamChunkPolicyDecode(t *testing.T) {
+	logs := captureSplithttpLogs(t)
 	_, options, err := DecodeH2Params([]byte(`{"h2Browser":"chromium","streamChunkPolicy":"source"}`))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if options.StreamChunkPolicy != "source" {
-		t.Fatalf("StreamChunkPolicy = %q, want source", options.StreamChunkPolicy)
+	if options.StreamChunkPolicy != "chromium" || !options.legacySourcePolicy {
+		t.Fatalf("legacy source decoded to policy %q (legacy=%v), want chromium alias", options.StreamChunkPolicy, options.legacySourcePolicy)
 	}
-	if _, _, err := DecodeH2Params([]byte(`{"streamChunkPolicy":"random"}`)); err == nil || !strings.Contains(err.Error(), "expected full or source") {
-		t.Fatalf("invalid policy error = %v", err)
+	entries := logs.snapshot()
+	if len(entries) != 1 {
+		t.Fatalf("legacy source emitted %d log entries, want 1: %+v", len(entries), entries)
+	}
+	if entries[0].severity != log.Severity_Warning {
+		t.Fatalf("legacy source log severity = %v, want Warning", entries[0].severity)
+	}
+	for _, want := range []string{`streamChunkPolicy "source"`, "removed", "no longer maintained", `"chromium"`, "stability", "Chrome", "future release"} {
+		if !strings.Contains(entries[0].text, want) {
+			t.Fatalf("legacy source warning %q lacks %q", entries[0].text, want)
+		}
+	}
+
+	_, options, err = DecodeH2Params([]byte(`{"h2Browser":"chromium","streamChunkPolicy":" Chromium "}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if options.StreamChunkPolicy != "chromium" || options.legacySourcePolicy {
+		t.Fatalf("explicit chromium decoded to %q (legacy=%v)", options.StreamChunkPolicy, options.legacySourcePolicy)
+	}
+	if got := len(logs.snapshot()); got != 1 {
+		t.Fatalf("explicit chromium emitted a warning; total log entries = %d", got)
+	}
+
+	if _, _, err := DecodeH2Params([]byte(`{"streamChunkPolicy":"random"}`)); err == nil || !strings.Contains(err.Error(), "expected full or chromium") {
+		t.Fatalf("invalid policy error = %v, want expected full or chromium", err)
 	}
 }
 
-func TestStreamChunkPolicySelection(t *testing.T) {
+func TestNormalizeH2ParamsRewritesLegacySourcePolicy(t *testing.T) {
+	logs := captureSplithttpLogs(t)
+	raw := []byte(`{"h2Browser":"chromium","streamChunkPolicy":"source","maxBufferedBytes":1048576}`)
+	got, err := NormalizeH2Params(raw, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields struct {
+		Browser           string `json:"h2Browser"`
+		StreamChunkPolicy string `json:"streamChunkPolicy"`
+		MaxBufferedBytes  int64  `json:"maxBufferedBytes"`
+	}
+	if err := json.Unmarshal(got, &fields); err != nil {
+		t.Fatalf("decode normalized h2Params %q: %v", got, err)
+	}
+	if fields.Browser != H2BrowserChromium || fields.StreamChunkPolicy != "chromium" || fields.MaxBufferedBytes != 1<<20 {
+		t.Fatalf("normalized legacy h2Params = %+v, raw %q", fields, got)
+	}
+	if string(raw) != `{"h2Browser":"chromium","streamChunkPolicy":"source","maxBufferedBytes":1048576}` {
+		t.Fatalf("NormalizeH2Params mutated its input: %q", raw)
+	}
+	if entries := logs.snapshot(); len(entries) != 1 || entries[0].severity != log.Severity_Warning {
+		t.Fatalf("legacy normalization logs = %+v, want one warning", entries)
+	}
+	_, options, err := DecodeH2Params(got)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if options.StreamChunkPolicy != "chromium" || options.legacySourcePolicy || options.MaxBufferedBytes != 1<<20 {
+		t.Fatalf("normalized legacy options = %+v", options)
+	}
+	if gotLogs := len(logs.snapshot()); gotLogs != 1 {
+		t.Fatalf("normalized config warned again at runtime decode; log entries = %d", gotLogs)
+	}
+
+	// The alias also normalizes when the browser is supplied separately by
+	// the top-level configuration.
+	got, err = NormalizeH2Params([]byte(`{"streamChunkPolicy":"source"}`), "Chromium")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fields = struct {
+		Browser           string `json:"h2Browser"`
+		StreamChunkPolicy string `json:"streamChunkPolicy"`
+		MaxBufferedBytes  int64  `json:"maxBufferedBytes"`
+	}{}
+	if err := json.Unmarshal(got, &fields); err != nil {
+		t.Fatalf("decode normalized top-level-browser h2Params %q: %v", got, err)
+	}
+	if fields.Browser != H2BrowserChromium || fields.StreamChunkPolicy != "chromium" {
+		t.Fatalf("normalized top-level-browser h2Params = %+v, raw %q", fields, got)
+	}
+}
+
+func TestChromiumResponseCoalescing(t *testing.T) {
 	cases := []struct {
-		browser, policy string
-		want            bool
+		browser string
+		want    bool
 	}{
-		{H2BrowserChromium, "", true},
-		{H2BrowserChromium, "full", true},
-		{H2BrowserChromium, "source", false},
-		{H2BrowserFirefox, "source", false},
+		{H2BrowserChromium, true},
+		{H2BrowserFirefox, false},
+		{H2BrowserGolang, false},
+		{H2BrowserAuto, false},
 	}
 	for _, tc := range cases {
-		if got := chromiumResponseCoalescing(tc.browser, tc.policy); got != tc.want {
-			t.Fatalf("chromiumResponseCoalescing(%q, %q) = %v, want %v", tc.browser, tc.policy, got, tc.want)
+		if got := chromiumResponseCoalescing(tc.browser); got != tc.want {
+			t.Fatalf("chromiumResponseCoalescing(%q) = %v, want %v", tc.browser, got, tc.want)
 		}
 	}
 }

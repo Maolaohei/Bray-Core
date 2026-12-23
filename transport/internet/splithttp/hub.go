@@ -591,9 +591,7 @@ func ListenXH(ctx context.Context, address net.Address, port net.Port, streamSet
 			_ = l.listener.Close()
 			return nil, err
 		}
-		// With source chunking the caller already controls its writes. Leave
-		// them to net/http instead of regrouping the response into fixed frames.
-		handler.chromiumStreamResponses = chromiumResponseCoalescing(h2Options.Browser, h2Options.StreamChunkPolicy)
+		handler.chromiumStreamResponses = chromiumResponseCoalescing(h2Options.Browser)
 		handler.streamFlushDelay = h2Options.StreamFlushDelay
 
 		// server can handle both plaintext HTTP/1.1 and h2c

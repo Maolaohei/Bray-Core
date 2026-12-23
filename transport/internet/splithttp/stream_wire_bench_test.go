@@ -79,14 +79,14 @@ func BenchmarkStreamWireThroughput(b *testing.B) {
 	payload := wirePayload(size)
 	const chunk = 8192
 	enabled := `{"h2Browser":"chromium"}`
-	source := `{"h2Browser":"chromium","streamChunkPolicy":"source"}`
+	chromium := `{"h2Browser":"chromium","streamChunkPolicy":"chromium"}`
 	disabled := `{"h2Browser":"chromium","streamFlushDelayMicros":-1}`
 
 	for _, mode := range []string{"stream-one", "stream-up"} {
 		for _, tc := range []struct {
 			name string
 			h2   string
-		}{{"coalesced", enabled}, {"source", source}, {"uncoalesced", disabled}} {
+		}{{"coalesced", enabled}, {"chromium", chromium}, {"uncoalesced", disabled}} {
 			b.Run("upload/"+mode+"/"+tc.name, func(b *testing.B) {
 				// The upload case acknowledges with a single byte. Keep the
 				// server profile Go so response coalescing does not enter the
@@ -145,7 +145,7 @@ func BenchmarkStreamWireThroughput(b *testing.B) {
 		for _, tc := range []struct {
 			name string
 			h2   string
-		}{{"coalesced", enabled}, {"source", source}, {"uncoalesced", disabled}} {
+		}{{"coalesced", enabled}, {"uncoalesced", disabled}} {
 			b.Run("download/"+mode+"/"+tc.name, func(b *testing.B) {
 				port, sec, closeBackend := startWireBackendWithH2(b, mode, tc.h2, func(conn stat.Connection) {
 					defer conn.Close()
@@ -206,14 +206,14 @@ func BenchmarkStreamWireUploadWriteSize(b *testing.B) {
 	const size = 128 * 16375
 	payload := wirePayload(size)
 	enabled := `{"h2Browser":"chromium"}`
-	source := `{"h2Browser":"chromium","streamChunkPolicy":"source"}`
+	chromium := `{"h2Browser":"chromium","streamChunkPolicy":"chromium"}`
 	disabled := `{"h2Browser":"chromium","streamFlushDelayMicros":-1}`
 	for _, mode := range []string{"stream-one", "stream-up"} {
 		for _, chunk := range []int{8192, 65536} {
 			for _, tc := range []struct {
 				name string
 				h2   string
-			}{{"full", enabled}, {"source", source}, {"uncoalesced", disabled}} {
+			}{{"full", enabled}, {"chromium", chromium}, {"uncoalesced", disabled}} {
 				b.Run(mode+"/"+tc.name+"/"+strconv.Itoa(chunk), func(b *testing.B) {
 					port, sec, closeBackend := startWireBackendWithH2(b, mode, "", func(conn stat.Connection) {
 						defer conn.Close()
@@ -270,21 +270,21 @@ func BenchmarkStreamWireUploadWriteSize(b *testing.B) {
 
 // BenchmarkStreamWireSmallRoundTrip measures one request/echo cycle through the
 // actual loopback TLS/H2 stack. Full batching may wait for a quiet 500 µs
-// window on a short upload read; source returns as soon as a write is read.
+// window on a short upload read; chromium returns as soon as data is available.
 // This measures mean per-cycle time, not tail latency under a proxy workload.
 func BenchmarkStreamWireSmallRoundTrip(b *testing.B) {
 	if runtime.GOARCH == "arm64" {
 		b.Skip("TLS benchmarks are skipped on arm64 in this package")
 	}
 	enabled := `{"h2Browser":"chromium"}`
-	source := `{"h2Browser":"chromium","streamChunkPolicy":"source"}`
+	chromium := `{"h2Browser":"chromium","streamChunkPolicy":"chromium"}`
 	disabled := `{"h2Browser":"chromium","streamFlushDelayMicros":-1}`
 	for _, mode := range []string{"stream-one", "stream-up"} {
 		for _, size := range []int{64, 1024, 8192} {
 			for _, tc := range []struct {
 				name string
 				h2   string
-			}{{"full", enabled}, {"source", source}, {"uncoalesced", disabled}} {
+			}{{"full", enabled}, {"chromium", chromium}, {"uncoalesced", disabled}} {
 				b.Run(mode+"/"+tc.name+"/"+strconv.Itoa(size)+"B", func(b *testing.B) {
 					port, sec, closeBackend := startWireBackendWithH2(b, mode, "", func(conn stat.Connection) {
 						defer conn.Close()

@@ -23,7 +23,7 @@ func main() {
 	out := flag.String("out", "", "path for the JSON trace")
 	chrome := flag.String("chrome", defaultChromePath(), "Google Chrome executable")
 	cfg := captureConfig{}
-	streamPolicy := flag.String("ours-policy", "", "optional streamChunkPolicy for ours (source; empty keeps old full coalescer)")
+	streamPolicy := flag.String("ours-policy", "", "optional streamChunkPolicy for ours (chromium; legacy source maps to chromium; empty keeps old full coalescer)")
 	flag.IntVar(&cfg.UploadBytes, "upload-bytes", 2<<20, "bulk upload payload bytes")
 	flag.IntVar(&cfg.DownloadBytes, "download-bytes", 16<<20, "bulk download payload bytes")
 	flag.IntVar(&cfg.DownloadChunk, "download-chunk", 16375, "server DATA payload bytes per frame")

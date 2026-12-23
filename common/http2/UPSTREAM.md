@@ -40,6 +40,11 @@ changing its defaults.
   that the transport can write directly into DATA frames using flow control,
   avoiding a scratch copy for known-length packet bodies. Generic readers keep
   the original scratch path. XHTTP `packet-up` body placement uses this type.
+- Added the direct frame request-body path (`direct_body.go`, `frame.go`,
+  `transport.go`): a `DirectFrameReader` hands pooled, preallocated frame
+  buffers to the HTTP/2 writer; `WriteDataBuffer` sends their reserved header
+  and payload without copying through the Framer scratch buffer, and flow
+  control can be reserved in a burst for the handed-out frames.
 - Added an optional Firefox profile (`firefox.go`): initial SETTINGS, 12 MiB
   connection/effective stream windows with the per-stream WINDOW_UPDATE,
   ordinary-request HEADERS priority weight and deterministic header ordering.

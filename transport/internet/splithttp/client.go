@@ -58,7 +58,7 @@ type DefaultDialerClient struct {
 	// Non-zero enables Chromium-sized framing of stream-up/stream-one uploads.
 	streamUploadChunk int
 	streamFlushDelay  time.Duration
-	streamChunkPolicy string // "source" selects boundary-preserving upload shaping
+	streamChunkPolicy string // "chromium" selects bounded Chromium-shaped upload framing
 	browser           http2.Browser
 }
 

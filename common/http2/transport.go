@@ -1571,6 +1571,9 @@ func bufPoolIndex(size int) int {
 }
 
 func (cs *clientStream) writeRequestBody(req *http.Request) (err error) {
+	if body, ok := cs.reqBody.(DirectFrameReader); ok {
+		return cs.writeDirectFrameRequestBody(req, body)
+	}
 	if body, ok := cs.reqBody.(directRequestBody); ok && cs.reqBodyContentLength > 0 {
 		return cs.writeDirectRequestBody(req, body)
 	}
@@ -1787,6 +1790,47 @@ func (cs *clientStream) awaitFlowControl(maxBytes int) (taken int32, err error) 
 			}
 			if take > int32(cc.maxFrameSize) {
 				take = int32(cc.maxFrameSize)
+			}
+			cs.flow.take(take)
+			return take, nil
+		}
+		cc.cond.Wait()
+	}
+}
+
+// awaitFlowControlBatch is the direct-frame counterpart to awaitFlowControl.
+// It can reserve flow credits for several full DATA frames at once, without
+// exhausting the token cache across calls. Callers must immediately consume
+// every returned credit by writing DATA.
+func (cs *clientStream) awaitFlowControlBatch(maxBytes int) (taken int32, err error) {
+	cc := cs.cc
+	ctx := cs.ctx
+	cc.mu.Lock()
+	defer cc.mu.Unlock()
+	for {
+		if cc.closed {
+			return 0, errClientConnClosed
+		}
+		if cs.reqBodyClosed != nil {
+			return 0, errStopReqBodyWrite
+		}
+		select {
+		case <-cs.abort:
+			return 0, cs.abortErr
+		case <-ctx.Done():
+			return 0, ctx.Err()
+		case <-cs.reqCancel:
+			return 0, errRequestCanceled
+		default:
+		}
+		avail, ok := cs.flow.available()
+		if !ok {
+			return 0, ConnectionError(ErrCodeFlowControl)
+		}
+		if avail > 0 {
+			take := avail
+			if int(take) > maxBytes {
+				take = int32(maxBytes)
 			}
 			cs.flow.take(take)
 			return take, nil

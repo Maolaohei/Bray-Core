@@ -145,3 +145,30 @@ func TestStreamFlushDelayConfigReachesClient(t *testing.T) {
 	}
 	defaults.cancel()
 }
+
+func TestLegacySourcePolicySelectsChromiumClient(t *testing.T) {
+	stream := &internet.MemoryStreamConfig{
+		ProtocolName: "xhttp",
+		ProtocolSettings: &Config{
+			Path: "/stream", Mode: "stream-one",
+			H2Params: []byte(`{"h2Browser":"chromium","streamChunkPolicy":"source"}`),
+		},
+		SecurityType: "tls",
+		SecuritySettings: &tls.Config{
+			Fingerprint:  "chrome",
+			NextProtocol: []string{"h2"},
+		},
+	}
+	_, options, err := DecodeH2Params(stream.ProtocolSettings.(*Config).H2Params)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if options.StreamChunkPolicy != "chromium" {
+		t.Fatalf("legacy source option = %q, want chromium", options.StreamChunkPolicy)
+	}
+	client := createHTTPClient(context.Background(), xnet.TCPDestination(xnet.LocalHostIP, xnet.Port(1)), stream, nil, options, http2.Chromium).(*DefaultDialerClient)
+	defer client.cancel()
+	if client.streamChunkPolicy != "chromium" || client.streamUploadChunk != http2.DefaultMaxStreamBufferBytes {
+		t.Fatalf("legacy source client = policy %q chunk %d, want chromium/%d", client.streamChunkPolicy, client.streamUploadChunk, http2.DefaultMaxStreamBufferBytes)
+	}
+}

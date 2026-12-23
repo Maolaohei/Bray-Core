@@ -23,10 +23,9 @@ const (
 )
 
 // chromiumResponseCoalescing reports whether the server-side full-frame
-// response prototype is selected. Source-boundary shaping is intentionally
-// not layered under it: the handler's writes are handed to net/http as-is.
-func chromiumResponseCoalescing(browser, policy string) bool {
-	return browser == H2BrowserChromium && policy != "source"
+// response prototype is selected for the resolved browser profile.
+func chromiumResponseCoalescing(browser string) bool {
+	return browser == H2BrowserChromium
 }
 
 // effectiveStreamFlushDelay resolves the XHTTP tuning option. Zero selects
@@ -107,38 +106,6 @@ func (r *streamBodyReader) Read(p []byte) (int, error) {
 	_ = r.pipe.SetReadDeadline(time.Time{})
 	return n, nil
 }
-
-// streamSourceChunkReader is the boundary-preserving alternative to the
-// timer-assisted full-frame coalescer. A net.Pipe Read returns after the
-// Write that fed it has been consumed, so one Read reflects one application
-// write (capped at limit) rather than being held open until a fixed frame
-// fills. A 64 KiB write becomes four 16,375-byte slices and one 36-byte
-// tail, like the observed Chrome upload; an 8 KiB write stays an 8 KiB
-// frame. No bytes are added, and there is no delay waiting for unrelated
-// writes to fill a nominal frame.
-type streamSourceChunkReader struct {
-	pipe  net.Conn
-	limit int
-}
-
-func newStreamSourceChunkReader(pipe net.Conn, limit int) *streamSourceChunkReader {
-	if limit <= 0 || limit > chromiumStreamChunkSize {
-		limit = chromiumStreamChunkSize
-	}
-	return &streamSourceChunkReader{pipe: pipe, limit: limit}
-}
-
-func (r *streamSourceChunkReader) Read(p []byte) (int, error) {
-	if len(p) == 0 {
-		return 0, nil
-	}
-	if len(p) > r.limit {
-		p = p[:r.limit]
-	}
-	return r.pipe.Read(p)
-}
-
-func (r *streamSourceChunkReader) Close() error { return r.pipe.Close() }
 
 // responseCoalescer batches a streaming response into Chromium-sized DATA
 // frames. It is attached only to explicitly configured Chromium servers;
@@ -243,6 +210,16 @@ func (c *httpServerConn) runResponseCoalescerWorker() {
 					}
 					b.scheduled = false
 					b.generation++
+				}
+				if !b.closed && b.scheduled {
+					// A Write replaced this generation and scheduled a fresh
+					// wakeup while the expired timer was waiting for c.Mutex.
+					// Keep the worker and consume that wakeup instead of
+					// abandoning it (and the staged tail) on return.
+					generation = <-b.wake
+					resetResponseTimer(timer, delay)
+					c.Unlock()
+					continue
 				}
 				// This worker exits after its delay expires. A later partial
 				// burst starts a fresh worker lazily under the same lock.

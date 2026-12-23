@@ -2,6 +2,7 @@ package splithttp
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -9,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/xtls/xray-core/common/errors"
 	"github.com/xtls/xray-core/common/http2"
 	"github.com/xtls/xray-core/transport/internet/reality"
 	"github.com/xtls/xray-core/transport/internet/tls"
@@ -27,6 +29,8 @@ const (
 	h2StreamFlushField     = "streamFlushDelayMicros"
 	h2StreamChunkField     = "streamChunkPolicy"
 	defaultH2MaxBuffered   = int64(32 << 20)
+
+	streamChunkPolicySourceWarning = `streamChunkPolicy "source" has been removed as a standalone mode and is no longer maintained; using "chromium" instead, which has better stability and Chrome emulation. This compatibility mapping will be removed in a future release, after which "source" will be rejected.`
 )
 
 // H2Options are Bray-Core extensions carried alongside the standard
@@ -52,9 +56,14 @@ type H2Options struct {
 	// It is encoded as streamFlushDelayMicros in JSON.
 	StreamFlushDelay time.Duration
 	// StreamChunkPolicy selects upload shaping for Chromium stream modes.
-	// Empty/"full" keeps the fixed full-frame coalescer; "source" preserves
-	// the boundaries of each io.Writer.Write and only splits at the frame cap.
+	// Empty/"full" keeps the fixed full-frame coalescer; "chromium" lets
+	// overlapping writes fill a bounded queue of full frames while preserving
+	// immediate availability of a trailing partial frame. The removed
+	// "source" value is accepted only as a temporary alias for "chromium".
 	StreamChunkPolicy string
+	// legacySourcePolicy records that the decoded configuration used the
+	// removed "source" alias. NormalizeH2Params rewrites it to "chromium".
+	legacySourcePolicy bool
 }
 
 // h2ParamFields is the JSON-settable part of net/http.HTTP2Config.
@@ -168,8 +177,18 @@ func DecodeH2Params(raw []byte) (*http.HTTP2Config, H2Options, error) {
 				return nil, options, fmt.Errorf("invalid h2Params.%s: expected a string", key)
 			}
 			normalized := strings.ToLower(strings.TrimSpace(valueString))
-			if normalized != "full" && normalized != "source" {
-				return nil, options, fmt.Errorf("invalid h2Params.%s %q: expected full or source", key, valueString)
+			switch normalized {
+			case "source":
+				// "source" was retired as a standalone mode. Keep parsing
+				// old configurations so they transparently use the more
+				// stable Chromium-shaped path, but tell the user that the
+				// compatibility alias itself will eventually be removed.
+				options.legacySourcePolicy = true
+				normalized = "chromium"
+				errors.LogWarning(context.Background(), streamChunkPolicySourceWarning)
+			case "full", "chromium":
+			default:
+				return nil, options, fmt.Errorf("invalid h2Params.%s %q: expected full or chromium", key, valueString)
 			}
 			options.StreamChunkPolicy = normalized
 			continue
@@ -250,6 +269,12 @@ func NormalizeH2Params(raw []byte, browser string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if options.legacySourcePolicy {
+		raw, err = rewriteLegacyStreamChunkPolicy(raw)
+		if err != nil {
+			return nil, fmt.Errorf("normalize legacy h2Params.%s: %w", h2StreamChunkField, err)
+		}
+	}
 	provided := strings.TrimSpace(browser) != ""
 	normalized, err := NormalizeH2Browser(browser)
 	if err != nil {
@@ -281,6 +306,23 @@ func NormalizeH2Params(raw []byte, browser string) ([]byte, error) {
 		return nil, fmt.Errorf("invalid h2Params: %w", err)
 	}
 	return normalizedRaw, nil
+}
+
+// rewriteLegacyStreamChunkPolicy canonicalizes the retired "source" alias in
+// stored configuration. DecodeH2Params has already emitted the one-time
+// warning; rewriting the returned h2Params prevents the same config from
+// warning again when the dialer or listener decodes it at runtime.
+func rewriteLegacyStreamChunkPolicy(raw []byte) ([]byte, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil, err
+	}
+	for key := range fields {
+		if strings.EqualFold(key, h2StreamChunkField) {
+			fields[key] = json.RawMessage(`"chromium"`)
+		}
+	}
+	return json.Marshal(fields)
 }
 
 func decodeH2ParamsDetailed(raw []byte) (*http.HTTP2Config, H2Options, bool, error) {

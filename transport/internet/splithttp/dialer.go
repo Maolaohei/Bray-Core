@@ -262,8 +262,8 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 			maxBufferedBytes = 0
 		}
 		if httpVersion == "2" || httpVersion == "auto" {
-			if h2Options.StreamChunkPolicy == "source" {
-				client.streamChunkPolicy = "source"
+			if h2Options.StreamChunkPolicy == "chromium" {
+				client.streamChunkPolicy = "chromium"
 				client.streamUploadChunk = http2.DefaultMaxStreamBufferBytes
 				if h2Options.MaxStreamBufferBytes > 0 {
 					client.streamUploadChunk = min(client.streamUploadChunk, h2Options.MaxStreamBufferBytes)
@@ -515,17 +515,14 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 	var closed atomic.Int32
 
 	streamClient, isDefaultClient := httpClient.(*DefaultDialerClient)
-	sourceChunks := isDefaultClient && streamClient.streamChunkPolicy == "source" && streamClient.streamUploadChunk > 0 && (mode == "stream-one" || mode == "stream-up")
+	chromiumChunks := isDefaultClient && streamClient.streamChunkPolicy == "chromium" && streamClient.streamUploadChunk > 0 && (mode == "stream-one" || mode == "stream-up")
 	coalesceUpload := isDefaultClient && streamClient.streamUploadChunk > 0 && (mode == "stream-one" || mode == "stream-up")
 	var reader io.Reader
 	var writer io.WriteCloser
-	if sourceChunks {
-		// Keep the largest write-sized slice the pipe returns. net.Pipe ends
-		// a Read when one Write is consumed; no deadline and no padding are
-		// involved. Large writes still split at streamUploadChunk.
-		pipeReader, pipeWriter := stdnet.Pipe()
-		reader = newStreamSourceChunkReader(pipeReader, streamClient.streamUploadChunk)
-		writer = pipeWriter
+	if chromiumChunks {
+		// Keep a bounded supply of full chunks ahead of HTTP/2 while leaving
+		// the newest partial chunk open for writes that overlap the reader.
+		reader, writer = newChromiumStreamPipe(streamClient.streamUploadChunk)
 	} else if coalesceUpload {
 		// net/http would otherwise observe every small Xray write as its own
 		// DATA frame. Coalesce only in-memory chunks; HTTP/2 framing still

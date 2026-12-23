@@ -702,6 +702,45 @@ func (f *Framer) WriteData(streamID uint32, endStream bool, data []byte) error {
 	return f.WriteDataPadded(streamID, endStream, data, nil)
 }
 
+// WriteDataBuffer writes a DATA frame from a caller-supplied buffer whose
+// first DataFrameHeaderLen bytes are reserved for the frame header. It writes
+// the header and payload in one call and does not copy the payload into the
+// Framer's reusable scratch buffer.
+func (f *Framer) WriteDataBuffer(buf []byte, streamID uint32, endStream bool, payloadLen int) error {
+	if !validStreamID(streamID) && !f.AllowIllegalWrites {
+		return errStreamID
+	}
+	if payloadLen < 0 || payloadLen >= 1<<24 {
+		return ErrFrameTooLarge
+	}
+	need := frameHeaderLen + payloadLen
+	if need > len(buf) {
+		return io.ErrShortBuffer
+	}
+	var flags Flags
+	if endStream {
+		flags |= FlagDataEndStream
+	}
+	buf[0] = byte(payloadLen >> 16)
+	buf[1] = byte(payloadLen >> 8)
+	buf[2] = byte(payloadLen)
+	buf[3] = byte(FrameData)
+	buf[4] = byte(flags)
+	buf[5] = byte(streamID >> 24)
+	buf[6] = byte(streamID >> 16)
+	buf[7] = byte(streamID >> 8)
+	buf[8] = byte(streamID)
+	if f.logWrites {
+		f.wbuf = append(f.wbuf[:0], buf[:need]...)
+		f.logWrite()
+	}
+	n, err := f.w.Write(buf[:need])
+	if err == nil && n != need {
+		err = io.ErrShortWrite
+	}
+	return err
+}
+
 // WriteDataPadded writes a DATA frame with optional padding.
 //
 // If pad is nil, the padding bit is not sent.
