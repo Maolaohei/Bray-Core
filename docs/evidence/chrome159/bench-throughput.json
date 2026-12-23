@@ -1,0 +1,134 @@
+{
+  "BenchmarkStreamWireThroughput/download/stream-one/coalesced": {
+    "ns": 3482690.0,
+    "mb": 601.83,
+    "bytes": 21709,
+    "allocs": 391,
+    "samples": 5,
+    "ns_min": 3467983.0,
+    "ns_max": 3692758.0,
+    "mb_min": 567.6,
+    "mb_max": 604.39
+  },
+  "BenchmarkStreamWireThroughput/download/stream-one/source": {
+    "ns": 5143602.0,
+    "mb": 407.5,
+    "bytes": 41760,
+    "allocs": 770,
+    "samples": 5,
+    "ns_min": 5058746.0,
+    "ns_max": 5332062.0,
+    "mb_min": 393.09,
+    "mb_max": 414.33
+  },
+  "BenchmarkStreamWireThroughput/download/stream-one/uncoalesced": {
+    "ns": 5179601.0,
+    "mb": 404.66,
+    "bytes": 41457,
+    "allocs": 770,
+    "samples": 5,
+    "ns_min": 5130636.0,
+    "ns_max": 5694205.0,
+    "mb_min": 368.09,
+    "mb_max": 408.53
+  },
+  "BenchmarkStreamWireThroughput/download/stream-up/coalesced": {
+    "ns": 3444604.0,
+    "mb": 608.49,
+    "bytes": 21792,
+    "allocs": 391,
+    "samples": 5,
+    "ns_min": 3422722.0,
+    "ns_max": 3510212.0,
+    "mb_min": 597.11,
+    "mb_max": 612.38
+  },
+  "BenchmarkStreamWireThroughput/download/stream-up/source": {
+    "ns": 5165363.0,
+    "mb": 405.78,
+    "bytes": 41416,
+    "allocs": 770,
+    "samples": 5,
+    "ns_min": 5007916.0,
+    "ns_max": 5481293.0,
+    "mb_min": 382.39,
+    "mb_max": 418.54
+  },
+  "BenchmarkStreamWireThroughput/download/stream-up/uncoalesced": {
+    "ns": 5490750.0,
+    "mb": 381.73,
+    "bytes": 41637,
+    "allocs": 770,
+    "samples": 5,
+    "ns_min": 5175965.0,
+    "ns_max": 6464947.0,
+    "mb_min": 324.21,
+    "mb_max": 404.95
+  },
+  "BenchmarkStreamWireThroughput/upload/stream-one/coalesced": {
+    "ns": 4392803.0,
+    "mb": 477.14,
+    "bytes": 41802,
+    "allocs": 1242,
+    "samples": 5,
+    "ns_min": 4122561.0,
+    "ns_max": 4573034.0,
+    "mb_min": 458.34,
+    "mb_max": 508.42
+  },
+  "BenchmarkStreamWireThroughput/upload/stream-one/source": {
+    "ns": 5177167.0,
+    "mb": 404.85,
+    "bytes": 43190,
+    "allocs": 1777,
+    "samples": 5,
+    "ns_min": 5040339.0,
+    "ns_max": 5298533.0,
+    "mb_min": 395.58,
+    "mb_max": 415.85
+  },
+  "BenchmarkStreamWireThroughput/upload/stream-one/uncoalesced": {
+    "ns": 5081910.0,
+    "mb": 412.44,
+    "bytes": 40333,
+    "allocs": 1694,
+    "samples": 5,
+    "ns_min": 4795480.0,
+    "ns_max": 6595350.0,
+    "mb_min": 317.8,
+    "mb_max": 437.08
+  },
+  "BenchmarkStreamWireThroughput/upload/stream-up/coalesced": {
+    "ns": 4244264.0,
+    "mb": 493.84,
+    "bytes": 41812,
+    "allocs": 1238,
+    "samples": 5,
+    "ns_min": 3826881.0,
+    "ns_max": 4395166.0,
+    "mb_min": 476.89,
+    "mb_max": 547.7
+  },
+  "BenchmarkStreamWireThroughput/upload/stream-up/source": {
+    "ns": 4979421.0,
+    "mb": 420.93,
+    "bytes": 43886,
+    "allocs": 1802,
+    "samples": 5,
+    "ns_min": 4815890.0,
+    "ns_max": 5469355.0,
+    "mb_min": 383.23,
+    "mb_max": 435.23
+  },
+  "BenchmarkStreamWireThroughput/upload/stream-up/uncoalesced": {
+    "ns": 5034663.0,
+    "mb": 416.31,
+    "bytes": 43749,
+    "allocs": 1792,
+    "samples": 5,
+    "ns_min": 4940106.0,
+    "ns_max": 5289290.0,
+    "mb_min": 396.27,
+    "mb_max": 424.28
+  }
+}

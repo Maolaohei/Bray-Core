@@ -279,6 +279,7 @@ type SplitHTTPConfig struct {
 	Xmux                 XmuxConfig        `json:"xmux"`
 	DownloadSettings     *StreamConfig     `json:"downloadSettings"`
 	H2Params             json.RawMessage   `json:"h2Params"`
+	H2Browser            string            `json:"h2Browser"`
 	Extra                json.RawMessage   `json:"extra"`
 }
 
@@ -328,6 +329,11 @@ func (c *SplitHTTPConfig) Build() (proto.Message, error) {
 
 	if c.XPaddingBytes != (Int32Range{}) && (c.XPaddingBytes.From <= 0 || c.XPaddingBytes.To <= 0) {
 		return nil, errors.New("xPaddingBytes cannot be disabled")
+	}
+
+	h2Params, err := splithttp.NormalizeH2Params(c.H2Params, c.H2Browser)
+	if err != nil {
+		return nil, errors.New("invalid XHTTP HTTP/2 settings").Base(err)
 	}
 
 	if c.XPaddingKey == "" {
@@ -484,7 +490,7 @@ func (c *SplitHTTPConfig) Build() (proto.Message, error) {
 		ServerMaxHeaderBytes: c.ServerMaxHeaderBytes,
 		SessionIDTable:       c.SessionIDTable,
 		SessionIDLength:      newRangeConfig(c.SessionIDLength),
-		H2Params:             c.H2Params,
+		H2Params:             h2Params,
 		Xmux: &splithttp.XmuxConfig{
 			MaxConcurrency:   newRangeConfig(c.Xmux.MaxConcurrency),
 			MaxConnections:   newRangeConfig(c.Xmux.MaxConnections),

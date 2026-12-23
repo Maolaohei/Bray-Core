@@ -6,7 +6,6 @@ import (
 	"crypto/rand"
 	gotls "crypto/tls"
 	"encoding/base64"
-	"encoding/json"
 	"io"
 	"net/http"
 	"runtime"
@@ -45,6 +44,10 @@ type requestHandler struct {
 	sessions       sync.Map
 	localAddr      net.Addr
 	socketSettings *internet.SocketConfig
+	// Explicit Chromium server profile: batch streamed responses into full
+	// DATA frames instead of flushing each small Xray buffer separately.
+	chromiumStreamResponses bool
+	streamFlushDelay        time.Duration
 }
 
 type httpSession struct {
@@ -207,11 +210,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 				writer.WriteHeader(http.StatusBadRequest)
 				return
 			}
-			httpSC := &httpServerConn{
-				Instance:       done.New(),
-				Reader:         request.Body,
-				ResponseWriter: writer,
-			}
+			httpSC := h.newHTTPServerConn(request.Body, writer)
 			err = currentSession.uploadQueue.Push(Packet{
 				Reader: httpSC,
 			})
@@ -380,11 +379,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		writer.WriteHeader(http.StatusOK)
 		writer.(http.Flusher).Flush()
 
-		httpSC := &httpServerConn{
-			Instance:       done.New(),
-			Reader:         request.Body,
-			ResponseWriter: writer,
-		}
+		httpSC := h.newHTTPServerConn(request.Body, writer)
 		localAddr := h.localAddr
 		if la, ok := request.Context().Value(http.LocalAddrContextKey).(net.Addr); ok && la != nil {
 			localAddr = la
@@ -425,6 +420,21 @@ type httpServerConn struct {
 	*done.Instance
 	io.Reader // no need to Close request.Body
 	http.ResponseWriter
+	coalescer *responseCoalescer
+}
+
+func (h *requestHandler) newHTTPServerConn(reader io.Reader, writer http.ResponseWriter) *httpServerConn {
+	c := &httpServerConn{
+		Instance:       done.New(),
+		Reader:         reader,
+		ResponseWriter: writer,
+	}
+	if h.chromiumStreamResponses {
+		if delay := effectiveStreamFlushDelay(h.streamFlushDelay); delay > 0 {
+			c.coalescer = &responseCoalescer{delay: delay}
+		}
+	}
+	return c
 }
 
 func (c *httpServerConn) Write(b []byte) (int, error) {
@@ -433,7 +443,13 @@ func (c *httpServerConn) Write(b []byte) (int, error) {
 	if c.Done() {
 		return 0, io.ErrClosedPipe
 	}
+	if c.coalescer != nil {
+		return c.coalescer.writeLocked(c, b)
+	}
 	n, err := c.ResponseWriter.Write(b)
+	if err == nil && n != len(b) {
+		err = io.ErrShortWrite
+	}
 	if err == nil {
 		c.ResponseWriter.(http.Flusher).Flush()
 	}
@@ -443,7 +459,12 @@ func (c *httpServerConn) Write(b []byte) (int, error) {
 func (c *httpServerConn) Close() error {
 	c.Lock()
 	defer c.Unlock()
-	return c.Instance.Close()
+	flushErr := c.closeCoalescedLocked()
+	closeErr := c.Instance.Close()
+	if flushErr != nil {
+		return flushErr
+	}
+	return closeErr
 }
 
 type Listener struct {
@@ -565,14 +586,15 @@ func ListenXH(ctx context.Context, address net.Address, port net.Port, streamSet
 
 		handler.localAddr = l.listener.Addr()
 
-		var http2Config *http.HTTP2Config
-		if len(l.config.H2Params) > 0 {
-			http2Config = new(http.HTTP2Config)
-			if err := json.Unmarshal(l.config.H2Params, http2Config); err != nil {
-				_ = l.listener.Close()
-				return nil, errors.New("failed to parse HTTP2Config").Base(err)
-			}
+		http2Config, h2Options, err := DecodeH2Params(l.config.H2Params)
+		if err != nil {
+			_ = l.listener.Close()
+			return nil, err
 		}
+		// With source chunking the caller already controls its writes. Leave
+		// them to net/http instead of regrouping the response into fixed frames.
+		handler.chromiumStreamResponses = chromiumResponseCoalescing(h2Options.Browser, h2Options.StreamChunkPolicy)
+		handler.streamFlushDelay = h2Options.StreamFlushDelay
 
 		// server can handle both plaintext HTTP/1.1 and h2c
 		protocols := new(http.Protocols)

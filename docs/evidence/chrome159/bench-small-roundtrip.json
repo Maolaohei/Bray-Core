@@ -1,0 +1,200 @@
+{
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/full/1024B": {
+    "ns": 1021551.0,
+    "mb": 1.0,
+    "bytes": 587,
+    "allocs": 9,
+    "samples": 5,
+    "ns_min": 1015636.0,
+    "ns_max": 1047240.0,
+    "mb_min": 0.98,
+    "mb_max": 1.01
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/full/64B": {
+    "ns": 1027003.0,
+    "mb": 0.06,
+    "bytes": 539,
+    "allocs": 8,
+    "samples": 5,
+    "ns_min": 1023529.0,
+    "ns_max": 1046673.0,
+    "mb_min": 0.06,
+    "mb_max": 0.06
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/full/8192B": {
+    "ns": 1047137.0,
+    "mb": 7.82,
+    "bytes": 842,
+    "allocs": 14,
+    "samples": 5,
+    "ns_min": 1016332.0,
+    "ns_max": 1074350.0,
+    "mb_min": 7.63,
+    "mb_max": 8.06
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/source/1024B": {
+    "ns": 40503.0,
+    "mb": 25.28,
+    "bytes": 187,
+    "allocs": 5,
+    "samples": 5,
+    "ns_min": 38907.0,
+    "ns_max": 41435.0,
+    "mb_min": 24.71,
+    "mb_max": 26.32
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/source/64B": {
+    "ns": 42551.0,
+    "mb": 1.5,
+    "bytes": 165,
+    "allocs": 4,
+    "samples": 5,
+    "ns_min": 39461.0,
+    "ns_max": 59377.0,
+    "mb_min": 1.08,
+    "mb_max": 1.62
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/source/8192B": {
+    "ns": 82643.0,
+    "mb": 99.12,
+    "bytes": 340,
+    "allocs": 10,
+    "samples": 5,
+    "ns_min": 76544.0,
+    "ns_max": 121658.0,
+    "mb_min": 67.34,
+    "mb_max": 107.02
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/uncoalesced/1024B": {
+    "ns": 40507.0,
+    "mb": 25.28,
+    "bytes": 187,
+    "allocs": 5,
+    "samples": 5,
+    "ns_min": 39086.0,
+    "ns_max": 41564.0,
+    "mb_min": 24.64,
+    "mb_max": 26.2
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/uncoalesced/64B": {
+    "ns": 37746.0,
+    "mb": 1.7,
+    "bytes": 165,
+    "allocs": 4,
+    "samples": 5,
+    "ns_min": 36609.0,
+    "ns_max": 74573.0,
+    "mb_min": 0.86,
+    "mb_max": 1.75
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-one/uncoalesced/8192B": {
+    "ns": 87851.0,
+    "mb": 93.25,
+    "bytes": 351,
+    "allocs": 10,
+    "samples": 5,
+    "ns_min": 74352.0,
+    "ns_max": 416348.0,
+    "mb_min": 19.68,
+    "mb_max": 110.18
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/full/1024B": {
+    "ns": 4160658.0,
+    "mb": 0.25,
+    "bytes": 709,
+    "allocs": 10,
+    "samples": 5,
+    "ns_min": 1017816.0,
+    "ns_max": 5245654.0,
+    "mb_min": 0.2,
+    "mb_max": 1.01
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/full/64B": {
+    "ns": 4091090.0,
+    "mb": 0.02,
+    "bytes": 687,
+    "allocs": 9,
+    "samples": 5,
+    "ns_min": 3359387.0,
+    "ns_max": 6375657.0,
+    "mb_min": 0.01,
+    "mb_max": 0.02
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/full/8192B": {
+    "ns": 1038384.0,
+    "mb": 7.89,
+    "bytes": 843,
+    "allocs": 14,
+    "samples": 5,
+    "ns_min": 1020343.0,
+    "ns_max": 1052610.0,
+    "mb_min": 7.78,
+    "mb_max": 8.03
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/source/1024B": {
+    "ns": 40213.0,
+    "mb": 25.46,
+    "bytes": 187,
+    "allocs": 5,
+    "samples": 5,
+    "ns_min": 39755.0,
+    "ns_max": 40950.0,
+    "mb_min": 25.01,
+    "mb_max": 25.76
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/source/64B": {
+    "ns": 292591.0,
+    "mb": 0.22,
+    "bytes": 179,
+    "allocs": 4,
+    "samples": 5,
+    "ns_min": 243457.0,
+    "ns_max": 960385.0,
+    "mb_min": 0.07,
+    "mb_max": 0.26
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/source/8192B": {
+    "ns": 73818.0,
+    "mb": 110.98,
+    "bytes": 344,
+    "allocs": 10,
+    "samples": 5,
+    "ns_min": 68267.0,
+    "ns_max": 74227.0,
+    "mb_min": 110.36,
+    "mb_max": 120.0
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/uncoalesced/1024B": {
+    "ns": 40086.0,
+    "mb": 25.54,
+    "bytes": 188,
+    "allocs": 5,
+    "samples": 5,
+    "ns_min": 38505.0,
+    "ns_max": 40278.0,
+    "mb_min": 25.42,
+    "mb_max": 26.59
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/uncoalesced/64B": {
+    "ns": 115563.0,
+    "mb": 0.55,
+    "bytes": 167,
+    "allocs": 4,
+    "samples": 5,
+    "ns_min": 81344.0,
+    "ns_max": 335991.0,
+    "mb_min": 0.19,
+    "mb_max": 0.79
+  },
+  "BenchmarkStreamWireSmallRoundTrip/stream-up/uncoalesced/8192B": {
+    "ns": 71339.0,
+    "mb": 114.83,
+    "bytes": 332,
+    "allocs": 10,
+    "samples": 5,
+    "ns_min": 69644.0,
+    "ns_max": 72004.0,
+    "mb_min": 113.77,
+    "mb_max": 117.63
+  }
+}

@@ -1,0 +1,1432 @@
+2026/12/23 07:29:54.779390 [Info] transport/internet/splithttp: xhttp: timed out waiting for connection
+2026/12/23 07:29:54.779390 [Info] transport/internet/splithttp: failed to GET http://example.invalid/ > Get "http://example.invalid/": context canceled
+2026/12/23 07:29:54.779390 [Info] transport/internet/splithttp: failed to send upload, attempt 1 > transient upload error
+2026/12/23 07:29:54.781085 [Info] transport/internet/splithttp: failed to send upload, attempt 2 > transient upload error
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 3
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 1
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 2
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 3
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 4
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 5
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 6
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 7
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 8
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 9
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 10
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 11
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 12
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 13
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 14
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 15
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 16
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 17
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 18
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 19
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 20
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 21
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 22
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 23
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 24
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 25
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 26
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 27
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 28
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 29
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 30
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 31
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.893451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.894993 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56155
+2026/12/23 07:29:54.894993 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.894993 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56155, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:54.894993 [Debug] transport/internet: dialing to tcp:localhost:56155
+test2
+2026/12/23 07:29:54.902779 [Debug] transport/internet: dialing to tcp:localhost:56155
+string is 8
+2026/12/23 07:29:54.903812 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.903812 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56155, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:54.904326 [Debug] transport/internet: dialing to tcp:localhost:56155
+2026/12/23 07:29:54.904926 [Debug] transport/internet: dialing to tcp:localhost:56155
+2026/12/23 07:29:54.905443 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:54.905963 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56164
+2026/12/23 07:29:54.905963 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.905963 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56164, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:54.905963 [Debug] transport/internet: dialing to tcp:localhost:56164
+2026/12/23 07:29:54.906507 [Debug] transport/internet: dialing to tcp:localhost:56164
+2026/12/23 07:29:54.907545 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:54.908065 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56169
+2026/12/23 07:29:54.908065 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:54.908065 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56169, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:54.908065 [Debug] transport/internet: dialing to tcp:localhost:56169
+2026/12/23 07:29:54.910139 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:54.910659 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56172
+2026/12/23 07:29:54.911181 [Info] transport/internet/splithttp: failed to validate path, request:/, config:/shs/
+2026/12/23 07:29:54.911181 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:54.911705 [Info] transport/internet/splithttp: listening QUIC for XHTTP/3 on 127.0.0.1:49453
+2026/12/23 07:29:55.911875 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:55.911875 [Info] transport/internet/splithttp: XHTTP is dialing to udp:localhost:49453, mode packet-up, HTTP version 3, host localhost
+2026/12/23 07:29:55.911875 [Debug] transport/internet: dialing to udp:localhost:49453
+2026/12/23 07:29:56.044561 [Error] transport/internet/splithttp: failed to serve HTTP/3 for XHTTP/3 > http: Server closed
+2026/12/23 07:29:56.049040 [Info] transport/internet/splithttp: listening unix for XHTTP on C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock:0
+2026/12/23 07:29:56.049040 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.049040 [Info] transport/internet/splithttp: XHTTP is dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock, mode packet-up, HTTP version 1.1, host example.com
+2026/12/23 07:29:56.049040 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock
+test2
+2026/12/23 07:29:56.049040 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock
+string is 8
+2026/12/23 07:29:56.049563 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.049563 [Info] transport/internet/splithttp: XHTTP is dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock, mode packet-up, HTTP version 1.1, host example.com
+2026/12/23 07:29:56.049563 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock
+2026/12/23 07:29:56.049563 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3286995942\001/server.sock
+2026/12/23 07:29:56.050582 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.052157 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56184
+2026/12/23 07:29:56.052157 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.052157 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56184, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.052157 [Debug] transport/internet: dialing to tcp:localhost:56184
+test2
+2026/12/23 07:29:56.053214 [Debug] transport/internet: dialing to tcp:localhost:56184
+string is 8
+2026/12/23 07:29:56.054781 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.054781 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56189
+2026/12/23 07:29:56.055302 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.055302 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56189, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.055302 [Debug] transport/internet: dialing to tcp:localhost:56189
+2026/12/23 07:29:56.055813 [Debug] transport/internet: dialing to tcp:localhost:56189
+2026/12/23 07:29:56.085948 [Debug] transport/internet: dialing to tcp:localhost:56189
+string is 8
+2026/12/23 07:29:56.087563 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.088136 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56196
+2026/12/23 07:29:56.088136 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.088136 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56196, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.088136 [Debug] transport/internet: dialing to tcp:localhost:56196
+2026/12/23 07:29:56.089196 [Debug] transport/internet: dialing to tcp:localhost:56196
+2026/12/23 07:29:56.090255 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.090778 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56201
+2026/12/23 07:29:56.090778 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.090778 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56201, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.090778 [Debug] transport/internet: dialing to tcp:localhost:56201
+2026/12/23 07:29:56.091297 [Debug] transport/internet: dialing to tcp:localhost:56201
+2026/12/23 07:29:56.092336 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.092336 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56206
+2026/12/23 07:29:56.092336 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.092336 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56206, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.092336 [Debug] transport/internet: dialing to tcp:localhost:56206
+2026/12/23 07:29:56.093391 [Debug] transport/internet: dialing to tcp:localhost:56206
+2026/12/23 07:29:56.094467 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.094993 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56211
+2026/12/23 07:29:56.094993 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.094993 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56211, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.095512 [Debug] transport/internet: dialing to tcp:localhost:56211
+2026/12/23 07:29:56.096046 [Debug] transport/internet: dialing to tcp:localhost:56211
+2026/12/23 07:29:56.097083 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.097604 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56216
+2026/12/23 07:29:56.097604 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.097604 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56216, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.097604 [Debug] transport/internet: dialing to tcp:localhost:56216
+2026/12/23 07:29:56.098136 [Debug] transport/internet: dialing to tcp:localhost:56216
+2026/12/23 07:29:56.099199 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.099199 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56221
+2026/12/23 07:29:56.099199 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.099199 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56221, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.099723 [Debug] transport/internet: dialing to tcp:localhost:56221
+2026/12/23 07:29:56.100249 [Debug] transport/internet: dialing to tcp:localhost:56221
+2026/12/23 07:29:56.101318 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.101846 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56226
+2026/12/23 07:29:56.101846 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.101846 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56226, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.101846 [Debug] transport/internet: dialing to tcp:localhost:56226
+2026/12/23 07:29:56.103484 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.103484 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56229
+2026/12/23 07:29:56.103484 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.103484 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56229, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.103484 [Debug] transport/internet: dialing to tcp:localhost:56229
+2026/12/23 07:29:56.104001 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.104526 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56232
+2026/12/23 07:29:56.104526 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.104526 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56232, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.104526 [Debug] transport/internet: dialing to tcp:localhost:56232
+2026/12/23 07:29:56.105565 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.105565 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56235
+2026/12/23 07:29:56.105565 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.105565 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56235, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.105565 [Debug] transport/internet: dialing to tcp:localhost:56235
+2026/12/23 07:29:56.107139 [Debug] transport/internet: dialing to tcp:localhost:56235
+2026/12/23 07:29:56.108195 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.108195 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56240
+2026/12/23 07:29:56.108195 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.108195 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56240, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.108195 [Debug] transport/internet: dialing to tcp:localhost:56240
+2026/12/23 07:29:56.108722 [Debug] transport/internet: dialing to tcp:localhost:56240
+2026/12/23 07:29:56.110402 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.110929 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56245
+2026/12/23 07:29:56.110929 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.110929 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56245, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.111451 [Debug] transport/internet: dialing to tcp:localhost:56245
+2026/12/23 07:29:56.112557 [Debug] transport/internet: dialing to tcp:localhost:56245
+2026/12/23 07:29:56.113603 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.114660 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56250
+2026/12/23 07:29:56.114660 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.114660 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56250, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.114660 [Debug] transport/internet: dialing to tcp:localhost:56250
+2026/12/23 07:29:56.117793 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.118463 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56253
+2026/12/23 07:29:56.118463 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.118463 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56253, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.118463 [Debug] transport/internet: dialing to tcp:localhost:56253
+2026/12/23 07:29:56.121614 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.122664 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56256
+2026/12/23 07:29:56.122664 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.122664 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56256, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.122664 [Debug] transport/internet: dialing to tcp:localhost:56256
+2026/12/23 07:29:56.126853 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.127889 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56259
+2026/12/23 07:29:56.127889 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.128419 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56259, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.128419 [Debug] transport/internet: dialing to tcp:localhost:56259
+2026/12/23 07:29:56.132078 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.132598 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56262
+2026/12/23 07:29:56.133166 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.133166 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56262, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.133166 [Debug] transport/internet: dialing to tcp:localhost:56262
+2026/12/23 07:29:56.137812 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.138871 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56265
+2026/12/23 07:29:56.138871 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.139384 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56265, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.139384 [Debug] transport/internet: dialing to tcp:localhost:56265
+2026/12/23 07:29:56.143558 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.144565 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56268
+2026/12/23 07:29:56.144565 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.144565 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56268, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:56.144565 [Debug] transport/internet: dialing to tcp:localhost:56268
+2026/12/23 07:29:56.149160 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.149666 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56271
+2026/12/23 07:29:56.149666 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.149666 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56271, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:56.149666 [Debug] transport/internet: dialing to tcp:localhost:56271
+2026/12/23 07:29:56.154587 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.155594 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56274
+2026/12/23 07:29:56.155594 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.155594 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56274, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:56.155594 [Debug] transport/internet: dialing to tcp:localhost:56274
+2026/12/23 07:29:56.160258 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.160258 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56277
+2026/12/23 07:29:56.160258 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.160258 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56277, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.161838 [Debug] transport/internet: dialing to tcp:localhost:56277
+2026/12/23 07:29:56.164270 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.164775 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56280
+2026/12/23 07:29:56.164775 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.164775 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56280, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.164775 [Debug] transport/internet: dialing to tcp:localhost:56280
+2026/12/23 07:29:56.168411 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.169418 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56283
+2026/12/23 07:29:56.169418 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.169418 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56283, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.169418 [Debug] transport/internet: dialing to tcp:localhost:56283
+2026/12/23 07:29:56.172931 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.172931 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56286
+2026/12/23 07:29:56.173932 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.173932 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56288
+2026/12/23 07:29:56.173932 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.178957 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56290
+2026/12/23 07:29:56.178957 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.178957 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56291, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.178957 [Debug] transport/internet: dialing to tcp:127.0.0.1:56291
+2026/12/23 07:29:56.190581 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.191589 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56294
+2026/12/23 07:29:56.191589 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.191589 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56295, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.191589 [Debug] transport/internet: dialing to tcp:127.0.0.1:56295
+2026/12/23 07:29:56.204766 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.205767 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56298
+2026/12/23 07:29:56.205767 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.205767 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56299, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.205767 [Debug] transport/internet: dialing to tcp:127.0.0.1:56299
+2026/12/23 07:29:56.218095 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.218610 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56302
+2026/12/23 07:29:56.219152 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.219152 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56303, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.219152 [Debug] transport/internet: dialing to tcp:127.0.0.1:56303
+2026/12/23 07:29:56.243696 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.244755 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56306
+2026/12/23 07:29:56.244755 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.244755 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56307, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.244755 [Debug] transport/internet: dialing to tcp:127.0.0.1:56307
+2026/12/23 07:29:56.254073 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.255112 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56310
+2026/12/23 07:29:56.255634 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.255634 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56311, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.256202 [Debug] transport/internet: dialing to tcp:127.0.0.1:56311
+2026/12/23 07:29:56.268670 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.269200 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56314
+2026/12/23 07:29:56.269200 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.269729 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56315, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.269729 [Debug] transport/internet: dialing to tcp:127.0.0.1:56315
+2026/12/23 07:29:56.279015 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.279535 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56318
+2026/12/23 07:29:56.279535 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.279535 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56319, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:56.280542 [Debug] transport/internet: dialing to tcp:127.0.0.1:56319
+2026/12/23 07:29:56.290892 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.342977 [Info] transport/internet/splithttp: xhttp: timed out waiting for connection
+2026/12/23 07:29:56.342977 [Info] transport/internet/splithttp: failed to GET http://example.invalid/ > Get "http://example.invalid/": context canceled
+2026/12/23 07:29:56.342977 [Info] transport/internet/splithttp: failed to send upload, attempt 1 > transient upload error
+2026/12/23 07:29:56.344572 [Info] transport/internet/splithttp: failed to send upload, attempt 2 > transient upload error
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 3
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458408 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 1
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 2
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 3
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 4
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 5
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 6
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 7
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 8
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 9
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 10
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 11
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 12
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 13
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 14
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 15
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 16
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 17
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 18
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 19
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 20
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 21
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 22
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 23
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 24
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 25
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 26
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 27
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 28
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 29
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 30
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 31
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56322
+2026/12/23 07:29:56.458938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.458938 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56322, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.458938 [Debug] transport/internet: dialing to tcp:localhost:56322
+test2
+2026/12/23 07:29:56.459975 [Debug] transport/internet: dialing to tcp:localhost:56322
+string is 8
+2026/12/23 07:29:56.461031 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.461031 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56322, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.461031 [Debug] transport/internet: dialing to tcp:localhost:56322
+2026/12/23 07:29:56.462072 [Debug] transport/internet: dialing to tcp:localhost:56322
+2026/12/23 07:29:56.462596 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.463116 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56331
+2026/12/23 07:29:56.463116 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.463116 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56331, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:56.463116 [Debug] transport/internet: dialing to tcp:localhost:56331
+2026/12/23 07:29:56.463629 [Debug] transport/internet: dialing to tcp:localhost:56331
+2026/12/23 07:29:56.464666 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.465185 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56336
+2026/12/23 07:29:56.465185 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:56.465708 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56336, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:56.465708 [Debug] transport/internet: dialing to tcp:localhost:56336
+2026/12/23 07:29:56.467267 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.467267 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56339
+2026/12/23 07:29:56.467789 [Info] transport/internet/splithttp: failed to validate path, request:/, config:/shs/
+2026/12/23 07:29:56.467789 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:56.467789 [Info] transport/internet/splithttp: listening QUIC for XHTTP/3 on 127.0.0.1:49506
+2026/12/23 07:29:57.468336 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.468336 [Info] transport/internet/splithttp: XHTTP is dialing to udp:localhost:49506, mode packet-up, HTTP version 3, host localhost
+2026/12/23 07:29:57.468336 [Debug] transport/internet: dialing to udp:localhost:49506
+2026/12/23 07:29:57.602145 [Error] transport/internet/splithttp: failed to serve HTTP/3 for XHTTP/3 > http: Server closed
+2026/12/23 07:29:57.603272 [Info] transport/internet/splithttp: listening unix for XHTTP on C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock:0
+2026/12/23 07:29:57.603272 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.603272 [Info] transport/internet/splithttp: XHTTP is dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock, mode packet-up, HTTP version 1.1, host example.com
+2026/12/23 07:29:57.603272 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock
+test2
+2026/12/23 07:29:57.603272 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock
+string is 8
+2026/12/23 07:29:57.603788 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.603788 [Info] transport/internet/splithttp: XHTTP is dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock, mode packet-up, HTTP version 1.1, host example.com
+2026/12/23 07:29:57.603788 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock
+2026/12/23 07:29:57.603788 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix784785412\001/server.sock
+2026/12/23 07:29:57.604307 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.605340 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56343
+2026/12/23 07:29:57.605340 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.605340 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56343, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.605855 [Debug] transport/internet: dialing to tcp:localhost:56343
+test2
+2026/12/23 07:29:57.606377 [Debug] transport/internet: dialing to tcp:localhost:56343
+string is 8
+2026/12/23 07:29:57.607409 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.607933 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56348
+2026/12/23 07:29:57.607933 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.607933 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56348, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.607933 [Debug] transport/internet: dialing to tcp:localhost:56348
+2026/12/23 07:29:57.608451 [Debug] transport/internet: dialing to tcp:localhost:56348
+2026/12/23 07:29:57.639011 [Debug] transport/internet: dialing to tcp:localhost:56348
+string is 8
+2026/12/23 07:29:57.640144 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.640144 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56356
+2026/12/23 07:29:57.640144 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.640144 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56356, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.640144 [Debug] transport/internet: dialing to tcp:localhost:56356
+2026/12/23 07:29:57.641180 [Debug] transport/internet: dialing to tcp:localhost:56356
+2026/12/23 07:29:57.641696 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.642211 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56361
+2026/12/23 07:29:57.642211 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.642211 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56361, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.642211 [Debug] transport/internet: dialing to tcp:localhost:56361
+2026/12/23 07:29:57.642731 [Debug] transport/internet: dialing to tcp:localhost:56361
+2026/12/23 07:29:57.643773 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.643773 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56366
+2026/12/23 07:29:57.643773 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.643773 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56366, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.643773 [Debug] transport/internet: dialing to tcp:localhost:56366
+2026/12/23 07:29:57.644808 [Debug] transport/internet: dialing to tcp:localhost:56366
+2026/12/23 07:29:57.645333 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.645333 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56371
+2026/12/23 07:29:57.645333 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.645333 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56371, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.645333 [Debug] transport/internet: dialing to tcp:localhost:56371
+2026/12/23 07:29:57.645848 [Debug] transport/internet: dialing to tcp:localhost:56371
+2026/12/23 07:29:57.646886 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.646886 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56376
+2026/12/23 07:29:57.646886 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.646886 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56376, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.646886 [Debug] transport/internet: dialing to tcp:localhost:56376
+2026/12/23 07:29:57.647406 [Debug] transport/internet: dialing to tcp:localhost:56376
+2026/12/23 07:29:57.648444 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.648444 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56381
+2026/12/23 07:29:57.648444 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.648444 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56381, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.648444 [Debug] transport/internet: dialing to tcp:localhost:56381
+2026/12/23 07:29:57.648961 [Debug] transport/internet: dialing to tcp:localhost:56381
+2026/12/23 07:29:57.649481 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.650001 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56386
+2026/12/23 07:29:57.650001 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.650001 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56386, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.650001 [Debug] transport/internet: dialing to tcp:localhost:56386
+2026/12/23 07:29:57.650517 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.650517 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56389
+2026/12/23 07:29:57.650517 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.650517 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56389, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.650517 [Debug] transport/internet: dialing to tcp:localhost:56389
+2026/12/23 07:29:57.651558 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.651558 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56392
+2026/12/23 07:29:57.651558 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.651558 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56392, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.651558 [Debug] transport/internet: dialing to tcp:localhost:56392
+2026/12/23 07:29:57.652597 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.652597 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56395
+2026/12/23 07:29:57.652597 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.652597 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56395, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.652597 [Debug] transport/internet: dialing to tcp:localhost:56395
+2026/12/23 07:29:57.653635 [Debug] transport/internet: dialing to tcp:localhost:56395
+2026/12/23 07:29:57.654150 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.654150 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56400
+2026/12/23 07:29:57.654150 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.654150 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56400, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.654150 [Debug] transport/internet: dialing to tcp:localhost:56400
+2026/12/23 07:29:57.654668 [Debug] transport/internet: dialing to tcp:localhost:56400
+2026/12/23 07:29:57.655187 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.655741 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56405
+2026/12/23 07:29:57.655741 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.655741 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56405, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.655741 [Debug] transport/internet: dialing to tcp:localhost:56405
+2026/12/23 07:29:57.656781 [Debug] transport/internet: dialing to tcp:localhost:56405
+2026/12/23 07:29:57.657303 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.657821 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56410
+2026/12/23 07:29:57.657821 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.657821 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56410, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.657821 [Debug] transport/internet: dialing to tcp:localhost:56410
+2026/12/23 07:29:57.659372 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.659973 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56413
+2026/12/23 07:29:57.659973 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.659973 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56413, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.659973 [Debug] transport/internet: dialing to tcp:localhost:56413
+2026/12/23 07:29:57.661524 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.662036 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56416
+2026/12/23 07:29:57.662036 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.662036 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56416, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.662036 [Debug] transport/internet: dialing to tcp:localhost:56416
+2026/12/23 07:29:57.663581 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.664106 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56419
+2026/12/23 07:29:57.664106 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.664106 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56419, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.664106 [Debug] transport/internet: dialing to tcp:localhost:56419
+2026/12/23 07:29:57.665645 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.665645 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56422
+2026/12/23 07:29:57.665645 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.666156 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56422, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.666156 [Debug] transport/internet: dialing to tcp:localhost:56422
+2026/12/23 07:29:57.668196 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.668707 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56425
+2026/12/23 07:29:57.668707 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.668707 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56425, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.669712 [Debug] transport/internet: dialing to tcp:localhost:56425
+2026/12/23 07:29:57.671815 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.671815 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56428
+2026/12/23 07:29:57.671815 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.671815 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56428, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:57.671815 [Debug] transport/internet: dialing to tcp:localhost:56428
+2026/12/23 07:29:57.674843 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.674843 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56431
+2026/12/23 07:29:57.674843 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.674843 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56431, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:57.674843 [Debug] transport/internet: dialing to tcp:localhost:56431
+2026/12/23 07:29:57.677461 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.677461 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56434
+2026/12/23 07:29:57.677461 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.677972 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56434, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:57.677972 [Debug] transport/internet: dialing to tcp:localhost:56434
+2026/12/23 07:29:57.680021 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.680021 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56437
+2026/12/23 07:29:57.680021 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.680021 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56437, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.680021 [Debug] transport/internet: dialing to tcp:localhost:56437
+2026/12/23 07:29:57.681210 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.682210 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56440
+2026/12/23 07:29:57.682210 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.682210 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56440, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.682210 [Debug] transport/internet: dialing to tcp:localhost:56440
+2026/12/23 07:29:57.684210 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.684210 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56443
+2026/12/23 07:29:57.685209 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.685209 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56443, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.685209 [Debug] transport/internet: dialing to tcp:localhost:56443
+2026/12/23 07:29:57.686210 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.686210 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56446
+2026/12/23 07:29:57.686210 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.687211 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56448
+2026/12/23 07:29:57.687211 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.689722 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56450
+2026/12/23 07:29:57.689722 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.689722 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56451, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.689722 [Debug] transport/internet: dialing to tcp:127.0.0.1:56451
+2026/12/23 07:29:57.696264 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.696777 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56454
+2026/12/23 07:29:57.696777 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.696777 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56455, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.696777 [Debug] transport/internet: dialing to tcp:127.0.0.1:56455
+2026/12/23 07:29:57.707141 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.707141 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56459
+2026/12/23 07:29:57.707141 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.707141 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56460, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.707141 [Debug] transport/internet: dialing to tcp:127.0.0.1:56460
+2026/12/23 07:29:57.714551 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.714551 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56463
+2026/12/23 07:29:57.714551 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.715557 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56464, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.715557 [Debug] transport/internet: dialing to tcp:127.0.0.1:56464
+2026/12/23 07:29:57.736232 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.736752 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56467
+2026/12/23 07:29:57.736752 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.736752 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56468, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.736752 [Debug] transport/internet: dialing to tcp:127.0.0.1:56468
+2026/12/23 07:29:57.743021 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.743548 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56471
+2026/12/23 07:29:57.743548 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.743548 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56472, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.743548 [Debug] transport/internet: dialing to tcp:127.0.0.1:56472
+2026/12/23 07:29:57.750863 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.751383 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56475
+2026/12/23 07:29:57.751383 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.751383 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56476, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.751383 [Debug] transport/internet: dialing to tcp:127.0.0.1:56476
+2026/12/23 07:29:57.757619 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.758133 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56479
+2026/12/23 07:29:57.758133 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.758657 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56480, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:57.758657 [Debug] transport/internet: dialing to tcp:127.0.0.1:56480
+2026/12/23 07:29:57.767961 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.820074 [Info] transport/internet/splithttp: xhttp: timed out waiting for connection
+2026/12/23 07:29:57.820074 [Info] transport/internet/splithttp: failed to GET http://example.invalid/ > Get "http://example.invalid/": context canceled
+2026/12/23 07:29:57.820074 [Info] transport/internet/splithttp: failed to send upload, attempt 1 > transient upload error
+2026/12/23 07:29:57.821592 [Info] transport/internet/splithttp: failed to send upload, attempt 2 > transient upload error
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 1
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 2
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = 3
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: removing xmuxClient, IsClosed() = false, Running = 0, leftUsage = 0, LeftRequests = 2147483647, UnreusableAt = 0001-01-01 00:00:00 +0000 UTC
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 1
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 2
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 3
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 4
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 5
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 6
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 7
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 8
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 9
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 10
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 11
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 12
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 13
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 14
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 15
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 16
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 17
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 18
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 19
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 20
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 21
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 22
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 23
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 24
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 25
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 26
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 27
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 28
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 29
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 30
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = 31
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56483
+2026/12/23 07:29:57.933257 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.933257 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56483, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.933257 [Debug] transport/internet: dialing to tcp:localhost:56483
+test2
+2026/12/23 07:29:57.934277 [Debug] transport/internet: dialing to tcp:localhost:56483
+string is 8
+2026/12/23 07:29:57.935314 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.935314 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56483, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.935314 [Debug] transport/internet: dialing to tcp:localhost:56483
+2026/12/23 07:29:57.935837 [Debug] transport/internet: dialing to tcp:localhost:56483
+2026/12/23 07:29:57.936892 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.936892 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56492
+2026/12/23 07:29:57.936892 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.936892 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56492, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:57.936892 [Debug] transport/internet: dialing to tcp:localhost:56492
+2026/12/23 07:29:57.937406 [Debug] transport/internet: dialing to tcp:localhost:56492
+2026/12/23 07:29:57.938446 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.938446 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56497
+2026/12/23 07:29:57.938446 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:57.938446 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56497, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:57.938446 [Debug] transport/internet: dialing to tcp:localhost:56497
+2026/12/23 07:29:57.941055 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.941055 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56500
+2026/12/23 07:29:57.941594 [Info] transport/internet/splithttp: failed to validate path, request:/, config:/shs/
+2026/12/23 07:29:57.941594 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:57.942111 [Info] transport/internet/splithttp: listening QUIC for XHTTP/3 on 127.0.0.1:49508
+2026/12/23 07:29:58.942406 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:58.942406 [Info] transport/internet/splithttp: XHTTP is dialing to udp:localhost:49508, mode packet-up, HTTP version 3, host localhost
+2026/12/23 07:29:58.942406 [Debug] transport/internet: dialing to udp:localhost:49508
+2026/12/23 07:29:59.075023 [Error] transport/internet/splithttp: failed to serve HTTP/3 for XHTTP/3 > http: Server closed
+2026/12/23 07:29:59.076666 [Info] transport/internet/splithttp: listening unix for XHTTP on C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock:0
+2026/12/23 07:29:59.076666 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.076666 [Info] transport/internet/splithttp: XHTTP is dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock, mode packet-up, HTTP version 1.1, host example.com
+2026/12/23 07:29:59.076666 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock
+test2
+2026/12/23 07:29:59.076666 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock
+string is 8
+2026/12/23 07:29:59.077234 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.077234 [Info] transport/internet/splithttp: XHTTP is dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock, mode packet-up, HTTP version 1.1, host example.com
+2026/12/23 07:29:59.077234 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock
+2026/12/23 07:29:59.077234 [Debug] transport/internet: dialing to unix:C:\Users\Admin\AppData\Local\Temp\Test_ListenXHAndDial_Unix3589641339\001/server.sock
+2026/12/23 07:29:59.077756 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.078791 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56502
+2026/12/23 07:29:59.078791 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.078791 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56502, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.078791 [Debug] transport/internet: dialing to tcp:localhost:56502
+test2
+2026/12/23 07:29:59.079822 [Debug] transport/internet: dialing to tcp:localhost:56502
+string is 8
+2026/12/23 07:29:59.080335 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.080853 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56507
+2026/12/23 07:29:59.080853 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.080853 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56507, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.080853 [Debug] transport/internet: dialing to tcp:localhost:56507
+2026/12/23 07:29:59.081373 [Debug] transport/internet: dialing to tcp:localhost:56507
+2026/12/23 07:29:59.111750 [Debug] transport/internet: dialing to tcp:localhost:56507
+string is 8
+2026/12/23 07:29:59.112785 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.113307 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56515
+2026/12/23 07:29:59.113307 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.113307 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56515, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.113307 [Debug] transport/internet: dialing to tcp:localhost:56515
+2026/12/23 07:29:59.113822 [Debug] transport/internet: dialing to tcp:localhost:56515
+2026/12/23 07:29:59.114866 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.114866 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56520
+2026/12/23 07:29:59.114866 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.114866 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56520, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.114866 [Debug] transport/internet: dialing to tcp:localhost:56520
+2026/12/23 07:29:59.115387 [Debug] transport/internet: dialing to tcp:localhost:56520
+2026/12/23 07:29:59.116428 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.116428 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56525
+2026/12/23 07:29:59.116428 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.116428 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56525, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.116428 [Debug] transport/internet: dialing to tcp:localhost:56525
+2026/12/23 07:29:59.117471 [Debug] transport/internet: dialing to tcp:localhost:56525
+2026/12/23 07:29:59.117987 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.117987 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56530
+2026/12/23 07:29:59.117987 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.117987 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56530, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.117987 [Debug] transport/internet: dialing to tcp:localhost:56530
+2026/12/23 07:29:59.118506 [Debug] transport/internet: dialing to tcp:localhost:56530
+2026/12/23 07:29:59.119551 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.119551 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56535
+2026/12/23 07:29:59.119551 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.119551 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56535, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.119551 [Debug] transport/internet: dialing to tcp:localhost:56535
+2026/12/23 07:29:59.120068 [Debug] transport/internet: dialing to tcp:localhost:56535
+2026/12/23 07:29:59.120586 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.120586 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56540
+2026/12/23 07:29:59.120586 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.120586 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56540, mode stream-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.120586 [Debug] transport/internet: dialing to tcp:localhost:56540
+2026/12/23 07:29:59.121111 [Debug] transport/internet: dialing to tcp:localhost:56540
+2026/12/23 07:29:59.122169 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.122169 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56545
+2026/12/23 07:29:59.122169 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.122169 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56545, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.122169 [Debug] transport/internet: dialing to tcp:localhost:56545
+2026/12/23 07:29:59.123219 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.123745 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56548
+2026/12/23 07:29:59.123745 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.123745 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56548, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.123745 [Debug] transport/internet: dialing to tcp:localhost:56548
+2026/12/23 07:29:59.124784 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.124784 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56551
+2026/12/23 07:29:59.124784 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.124784 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56551, mode stream-one, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.124784 [Debug] transport/internet: dialing to tcp:localhost:56551
+2026/12/23 07:29:59.125823 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.125823 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56554
+2026/12/23 07:29:59.125823 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.125823 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56554, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.125823 [Debug] transport/internet: dialing to tcp:localhost:56554
+2026/12/23 07:29:59.126344 [Debug] transport/internet: dialing to tcp:localhost:56554
+2026/12/23 07:29:59.127378 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.127378 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56559
+2026/12/23 07:29:59.127378 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.127378 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56559, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.127378 [Debug] transport/internet: dialing to tcp:localhost:56559
+2026/12/23 07:29:59.127898 [Debug] transport/internet: dialing to tcp:localhost:56559
+2026/12/23 07:29:59.128419 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.128419 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56564
+2026/12/23 07:29:59.128419 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.128419 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56564, mode packet-up, HTTP version 1.1, host localhost
+2026/12/23 07:29:59.128419 [Debug] transport/internet: dialing to tcp:localhost:56564
+2026/12/23 07:29:59.128946 [Debug] transport/internet: dialing to tcp:localhost:56564
+2026/12/23 07:29:59.129461 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.129979 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56569
+2026/12/23 07:29:59.129979 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.129979 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56569, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.129979 [Debug] transport/internet: dialing to tcp:localhost:56569
+2026/12/23 07:29:59.131530 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.132052 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56572
+2026/12/23 07:29:59.132052 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.132052 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56572, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.132052 [Debug] transport/internet: dialing to tcp:localhost:56572
+2026/12/23 07:29:59.133607 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.134127 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56575
+2026/12/23 07:29:59.134127 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.134127 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56575, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.134127 [Debug] transport/internet: dialing to tcp:localhost:56575
+2026/12/23 07:29:59.135683 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.135683 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56578
+2026/12/23 07:29:59.135683 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.136206 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56578, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.136206 [Debug] transport/internet: dialing to tcp:localhost:56578
+2026/12/23 07:29:59.138317 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.138317 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56581
+2026/12/23 07:29:59.138834 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.138834 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56581, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.138834 [Debug] transport/internet: dialing to tcp:localhost:56581
+2026/12/23 07:29:59.141935 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.142452 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56584
+2026/12/23 07:29:59.142452 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.142452 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56584, mode stream-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.142452 [Debug] transport/internet: dialing to tcp:localhost:56584
+2026/12/23 07:29:59.145047 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.145560 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56587
+2026/12/23 07:29:59.145560 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.145560 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56587, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:59.145560 [Debug] transport/internet: dialing to tcp:localhost:56587
+2026/12/23 07:29:59.148135 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.148660 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56590
+2026/12/23 07:29:59.148660 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.148660 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56590, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:59.148660 [Debug] transport/internet: dialing to tcp:localhost:56590
+2026/12/23 07:29:59.151251 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.151765 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56593
+2026/12/23 07:29:59.151765 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.151765 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56593, mode stream-one, HTTP version auto, host localhost
+2026/12/23 07:29:59.151765 [Debug] transport/internet: dialing to tcp:localhost:56593
+2026/12/23 07:29:59.154382 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.154382 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56596
+2026/12/23 07:29:59.154893 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.154893 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56596, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.154893 [Debug] transport/internet: dialing to tcp:localhost:56596
+2026/12/23 07:29:59.156451 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.156451 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56599
+2026/12/23 07:29:59.156451 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.156451 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56599, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.156451 [Debug] transport/internet: dialing to tcp:localhost:56599
+2026/12/23 07:29:59.157965 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.157965 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56602
+2026/12/23 07:29:59.157965 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.157965 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:localhost:56602, mode packet-up, HTTP version auto, host localhost
+2026/12/23 07:29:59.157965 [Debug] transport/internet: dialing to tcp:localhost:56602
+2026/12/23 07:29:59.159974 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.159974 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56605
+2026/12/23 07:29:59.160975 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.160975 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56607
+2026/12/23 07:29:59.160975 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.163993 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56609
+2026/12/23 07:29:59.163993 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.163993 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56610, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.163993 [Debug] transport/internet: dialing to tcp:127.0.0.1:56610
+2026/12/23 07:29:59.170799 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.170799 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56613
+2026/12/23 07:29:59.170799 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.170799 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56614, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.170799 [Debug] transport/internet: dialing to tcp:127.0.0.1:56614
+2026/12/23 07:29:59.178314 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.178314 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56617
+2026/12/23 07:29:59.178314 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.178314 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56618, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.178314 [Debug] transport/internet: dialing to tcp:127.0.0.1:56618
+2026/12/23 07:29:59.185454 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.185454 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56621
+2026/12/23 07:29:59.185454 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.185454 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56622, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.185454 [Debug] transport/internet: dialing to tcp:127.0.0.1:56622
+2026/12/23 07:29:59.200178 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.200696 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56625
+2026/12/23 07:29:59.200696 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.200696 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56626, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.200696 [Debug] transport/internet: dialing to tcp:127.0.0.1:56626
+2026/12/23 07:29:59.230976 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.231502 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56629
+2026/12/23 07:29:59.231502 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.232019 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56630, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.232019 [Debug] transport/internet: dialing to tcp:127.0.0.1:56630
+2026/12/23 07:29:59.238321 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.238321 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56633
+2026/12/23 07:29:59.238834 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.238834 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56634, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.238834 [Debug] transport/internet: dialing to tcp:127.0.0.1:56634
+2026/12/23 07:29:59.245079 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.245079 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56637
+2026/12/23 07:29:59.245604 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.245604 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56638, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.245604 [Debug] transport/internet: dialing to tcp:127.0.0.1:56638
+2026/12/23 07:29:59.261996 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.266685 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56641
+2026/12/23 07:29:59.266685 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.266685 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56641, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.266685 [Debug] transport/internet: dialing to tcp:127.0.0.1:56641
+2026/12/23 07:29:59.275972 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+goos: windows
+goarch: amd64
+pkg: github.com/xtls/xray-core/transport/internet/splithttp
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkStreamWireUploadWriteSize/stream-one/full/8192-20         	2026/12/23 07:29:59.277545 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56643
+2026/12/23 07:29:59.277545 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.278067 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56643, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.278067 [Debug] transport/internet: dialing to tcp:127.0.0.1:56643
+2026/12/23 07:29:59.651736 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      91	   4050138 ns/op	 517.51 MB/s	   41730 B/op	    1223 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/full/8192-20         	2026/12/23 07:29:59.652933 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56645
+2026/12/23 07:29:59.652933 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.653931 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56645, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.653931 [Debug] transport/internet: dialing to tcp:127.0.0.1:56645
+2026/12/23 07:29:59.663054 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:29:59.664305 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56647
+2026/12/23 07:29:59.664305 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:29:59.664305 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56647, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:29:59.664305 [Debug] transport/internet: dialing to tcp:127.0.0.1:56647
+2026/12/23 07:30:00.055557 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      84	   4595568 ns/op	 456.09 MB/s	   42611 B/op	    1236 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/full/8192-20         	2026/12/23 07:30:00.057635 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56649
+2026/12/23 07:30:00.057635 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:00.057635 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56649, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:00.057635 [Debug] transport/internet: dialing to tcp:127.0.0.1:56649
+2026/12/23 07:30:00.065880 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:00.077292 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56651
+2026/12/23 07:30:00.077849 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:00.077849 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56651, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:00.077849 [Debug] transport/internet: dialing to tcp:127.0.0.1:56651
+2026/12/23 07:30:00.491937 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      90	   4547984 ns/op	 460.86 MB/s	   41971 B/op	    1229 allocs/op
+2026/12/23 07:30:00.494058 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56653
+2026/12/23 07:30:00.494058 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:00.494058 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56653, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:00.494058 [Debug] transport/internet: dialing to tcp:127.0.0.1:56653
+2026/12/23 07:30:00.505166 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-one/source/8192-20       	2026/12/23 07:30:00.507203 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56655
+2026/12/23 07:30:00.507203 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:00.507203 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56655, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:00.507203 [Debug] transport/internet: dialing to tcp:127.0.0.1:56655
+2026/12/23 07:30:00.866814 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      74	   4778588 ns/op	 438.62 MB/s	   44806 B/op	    1807 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/source/8192-20       	2026/12/23 07:30:00.868814 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56657
+2026/12/23 07:30:00.868814 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:00.868814 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56657, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:00.868814 [Debug] transport/internet: dialing to tcp:127.0.0.1:56657
+2026/12/23 07:30:00.885179 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:00.888187 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:56659
+2026/12/23 07:30:00.888187 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:00.888187 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:56659, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:00.888187 [Debug] transport/internet: dialing to tcp:127.0.0.1:56659
+2026/12/23 07:30:01.302325 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      73	   5581247 ns/op	 375.54 MB/s	   44052 B/op	    1774 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/source/8192-20       	2026/12/23 07:30:01.303656 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59911
+2026/12/23 07:30:01.303656 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:01.303656 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59911, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:01.303656 [Debug] transport/internet: dialing to tcp:127.0.0.1:59911
+2026/12/23 07:30:01.313485 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:01.315996 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59913
+2026/12/23 07:30:01.315996 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:01.315996 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59913, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:01.315996 [Debug] transport/internet: dialing to tcp:127.0.0.1:59913
+2026/12/23 07:30:01.751464 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      75	   5736017 ns/op	 365.41 MB/s	   43739 B/op	    1747 allocs/op
+2026/12/23 07:30:01.754465 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59915
+2026/12/23 07:30:01.754465 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:01.754465 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59915, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:01.754465 [Debug] transport/internet: dialing to tcp:127.0.0.1:59915
+2026/12/23 07:30:01.775658 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/8192-20  	2026/12/23 07:30:01.777231 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59917
+2026/12/23 07:30:01.777231 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:01.777231 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59917, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:01.777231 [Debug] transport/internet: dialing to tcp:127.0.0.1:59917
+2026/12/23 07:30:02.168065 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      72	   5340746 ns/op	 392.45 MB/s	   43292 B/op	    1785 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/8192-20  	2026/12/23 07:30:02.169066 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59919
+2026/12/23 07:30:02.169066 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:02.169066 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59919, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:02.170065 [Debug] transport/internet: dialing to tcp:127.0.0.1:59919
+2026/12/23 07:30:02.178574 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:02.180575 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59921
+2026/12/23 07:30:02.180575 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:02.180575 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59921, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:02.180575 [Debug] transport/internet: dialing to tcp:127.0.0.1:59921
+2026/12/23 07:30:02.686874 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   4994045 ns/op	 419.70 MB/s	   42749 B/op	    1766 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/8192-20  	2026/12/23 07:30:02.687875 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59925
+2026/12/23 07:30:02.687875 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:02.688874 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59925, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:02.688874 [Debug] transport/internet: dialing to tcp:127.0.0.1:59925
+2026/12/23 07:30:02.698382 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:02.700383 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59927
+2026/12/23 07:30:02.700383 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:02.700383 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59927, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:02.700383 [Debug] transport/internet: dialing to tcp:127.0.0.1:59927
+2026/12/23 07:30:03.111733 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      78	   5200540 ns/op	 403.04 MB/s	   43022 B/op	    1760 allocs/op
+2026/12/23 07:30:03.117452 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59935
+2026/12/23 07:30:03.117452 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:03.117452 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59935, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:03.117452 [Debug] transport/internet: dialing to tcp:127.0.0.1:59935
+2026/12/23 07:30:03.127660 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-one/full/65536-20        	2026/12/23 07:30:03.129186 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59937
+2026/12/23 07:30:03.129186 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:03.129186 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59937, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:03.129186 [Debug] transport/internet: dialing to tcp:127.0.0.1:59937
+2026/12/23 07:30:03.510628 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   3755337 ns/op	 558.14 MB/s	   29706 B/op	    1015 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/full/65536-20        	2026/12/23 07:30:03.512170 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59939
+2026/12/23 07:30:03.512170 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:03.512170 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59939, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:03.512170 [Debug] transport/internet: dialing to tcp:127.0.0.1:59939
+2026/12/23 07:30:03.520432 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:03.522476 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59941
+2026/12/23 07:30:03.522476 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:03.522476 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59941, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:03.522476 [Debug] transport/internet: dialing to tcp:127.0.0.1:59941
+2026/12/23 07:30:03.983073 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   4553367 ns/op	 460.32 MB/s	   28795 B/op	    1023 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/full/65536-20        	2026/12/23 07:30:03.984150 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59943
+2026/12/23 07:30:03.984150 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:03.984150 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59943, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:03.984150 [Debug] transport/internet: dialing to tcp:127.0.0.1:59943
+2026/12/23 07:30:03.992806 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:03.994331 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59945
+2026/12/23 07:30:03.994331 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:03.994331 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59945, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:03.994331 [Debug] transport/internet: dialing to tcp:127.0.0.1:59945
+2026/12/23 07:30:04.369198 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      96	   3850368 ns/op	 544.36 MB/s	   28645 B/op	    1013 allocs/op
+2026/12/23 07:30:04.370719 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59947
+2026/12/23 07:30:04.370719 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:04.370719 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59947, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:04.370719 [Debug] transport/internet: dialing to tcp:127.0.0.1:59947
+2026/12/23 07:30:04.379787 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-one/source/65536-20      	2026/12/23 07:30:04.381792 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59950
+2026/12/23 07:30:04.381792 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:04.381792 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59950, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:04.381792 [Debug] transport/internet: dialing to tcp:127.0.0.1:59950
+2026/12/23 07:30:04.748879 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      91	   3990758 ns/op	 525.21 MB/s	   27951 B/op	    1025 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/source/65536-20      	2026/12/23 07:30:04.750889 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59952
+2026/12/23 07:30:04.750889 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:04.750889 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59952, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:04.750889 [Debug] transport/internet: dialing to tcp:127.0.0.1:59952
+2026/12/23 07:30:04.771429 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:04.783102 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59954
+2026/12/23 07:30:04.783741 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:04.783741 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59954, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:04.783741 [Debug] transport/internet: dialing to tcp:127.0.0.1:59954
+2026/12/23 07:30:04.878647 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:04.881159 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59956
+2026/12/23 07:30:04.881159 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:04.881159 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59956, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:04.881159 [Debug] transport/internet: dialing to tcp:127.0.0.1:59956
+2026/12/23 07:30:05.353289 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      94	   4850674 ns/op	 432.10 MB/s	   28309 B/op	    1028 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/source/65536-20      	2026/12/23 07:30:05.361795 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59958
+2026/12/23 07:30:05.361795 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:05.361795 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59958, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:05.361795 [Debug] transport/internet: dialing to tcp:127.0.0.1:59958
+2026/12/23 07:30:05.371301 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:05.373309 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59960
+2026/12/23 07:30:05.373309 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:05.373309 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59960, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:05.373309 [Debug] transport/internet: dialing to tcp:127.0.0.1:59960
+2026/12/23 07:30:05.792606 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      92	   4504325 ns/op	 465.33 MB/s	   27789 B/op	    1025 allocs/op
+2026/12/23 07:30:05.794607 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59962
+2026/12/23 07:30:05.794607 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:05.794607 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59962, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:05.794607 [Debug] transport/internet: dialing to tcp:127.0.0.1:59962
+2026/12/23 07:30:05.803634 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/65536-20 	2026/12/23 07:30:05.804633 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:59964
+2026/12/23 07:30:05.804633 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:05.804633 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:59964, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:05.804633 [Debug] transport/internet: dialing to tcp:127.0.0.1:59964
+2026/12/23 07:30:06.234120 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   4236554 ns/op	 494.74 MB/s	   27689 B/op	    1027 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/65536-20 	2026/12/23 07:30:06.235626 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58205
+2026/12/23 07:30:06.235626 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:06.235626 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58205, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:06.236629 [Debug] transport/internet: dialing to tcp:127.0.0.1:58205
+2026/12/23 07:30:06.252093 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:06.253100 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58207
+2026/12/23 07:30:06.253100 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:06.253100 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58207, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:06.253100 [Debug] transport/internet: dialing to tcp:127.0.0.1:58207
+2026/12/23 07:30:06.389709 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:06.391709 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58209
+2026/12/23 07:30:06.391709 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:06.391709 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58209, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:06.391709 [Debug] transport/internet: dialing to tcp:127.0.0.1:58209
+2026/12/23 07:30:06.784074 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      90	   4300062 ns/op	 487.43 MB/s	   27079 B/op	    1022 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/65536-20 	2026/12/23 07:30:06.786157 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58212
+2026/12/23 07:30:06.786157 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:06.786157 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58212, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:06.786157 [Debug] transport/internet: dialing to tcp:127.0.0.1:58212
+2026/12/23 07:30:06.794972 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:06.796976 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58214
+2026/12/23 07:30:06.796976 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:06.796976 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58214, mode stream-one, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:06.796976 [Debug] transport/internet: dialing to tcp:127.0.0.1:58214
+2026/12/23 07:30:07.188767 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      94	   4116784 ns/op	 509.14 MB/s	   27181 B/op	    1019 allocs/op
+2026/12/23 07:30:07.190769 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58216
+2026/12/23 07:30:07.190769 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:07.190769 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58216, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:07.190769 [Debug] transport/internet: dialing to tcp:127.0.0.1:58216
+2026/12/23 07:30:07.213634 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-up/full/8192-20          	2026/12/23 07:30:07.216696 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58218
+2026/12/23 07:30:07.216696 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:07.216696 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58218, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:07.216696 [Debug] transport/internet: dialing to tcp:127.0.0.1:58218
+2026/12/23 07:30:07.423404 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:07.434722 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58220
+2026/12/23 07:30:07.434722 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:07.434722 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58220, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:07.434722 [Debug] transport/internet: dialing to tcp:127.0.0.1:58220
+2026/12/23 07:30:07.817465 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      90	   4187253 ns/op	 500.57 MB/s	   42526 B/op	    1234 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/full/8192-20          	2026/12/23 07:30:07.819013 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58223
+2026/12/23 07:30:07.819013 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:07.819013 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58223, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:07.819013 [Debug] transport/internet: dialing to tcp:127.0.0.1:58223
+2026/12/23 07:30:07.830408 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:07.831419 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58225
+2026/12/23 07:30:07.831419 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:07.831419 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58225, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:07.831419 [Debug] transport/internet: dialing to tcp:127.0.0.1:58225
+2026/12/23 07:30:08.155556 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      69	   4614530 ns/op	 454.22 MB/s	   42742 B/op	    1230 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/full/8192-20          	2026/12/23 07:30:08.157187 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58228
+2026/12/23 07:30:08.157187 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:08.157187 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58228, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:08.157187 [Debug] transport/internet: dialing to tcp:127.0.0.1:58228
+2026/12/23 07:30:08.165874 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:08.178234 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58230
+2026/12/23 07:30:08.178234 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:08.178234 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58230, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:08.178234 [Debug] transport/internet: dialing to tcp:127.0.0.1:58230
+2026/12/23 07:30:08.594244 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      90	   4548808 ns/op	 460.78 MB/s	   41798 B/op	    1208 allocs/op
+2026/12/23 07:30:08.595860 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58232
+2026/12/23 07:30:08.596385 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:08.596385 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58232, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:08.596385 [Debug] transport/internet: dialing to tcp:127.0.0.1:58232
+2026/12/23 07:30:08.606724 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-up/source/8192-20        	2026/12/23 07:30:08.608279 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58234
+2026/12/23 07:30:08.608279 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:08.608279 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58234, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:08.608279 [Debug] transport/internet: dialing to tcp:127.0.0.1:58234
+2026/12/23 07:30:08.971871 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      78	   4583772 ns/op	 457.27 MB/s	   47571 B/op	    1775 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/source/8192-20        	2026/12/23 07:30:08.973871 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58236
+2026/12/23 07:30:08.973871 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:08.973871 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58236, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:08.973871 [Debug] transport/internet: dialing to tcp:127.0.0.1:58236
+2026/12/23 07:30:08.985380 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:08.987380 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58238
+2026/12/23 07:30:08.987380 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:08.987380 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58238, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:08.987380 [Debug] transport/internet: dialing to tcp:127.0.0.1:58238
+2026/12/23 07:30:09.391397 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      73	   5456203 ns/op	 384.15 MB/s	   45610 B/op	    1785 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/source/8192-20        	2026/12/23 07:30:09.392901 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58240
+2026/12/23 07:30:09.392901 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:09.392901 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58240, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:09.392901 [Debug] transport/internet: dialing to tcp:127.0.0.1:58240
+2026/12/23 07:30:09.402946 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:09.403952 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58242
+2026/12/23 07:30:09.403952 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:09.403952 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58242, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:09.403952 [Debug] transport/internet: dialing to tcp:127.0.0.1:58242
+2026/12/23 07:30:09.920175 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   5097974 ns/op	 411.14 MB/s	   44206 B/op	    1762 allocs/op
+2026/12/23 07:30:09.922348 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58244
+2026/12/23 07:30:09.922348 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:09.922348 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58244, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:09.922348 [Debug] transport/internet: dialing to tcp:127.0.0.1:58244
+2026/12/23 07:30:09.930348 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/8192-20   	2026/12/23 07:30:09.931859 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58246
+2026/12/23 07:30:09.931859 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:09.931859 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58246, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:09.932861 [Debug] transport/internet: dialing to tcp:127.0.0.1:58246
+2026/12/23 07:30:10.431713 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   4931489 ns/op	 425.02 MB/s	   43693 B/op	    1785 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/8192-20   	2026/12/23 07:30:10.432761 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58248
+2026/12/23 07:30:10.432761 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:10.432761 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58248, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:10.432761 [Debug] transport/internet: dialing to tcp:127.0.0.1:58248
+2026/12/23 07:30:10.443268 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:10.445269 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58250
+2026/12/23 07:30:10.445269 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:10.445269 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58250, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:10.445269 [Debug] transport/internet: dialing to tcp:127.0.0.1:58250
+2026/12/23 07:30:10.821809 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      76	   4870793 ns/op	 430.32 MB/s	   44226 B/op	    1789 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/8192-20   	2026/12/23 07:30:10.823813 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58252
+2026/12/23 07:30:10.823813 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:10.823813 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58252, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:10.823813 [Debug] transport/internet: dialing to tcp:127.0.0.1:58252
+2026/12/23 07:30:10.834340 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:10.835334 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:58254
+2026/12/23 07:30:10.835334 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:10.835334 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:58254, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:10.835334 [Debug] transport/internet: dialing to tcp:127.0.0.1:58254
+2026/12/23 07:30:11.187060 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      76	   4543743 ns/op	 461.29 MB/s	   44265 B/op	    1790 allocs/op
+2026/12/23 07:30:11.188564 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63937
+2026/12/23 07:30:11.188564 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:11.188564 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63937, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:11.188564 [Debug] transport/internet: dialing to tcp:127.0.0.1:63937
+2026/12/23 07:30:11.197095 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-up/full/65536-20         	2026/12/23 07:30:11.198129 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63939
+2026/12/23 07:30:11.198129 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:11.198129 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63939, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:11.199135 [Debug] transport/internet: dialing to tcp:127.0.0.1:63939
+2026/12/23 07:30:11.573074 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      92	   4018679 ns/op	 521.56 MB/s	   29419 B/op	    1024 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/full/65536-20         	2026/12/23 07:30:11.574396 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63941
+2026/12/23 07:30:11.574396 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:11.574396 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63941, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:11.574396 [Debug] transport/internet: dialing to tcp:127.0.0.1:63941
+2026/12/23 07:30:11.583764 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:11.585217 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63943
+2026/12/23 07:30:11.585217 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:11.585217 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63943, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:11.585217 [Debug] transport/internet: dialing to tcp:127.0.0.1:63943
+2026/12/23 07:30:11.967263 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      97	   3887387 ns/op	 539.18 MB/s	   29404 B/op	    1024 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/full/65536-20         	2026/12/23 07:30:11.969323 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63945
+2026/12/23 07:30:11.969323 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:11.969323 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63945, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:11.969323 [Debug] transport/internet: dialing to tcp:127.0.0.1:63945
+2026/12/23 07:30:11.977567 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:11.979636 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63947
+2026/12/23 07:30:11.979636 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:11.979636 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63947, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:11.979636 [Debug] transport/internet: dialing to tcp:127.0.0.1:63947
+2026/12/23 07:30:12.383783 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      98	   4072401 ns/op	 514.68 MB/s	   29964 B/op	    1027 allocs/op
+2026/12/23 07:30:12.392818 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63949
+2026/12/23 07:30:12.392818 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:12.392818 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63949, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:12.392818 [Debug] transport/internet: dialing to tcp:127.0.0.1:63949
+2026/12/23 07:30:12.401330 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-up/source/65536-20       	2026/12/23 07:30:12.403176 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63951
+2026/12/23 07:30:12.403176 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:12.403176 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63951, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:12.403176 [Debug] transport/internet: dialing to tcp:127.0.0.1:63951
+2026/12/23 07:30:12.767802 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      92	   3907221 ns/op	 536.44 MB/s	   29678 B/op	    1032 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/source/65536-20       	2026/12/23 07:30:12.784326 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63954
+2026/12/23 07:30:12.784326 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:12.784326 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63954, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:12.784326 [Debug] transport/internet: dialing to tcp:127.0.0.1:63954
+2026/12/23 07:30:12.794846 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:12.800377 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:63956
+2026/12/23 07:30:12.800377 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:12.800377 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:63956, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:12.800377 [Debug] transport/internet: dialing to tcp:127.0.0.1:63956
+2026/12/23 07:30:13.196752 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      90	   4339006 ns/op	 483.06 MB/s	   28365 B/op	    1031 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/source/65536-20       	2026/12/23 07:30:13.209127 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52292
+2026/12/23 07:30:13.209127 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:13.209127 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52292, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:13.209127 [Debug] transport/internet: dialing to tcp:127.0.0.1:52292
+2026/12/23 07:30:13.218161 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:13.220153 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52294
+2026/12/23 07:30:13.220153 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:13.220153 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52294, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:13.220153 [Debug] transport/internet: dialing to tcp:127.0.0.1:52294
+2026/12/23 07:30:13.537072 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      75	   4154932 ns/op	 504.46 MB/s	   27885 B/op	    1022 allocs/op
+2026/12/23 07:30:13.538073 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52296
+2026/12/23 07:30:13.539073 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:13.539073 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52296, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:13.539073 [Debug] transport/internet: dialing to tcp:127.0.0.1:52296
+2026/12/23 07:30:13.546686 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/65536-20  	2026/12/23 07:30:13.547688 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52298
+2026/12/23 07:30:13.548687 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:13.548687 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52298, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:13.548687 [Debug] transport/internet: dialing to tcp:127.0.0.1:52298
+2026/12/23 07:30:13.969947 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+     100	   4158158 ns/op	 504.07 MB/s	   27775 B/op	    1026 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/65536-20  	2026/12/23 07:30:13.971599 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52300
+2026/12/23 07:30:13.971599 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:13.971599 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52300, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:13.971599 [Debug] transport/internet: dialing to tcp:127.0.0.1:52300
+2026/12/23 07:30:13.980392 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:13.981938 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52302
+2026/12/23 07:30:13.981938 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:13.981938 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52302, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:13.981938 [Debug] transport/internet: dialing to tcp:127.0.0.1:52302
+2026/12/23 07:30:14.363999 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      94	   4006417 ns/op	 523.16 MB/s	   28276 B/op	    1019 allocs/op
+BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/65536-20  	2026/12/23 07:30:14.365570 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52304
+2026/12/23 07:30:14.365570 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:14.366103 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52304, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:14.366103 [Debug] transport/internet: dialing to tcp:127.0.0.1:52304
+2026/12/23 07:30:14.386944 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:14.388561 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52306
+2026/12/23 07:30:14.388561 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:14.388561 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52306, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:14.388561 [Debug] transport/internet: dialing to tcp:127.0.0.1:52306
+2026/12/23 07:30:14.475483 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+2026/12/23 07:30:14.477484 [Info] transport/internet/splithttp: listening tcp for XHTTP on 127.0.0.1:52308
+2026/12/23 07:30:14.477990 [Debug] transport/internet/splithttp: XMUX: creating xmuxClient because xmuxClients is empty
+2026/12/23 07:30:14.477990 [Info] transport/internet/splithttp: XHTTP is dialing to tcp:127.0.0.1:52308, mode stream-up, HTTP version auto, host 127.0.0.1
+2026/12/23 07:30:14.477990 [Debug] transport/internet: dialing to tcp:127.0.0.1:52308
+2026/12/23 07:30:14.818772 [Error] transport/internet/splithttp: failed to serve HTTP for XHTTP > http: Server closed
+      86	   3901237 ns/op	 537.27 MB/s	   28377 B/op	    1027 allocs/op
+PASS

@@ -21,6 +21,7 @@ import (
 	"github.com/xtls/xray-core/common"
 	"github.com/xtls/xray-core/common/buf"
 	"github.com/xtls/xray-core/common/errors"
+	"github.com/xtls/xray-core/common/http2"
 	"github.com/xtls/xray-core/common/net"
 	"github.com/xtls/xray-core/common/netmon"
 	"github.com/xtls/xray-core/common/pipe"
@@ -32,7 +33,6 @@ import (
 	"github.com/xtls/xray-core/transport/internet/reality"
 	"github.com/xtls/xray-core/transport/internet/stat"
 	"github.com/xtls/xray-core/transport/internet/tls"
-	"golang.org/x/net/http2"
 )
 
 const (
@@ -138,8 +138,25 @@ func (d *dialer) getHTTPClient(ctx context.Context, dest net.Destination, stream
 			xmuxConfig = *transportConfig.Xmux
 		}
 
+		var h2Config *http.HTTP2Config
+		h2Options := H2Options{Browser: H2BrowserAuto}
+		tlsConfig := tls.ConfigFromStreamSettings(streamSettings)
+		version := decideHTTPVersion(tlsConfig, realityConfig)
+		resolvedBrowser := http2.Golang
+		if version == "2" || version == "auto" {
+			var err error
+			h2Config, h2Options, err = DecodeH2Params(transportConfig.H2Params)
+			if err != nil {
+				return nil, nil, err
+			}
+			resolvedBrowser, err = ResolveH2Browser(h2Options.Browser, tlsConfig, realityConfig)
+			if err != nil {
+				return nil, nil, errors.New("inconsistent XHTTP TLS/HTTP2 profile").Base(err)
+			}
+		}
+
 		xmuxManager = NewXmuxManager(xmuxConfig, func() XmuxConn {
-			return createHTTPClient(d.ctx, dest, streamSettings)
+			return createHTTPClient(d.ctx, dest, streamSettings, h2Config, h2Options, resolvedBrowser)
 		})
 		d.xmux[key] = xmuxManager
 	}
@@ -155,19 +172,21 @@ func decideHTTPVersion(tlsConfig *tls.Config, realityConfig *reality.Config) str
 	if tlsConfig == nil {
 		return "1.1"
 	}
-	if len(tlsConfig.NextProtocol) != 1 {
-		return "2"
+	if len(tlsConfig.NextProtocol) == 1 {
+		switch tlsConfig.NextProtocol[0] {
+		case "h3":
+			return "3"
+		case "http/1.1":
+			if tls.GetFingerprint(tlsConfig.Fingerprint) == nil { // uTLS may offer h2 even when only HTTP/1.1 is configured.
+				return "1.1"
+			}
+		}
 	}
-	if tlsConfig.NextProtocol[0] == "http/1.1" {
-		return "1.1"
-	}
-	if tlsConfig.NextProtocol[0] == "h3" {
-		return "3"
-	}
-	return "2"
+
+	return "auto"
 }
 
-func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig) DialerClient {
+func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig, h2Config *http.HTTP2Config, h2Options H2Options, browser http2.Browser) DialerClient {
 	tlsConfig := tls.ConfigFromStreamSettings(streamSettings)
 	realityConfig := reality.ConfigFromStreamSettings(streamSettings)
 
@@ -197,11 +216,14 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 		if gotlsConfig != nil {
 			if fingerprint := tls.GetFingerprint(tlsConfig.Fingerprint); fingerprint != nil {
 				conn = tls.UClient(conn, gotlsConfig, fingerprint)
-				if err := conn.(*tls.UConn).HandshakeContext(ctxInner); err != nil {
-					return nil, err
-				}
 			} else {
 				conn = tls.Client(conn, gotlsConfig)
+			}
+			handshakeCtx, cancel := context.WithTimeout(ctxInner, 10*time.Second)
+			defer cancel()
+			if err := conn.(tls.Interface).HandshakeContext(handshakeCtx); err != nil {
+				_ = conn.Close()
+				return nil, err
 			}
 		}
 
@@ -212,10 +234,75 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 	if streamSettings.ProtocolSettings.(*Config).Xmux != nil {
 		keepAlivePeriod = time.Duration(streamSettings.ProtocolSettings.(*Config).Xmux.HKeepAlivePeriod) * time.Second
 	}
+	if keepAlivePeriod < 0 {
+		keepAlivePeriod = 0
+	}
+	if keepAlivePeriod == 0 {
+		keepAlivePeriod = net.ChromeH2KeepAlivePeriod
+		if netmon.Epoch() > 0 {
+			keepAlivePeriod = defaultH2ReadIdleTimeout
+		}
+	}
+
+	clientCtx, cancel := context.WithCancel(parentCtx)
+	client := &DefaultDialerClient{
+		ctx:             clientCtx,
+		cancel:          cancel,
+		transportConfig: transportConfig,
+		uploadRawPool:   &sync.Pool{},
+		browser:         browser,
+	}
+
+	var maxBufferedBytes int64
+	if browser == http2.Chromium {
+		maxBufferedBytes = h2Options.MaxBufferedBytes
+		if maxBufferedBytes == 0 {
+			maxBufferedBytes = defaultH2MaxBuffered
+		} else if maxBufferedBytes < 0 {
+			maxBufferedBytes = 0
+		}
+		if httpVersion == "2" || httpVersion == "auto" {
+			if h2Options.StreamChunkPolicy == "source" {
+				client.streamChunkPolicy = "source"
+				client.streamUploadChunk = http2.DefaultMaxStreamBufferBytes
+				if h2Options.MaxStreamBufferBytes > 0 {
+					client.streamUploadChunk = min(client.streamUploadChunk, h2Options.MaxStreamBufferBytes)
+				}
+			} else {
+				client.streamFlushDelay = effectiveStreamFlushDelay(h2Options.StreamFlushDelay)
+				if client.streamFlushDelay > 0 {
+					client.streamUploadChunk = http2.DefaultMaxStreamBufferBytes
+					if h2Options.MaxStreamBufferBytes > 0 {
+						client.streamUploadChunk = min(client.streamUploadChunk, h2Options.MaxStreamBufferBytes)
+					}
+				}
+			}
+		}
+	}
+
+	httpConfig := http2.ClientConfig{
+		Dial:            dialContext,
+		HTTP2:           h2Config,
+		IdleConnTimeout: net.ConnIdleTimeout,
+		ReadIdleTimeout: keepAlivePeriod,
+		// Keep-alives break chunked downloads with our custom dialer.
+		DisableHTTP1KeepAlives: true,
+		HTTP1ResponseHeaderTimeout: func() time.Duration {
+			if netmon.Epoch() > 0 {
+				return defaultHTTP1ResponseHeaderTimeout
+			}
+			return 0
+		}(),
+		Browser:              browser,
+		MaxBufferedBytes:     maxBufferedBytes,
+		MaxTotalPrepaidBytes: h2Options.MaxTotalPrepaidBytes,
+		MaxStreamBufferBytes: h2Options.MaxStreamBufferBytes,
+	}
 
 	var transport http.RoundTripper
 
-	if httpVersion == "3" {
+	switch httpVersion {
+	case "3":
 		quicParams := streamSettings.QuicParams
 		if quicParams == nil {
 			quicParams = &internet.QuicParams{
@@ -290,58 +377,19 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 				return conn, nil
 			},
 		}
-	} else if httpVersion == "2" {
-		if keepAlivePeriod == 0 {
-			keepAlivePeriod = net.ChromeH2KeepAlivePeriod
-			if netmon.Epoch() > 0 {
-				keepAlivePeriod = defaultH2ReadIdleTimeout
-			}
+	case "2":
+		transport = httpConfig.NewHTTP2Transport()
+	case "auto":
+		transport = &http2.ALPNTransport{
+			ClientConfig:     httpConfig,
+			OnProtocolChange: func() { client.closed.Store(true) },
 		}
-		if keepAlivePeriod < 0 {
-			keepAlivePeriod = 0
-		}
-		transport = &http2.Transport{
-			DialTLSContext: func(ctxInner context.Context, network string, addr string, cfg *gotls.Config) (net.Conn, error) {
-				return dialContext(ctxInner)
-			},
-			IdleConnTimeout: net.ConnIdleTimeout,
-			ReadIdleTimeout: keepAlivePeriod,
-		}
-	} else {
-		httpDialContext := func(ctxInner context.Context, network string, addr string) (net.Conn, error) {
-			return dialContext(ctxInner)
-		}
-
-		responseHeaderTimeout := time.Duration(0)
-		if netmon.Epoch() > 0 {
-			responseHeaderTimeout = defaultHTTP1ResponseHeaderTimeout
-		}
-		transport = &http.Transport{
-			DialTLSContext:  httpDialContext,
-			DialContext:     httpDialContext,
-			IdleConnTimeout: net.ConnIdleTimeout,
-			// Fail fast when a stale network path accepts a connection but
-			// never returns response headers (common after WiFi/cellular handover).
-			ResponseHeaderTimeout: responseHeaderTimeout,
-			// chunked transfer download with KeepAlives is buggy with
-			// http.Client and our custom dial context.
-			DisableKeepAlives: true,
-		}
+	default:
+		transport = httpConfig.NewHTTP1Transport()
+		client.dialUploadConn = dialContext
 	}
 
-	clientCtx, cancel := context.WithCancel(parentCtx)
-	client := &DefaultDialerClient{
-		ctx:             clientCtx,
-		cancel:          cancel,
-		transportConfig: transportConfig,
-		client: &http.Client{
-			Transport: transport,
-		},
-		httpVersion:    httpVersion,
-		uploadRawPool:  &sync.Pool{},
-		dialUploadConn: dialContext,
-	}
-
+	client.client = &http.Client{Transport: transport}
 	return client
 }
 
@@ -466,7 +514,30 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 	}
 	var closed atomic.Int32
 
-	reader, writer := io.Pipe()
+	streamClient, isDefaultClient := httpClient.(*DefaultDialerClient)
+	sourceChunks := isDefaultClient && streamClient.streamChunkPolicy == "source" && streamClient.streamUploadChunk > 0 && (mode == "stream-one" || mode == "stream-up")
+	coalesceUpload := isDefaultClient && streamClient.streamUploadChunk > 0 && (mode == "stream-one" || mode == "stream-up")
+	var reader io.Reader
+	var writer io.WriteCloser
+	if sourceChunks {
+		// Keep the largest write-sized slice the pipe returns. net.Pipe ends
+		// a Read when one Write is consumed; no deadline and no padding are
+		// involved. Large writes still split at streamUploadChunk.
+		pipeReader, pipeWriter := stdnet.Pipe()
+		reader = newStreamSourceChunkReader(pipeReader, streamClient.streamUploadChunk)
+		writer = pipeWriter
+	} else if coalesceUpload {
+		// net/http would otherwise observe every small Xray write as its own
+		// DATA frame. Coalesce only in-memory chunks; HTTP/2 framing still
+		// obeys peer flow control and all existing request semantics stay.
+		pipeReader, pipeWriter := stdnet.Pipe()
+		reader = newStreamBodyReader(pipeReader, streamClient.streamUploadChunk, streamClient.streamFlushDelay)
+		writer = pipeWriter
+	} else {
+		pipeReader, pipeWriter := io.Pipe()
+		reader = pipeReader
+		writer = pipeWriter
+	}
 	conn := splitConn{
 		writer: writer,
 		onClose: func() {

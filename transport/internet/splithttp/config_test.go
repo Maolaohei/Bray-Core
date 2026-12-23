@@ -113,3 +113,32 @@ func Test_FillPacketRequest_GetBody(t *testing.T) {
 		t.Fatalf("Replayed body mismatch. Format %q and %q are not equal", data, second)
 	}
 }
+
+func Test_FillPacketRequest_UnmanagedZeroCopy(t *testing.T) {
+	data := []byte("hello xray")
+	payload := buf.MultiBuffer{buf.FromBytes(data)}
+	req, err := http.NewRequest("POST", "https://example.com/", nil)
+	common.Must(err)
+
+	config := &Config{}
+	config.FillPacketRequest(req, "sess", "0", payload)
+
+	// An unmanaged buffer is caller-owned. Mutating it before the body is read
+	// must be visible through the body if FillPacketRequest did not copy it.
+	data[0] = 'H'
+	first, err := io.ReadAll(req.Body)
+	common.Must(err)
+	if string(first) != "Hello xray" {
+		t.Fatalf("body did not reference the original slice: %q", first)
+	}
+	replayed, err := req.GetBody()
+	common.Must(err)
+	second, err := io.ReadAll(replayed)
+	common.Must(err)
+	if string(second) != "Hello xray" {
+		t.Fatalf("replayed body did not reference the original slice: %q", second)
+	}
+	if req.ContentLength != int64(len(data)) {
+		t.Fatalf("ContentLength = %d, want %d", req.ContentLength, len(data))
+	}
+}

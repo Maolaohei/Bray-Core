@@ -60,7 +60,6 @@ func TestOpenStreamConnectionTimeout(t *testing.T) {
 		cancel:          cancel,
 		transportConfig: &Config{},
 		client:          &http.Client{Transport: blockingRoundTripper{}},
-		httpVersion:     "1.1",
 		uploadRawPool:   &sync.Pool{},
 	}
 

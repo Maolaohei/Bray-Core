@@ -1,0 +1,2051 @@
+[
+  {
+    "file": "docs/evidence/chrome159/chrome-run1.json",
+    "captured_at_utc": "2026-12-22T22:28:02.9742703Z",
+    "policy": "",
+    "chrome": {
+      "args": [
+        "--headless=new",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-sync",
+        "--metrics-recording-only",
+        "--disable-default-apps",
+        "--disable-extensions",
+        "--mute-audio",
+        "--disable-quic",
+        "--ignore-certificate-errors",
+        "--user-data-dir=C:\\Users\\Admin\\AppData\\Local\\Temp\\xray-chrome-capture-2053477942",
+        "https://localhost:52452/"
+      ],
+      "done_request_seen": true,
+      "elapsed_ms": 4631,
+      "engine": "real Chrome",
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "process_status": "exit status 1",
+      "url": "https://localhost:52452/",
+      "version": "159.0.8154.113"
+    },
+    "runs": [],
+    "connections": 4,
+    "phases": [
+      {
+        "name": "page",
+        "conn_id": 2,
+        "request_t_ms": 17.52,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [
+          [
+            2857,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 2
+      },
+      {
+        "name": "upload-bulk",
+        "conn_id": 2,
+        "request_t_ms": 26.02,
+        "data_nonzero_frames": 260,
+        "data_bytes": 31834,
+        "data_sizes": [
+          [
+            8192,
+            175
+          ],
+          [
+            16375,
+            26
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            8183,
+            12
+          ],
+          [
+            36,
+            8
+          ],
+          [
+            18,
+            7
+          ],
+          [
+            8174,
+            5
+          ],
+          [
+            8156,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            8201,
+            2
+          ],
+          [
+            16366,
+            1
+          ],
+          [
+            16357,
+            1
+          ],
+          [
+            16348,
+            1
+          ],
+          [
+            8165,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 26.47,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 525
+      },
+      {
+        "name": "upload-64k",
+        "conn_id": 4,
+        "request_t_ms": 0.59,
+        "data_nonzero_frames": 152,
+        "data_bytes": 16914,
+        "data_sizes": [
+          [
+            16375,
+            128
+          ],
+          [
+            36,
+            23
+          ],
+          [
+            324,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 28.94,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 308
+      },
+      {
+        "name": "download-bulk",
+        "conn_id": 4,
+        "request_t_ms": 291.6,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 3,
+            "increment": 3152192,
+            "after_request_ms": 4.73
+          },
+          {
+            "stream": 3,
+            "increment": 3147456,
+            "after_request_ms": 31.06
+          },
+          {
+            "stream": 0,
+            "increment": 7868256,
+            "after_request_ms": 32.62
+          },
+          {
+            "stream": 3,
+            "increment": 3148727,
+            "after_request_ms": 35.25
+          },
+          {
+            "stream": 3,
+            "increment": 3150912,
+            "after_request_ms": 39.93
+          },
+          {
+            "stream": 0,
+            "increment": 7868219,
+            "after_request_ms": 50.51
+          },
+          {
+            "stream": 3,
+            "increment": 3153499,
+            "after_request_ms": 50.51
+          }
+        ],
+        "reset": [],
+        "s2c_tls_big": [
+          [
+            16401,
+            1024
+          ],
+          [
+            9242,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1026
+      },
+      {
+        "name": "cancel-download",
+        "conn_id": 4,
+        "request_t_ms": 1857.76,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 5,
+            "code": "CANCEL",
+            "after_request_ms": 2.08
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            40
+          ]
+        ],
+        "s2c_tls_records_total": 41
+      },
+      {
+        "name": "cancel-upload",
+        "conn_id": 4,
+        "request_t_ms": 2172.91,
+        "data_nonzero_frames": 22,
+        "data_bytes": 484,
+        "data_sizes": [
+          [
+            8192,
+            22
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 84.03,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 7,
+            "code": "CANCEL",
+            "after_request_ms": 84.03
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 1
+      },
+      {
+        "name": "done",
+        "conn_id": 4,
+        "request_t_ms": 2880.31,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 2
+      }
+    ]
+  },
+  {
+    "file": "docs/evidence/chrome159/chrome-run2.json",
+    "captured_at_utc": "2026-12-22T22:28:30.5935797Z",
+    "policy": "",
+    "chrome": {
+      "args": [
+        "--headless=new",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-sync",
+        "--metrics-recording-only",
+        "--disable-default-apps",
+        "--disable-extensions",
+        "--mute-audio",
+        "--disable-quic",
+        "--ignore-certificate-errors",
+        "--user-data-dir=C:\\Users\\Admin\\AppData\\Local\\Temp\\xray-chrome-capture-4291751865",
+        "https://localhost:52842/"
+      ],
+      "done_request_seen": true,
+      "elapsed_ms": 4579,
+      "engine": "real Chrome",
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "process_status": "exit status 1",
+      "url": "https://localhost:52842/",
+      "version": "159.0.8154.113"
+    },
+    "runs": [],
+    "connections": 4,
+    "phases": [
+      {
+        "name": "page",
+        "conn_id": 2,
+        "request_t_ms": 22.77,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [
+          [
+            2857,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 2
+      },
+      {
+        "name": "upload-bulk",
+        "conn_id": 2,
+        "request_t_ms": 30.88,
+        "data_nonzero_frames": 249,
+        "data_bytes": 24013,
+        "data_sizes": [
+          [
+            8192,
+            147
+          ],
+          [
+            16375,
+            39
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            8183,
+            18
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            8201,
+            3
+          ],
+          [
+            8174,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            16366,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            16357,
+            1
+          ],
+          [
+            8228,
+            1
+          ],
+          [
+            63,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 13.94,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 503
+      },
+      {
+        "name": "upload-64k",
+        "conn_id": 4,
+        "request_t_ms": 0.61,
+        "data_nonzero_frames": 160,
+        "data_bytes": 17408,
+        "data_sizes": [
+          [
+            16375,
+            128
+          ],
+          [
+            36,
+            32
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 6.51,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 324
+      },
+      {
+        "name": "download-bulk",
+        "conn_id": 4,
+        "request_t_ms": 261.8,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 3,
+            "increment": 3152183,
+            "after_request_ms": 5.38
+          },
+          {
+            "stream": 3,
+            "increment": 3147465,
+            "after_request_ms": 29.13
+          },
+          {
+            "stream": 0,
+            "increment": 7868292,
+            "after_request_ms": 32.81
+          },
+          {
+            "stream": 3,
+            "increment": 3148727,
+            "after_request_ms": 35.42
+          },
+          {
+            "stream": 3,
+            "increment": 3150912,
+            "after_request_ms": 41.67
+          },
+          {
+            "stream": 0,
+            "increment": 7868183,
+            "after_request_ms": 48.03
+          },
+          {
+            "stream": 3,
+            "increment": 3153499,
+            "after_request_ms": 48.03
+          }
+        ],
+        "reset": [],
+        "s2c_tls_big": [
+          [
+            16401,
+            1024
+          ],
+          [
+            9242,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1026
+      },
+      {
+        "name": "cancel-download",
+        "conn_id": 4,
+        "request_t_ms": 1826.12,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 5,
+            "code": "CANCEL",
+            "after_request_ms": 3.37
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            78
+          ]
+        ],
+        "s2c_tls_records_total": 79
+      },
+      {
+        "name": "cancel-upload",
+        "conn_id": 4,
+        "request_t_ms": 2145.5,
+        "data_nonzero_frames": 22,
+        "data_bytes": 484,
+        "data_sizes": [
+          [
+            8192,
+            22
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 83.72,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 7,
+            "code": "CANCEL",
+            "after_request_ms": 83.72
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 1
+      },
+      {
+        "name": "done",
+        "conn_id": 4,
+        "request_t_ms": 2847.15,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 2
+      }
+    ]
+  },
+  {
+    "file": "docs/evidence/chrome159/chrome-run3.json",
+    "captured_at_utc": "2026-12-22T22:28:46.2335406Z",
+    "policy": "",
+    "chrome": {
+      "args": [
+        "--headless=new",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-sync",
+        "--metrics-recording-only",
+        "--disable-default-apps",
+        "--disable-extensions",
+        "--mute-audio",
+        "--disable-quic",
+        "--ignore-certificate-errors",
+        "--user-data-dir=C:\\Users\\Admin\\AppData\\Local\\Temp\\xray-chrome-capture-3784098571",
+        "https://localhost:58780/"
+      ],
+      "done_request_seen": true,
+      "elapsed_ms": 4542,
+      "engine": "real Chrome",
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "process_status": "exit status 1",
+      "url": "https://localhost:58780/",
+      "version": "159.0.8154.113"
+    },
+    "runs": [],
+    "connections": 4,
+    "phases": [
+      {
+        "name": "page",
+        "conn_id": 2,
+        "request_t_ms": 19.9,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [
+          [
+            2857,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 2
+      },
+      {
+        "name": "upload-bulk",
+        "conn_id": 2,
+        "request_t_ms": 28.03,
+        "data_nonzero_frames": 267,
+        "data_bytes": 34527,
+        "data_sizes": [
+          [
+            8192,
+            183
+          ],
+          [
+            16375,
+            22
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            27,
+            12
+          ],
+          [
+            8183,
+            8
+          ],
+          [
+            8165,
+            8
+          ],
+          [
+            8174,
+            6
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            16357,
+            1
+          ],
+          [
+            16348,
+            1
+          ],
+          [
+            8210,
+            1
+          ],
+          [
+            8201,
+            1
+          ],
+          [
+            8156,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 38.99,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 539
+      },
+      {
+        "name": "upload-64k",
+        "conn_id": 4,
+        "request_t_ms": 1.04,
+        "data_nonzero_frames": 166,
+        "data_bytes": 16364,
+        "data_sizes": [
+          [
+            16375,
+            122
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            16339,
+            6
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 5.95,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 336
+      },
+      {
+        "name": "download-bulk",
+        "conn_id": 4,
+        "request_t_ms": 265.33,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 3,
+            "increment": 3152183,
+            "after_request_ms": 4.67
+          },
+          {
+            "stream": 3,
+            "increment": 3147465,
+            "after_request_ms": 19.51
+          },
+          {
+            "stream": 0,
+            "increment": 7868292,
+            "after_request_ms": 22.1
+          },
+          {
+            "stream": 3,
+            "increment": 3148763,
+            "after_request_ms": 24.19
+          },
+          {
+            "stream": 3,
+            "increment": 3152192,
+            "after_request_ms": 30.42
+          },
+          {
+            "stream": 0,
+            "increment": 7868147,
+            "after_request_ms": 35.11
+          },
+          {
+            "stream": 3,
+            "increment": 3152147,
+            "after_request_ms": 35.11
+          }
+        ],
+        "reset": [],
+        "s2c_tls_big": [
+          [
+            16401,
+            1024
+          ],
+          [
+            9242,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1026
+      },
+      {
+        "name": "cancel-download",
+        "conn_id": 4,
+        "request_t_ms": 1814.15,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 5,
+            "code": "CANCEL",
+            "after_request_ms": 2.06
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            41
+          ]
+        ],
+        "s2c_tls_records_total": 42
+      },
+      {
+        "name": "cancel-upload",
+        "conn_id": 4,
+        "request_t_ms": 2121.09,
+        "data_nonzero_frames": 22,
+        "data_bytes": 484,
+        "data_sizes": [
+          [
+            8192,
+            22
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 85.22,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 7,
+            "code": "CANCEL",
+            "after_request_ms": 85.22
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 1
+      },
+      {
+        "name": "done",
+        "conn_id": 4,
+        "request_t_ms": 2824.28,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 2
+      }
+    ]
+  },
+  {
+    "file": "docs/evidence/chrome159/ours-full.json",
+    "captured_at_utc": "2026-12-22T22:39:59.6883752Z",
+    "policy": "",
+    "chrome": null,
+    "runs": [
+      {
+        "elapsed_ms": 60,
+        "label": "ours-upload-stream-one"
+      },
+      {
+        "elapsed_ms": 57,
+        "label": "ours-upload-64k-stream-one"
+      },
+      {
+        "elapsed_ms": 67,
+        "label": "ours-upload-stream-up"
+      },
+      {
+        "elapsed_ms": 82,
+        "label": "ours-download-stream-one"
+      },
+      {
+        "elapsed_ms": 78,
+        "label": "ours-download-stream-up"
+      },
+      {
+        "elapsed_ms": 2,
+        "label": "ours-cancel-download-stream-one"
+      },
+      {
+        "elapsed_ms": 2,
+        "label": "ours-cancel-download-stream-up"
+      },
+      {
+        "elapsed_ms": 81,
+        "label": "ours-cancel-upload-stream-one"
+      },
+      {
+        "elapsed_ms": 82,
+        "label": "ours-cancel-upload-stream-up"
+      },
+      {
+        "elapsed_ms": 1502,
+        "label": "ours-idle"
+      }
+    ],
+    "connections": 10,
+    "phases": [
+      {
+        "name": "ours-upload-stream-one",
+        "conn_id": 1,
+        "request_t_ms": 1.04,
+        "data_nonzero_frames": 130,
+        "data_bytes": 16132,
+        "data_sizes": [
+          [
+            16375,
+            127
+          ],
+          [
+            16340,
+            1
+          ],
+          [
+            1152,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 6.18,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 57.17
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 262
+      },
+      {
+        "name": "ours-upload-64k-stream-one",
+        "conn_id": 2,
+        "request_t_ms": 1.59,
+        "data_nonzero_frames": 129,
+        "data_bytes": 16385,
+        "data_sizes": [
+          [
+            16375,
+            128
+          ],
+          [
+            1152,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 4.76,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 54.95
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 260
+      },
+      {
+        "name": "ours-upload-stream-up",
+        "conn_id": 3,
+        "request_t_ms": 1.05,
+        "data_nonzero_frames": 129,
+        "data_bytes": 16385,
+        "data_sizes": [
+          [
+            16375,
+            128
+          ],
+          [
+            1152,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 15.55,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 65.75
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 264
+      },
+      {
+        "name": "ours-download-stream-one",
+        "conn_id": 4,
+        "request_t_ms": 1.04,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 5.72
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 11.95
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 14.57
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 18.14
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 22.81
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 26.92
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 26.92
+          }
+        ],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 80.3
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            1019
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            9242,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1032
+      },
+      {
+        "name": "ours-download-stream-up",
+        "conn_id": 5,
+        "request_t_ms": 1.05,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 5.2
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 9.86
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 11.92
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 14.54
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 19.23
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 23.88
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 23.88
+          }
+        ],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 76.49
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            1020
+          ],
+          [
+            14249,
+            1
+          ],
+          [
+            11877,
+            1
+          ],
+          [
+            9242,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            5727,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            4541,
+            1
+          ],
+          [
+            2169,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1032
+      },
+      {
+        "name": "ours-cancel-download-stream-one",
+        "conn_id": 6,
+        "request_t_ms": 0.52,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 1.03
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            14
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 26
+      },
+      {
+        "name": "ours-cancel-download-stream-up",
+        "conn_id": 7,
+        "request_t_ms": 0.52,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 1.06
+          },
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 1.06
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            17
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 30
+      },
+      {
+        "name": "ours-cancel-upload-stream-one",
+        "conn_id": 8,
+        "request_t_ms": 1.07,
+        "data_nonzero_frames": 54,
+        "data_bytes": 862,
+        "data_sizes": [
+          [
+            16375,
+            19
+          ],
+          [
+            8192,
+            17
+          ],
+          [
+            8201,
+            14
+          ],
+          [
+            9,
+            4
+          ]
+        ],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 77.01,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 80.06
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 1
+      },
+      {
+        "name": "ours-cancel-upload-stream-up",
+        "conn_id": 9,
+        "request_t_ms": 0.53,
+        "data_nonzero_frames": 48,
+        "data_bytes": 870,
+        "data_sizes": [
+          [
+            16375,
+            22
+          ],
+          [
+            8201,
+            19
+          ],
+          [
+            8192,
+            4
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 79.36,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 80.41
+          },
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 80.41
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 2
+      },
+      {
+        "name": "ours-idle",
+        "conn_id": 10,
+        "request_t_ms": 0.54,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 1500.67
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            5727,
+            2
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 11
+      }
+    ]
+  },
+  {
+    "file": "docs/evidence/chrome159/ours-source.json",
+    "captured_at_utc": "2026-12-22T22:40:03.2599035Z",
+    "policy": "source",
+    "chrome": null,
+    "runs": [
+      {
+        "elapsed_ms": 62,
+        "label": "ours-upload-stream-one"
+      },
+      {
+        "elapsed_ms": 73,
+        "label": "ours-upload-64k-stream-one"
+      },
+      {
+        "elapsed_ms": 60,
+        "label": "ours-upload-stream-up"
+      },
+      {
+        "elapsed_ms": 116,
+        "label": "ours-download-stream-one"
+      },
+      {
+        "elapsed_ms": 77,
+        "label": "ours-download-stream-up"
+      },
+      {
+        "elapsed_ms": 2,
+        "label": "ours-cancel-download-stream-one"
+      },
+      {
+        "elapsed_ms": 2,
+        "label": "ours-cancel-download-stream-up"
+      },
+      {
+        "elapsed_ms": 82,
+        "label": "ours-cancel-upload-stream-one"
+      },
+      {
+        "elapsed_ms": 84,
+        "label": "ours-cancel-upload-stream-up"
+      },
+      {
+        "elapsed_ms": 1504,
+        "label": "ours-idle"
+      }
+    ],
+    "connections": 10,
+    "phases": [
+      {
+        "name": "ours-upload-stream-one",
+        "conn_id": 1,
+        "request_t_ms": 1.12,
+        "data_nonzero_frames": 257,
+        "data_bytes": 65027,
+        "data_sizes": [
+          [
+            8192,
+            255
+          ],
+          [
+            8191,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 8.05,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 58.62
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 516
+      },
+      {
+        "name": "ours-upload-64k-stream-one",
+        "conn_id": 2,
+        "request_t_ms": 0.56,
+        "data_nonzero_frames": 161,
+        "data_bytes": 17347,
+        "data_sizes": [
+          [
+            16375,
+            128
+          ],
+          [
+            36,
+            31
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 19.67,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 70.01
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 324
+      },
+      {
+        "name": "ours-upload-stream-up",
+        "conn_id": 3,
+        "request_t_ms": 0.59,
+        "data_nonzero_frames": 256,
+        "data_bytes": 65536,
+        "data_sizes": [
+          [
+            8192,
+            256
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 7.68,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 57.64
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 518
+      },
+      {
+        "name": "ours-download-stream-one",
+        "conn_id": 4,
+        "request_t_ms": 0.55,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 26.67
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 32.6
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 35.36
+          },
+          {
+            "stream": 1,
+            "increment": 3078500,
+            "after_request_ms": 39.23
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 56.26
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 61.05
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 61.05
+          }
+        ],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 113.89
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            1019
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            9242,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1032
+      },
+      {
+        "name": "ours-download-stream-up",
+        "conn_id": 5,
+        "request_t_ms": 1.03,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 4.69
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 9.39
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 11.45
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 14.04
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 18.7
+          },
+          {
+            "stream": 0,
+            "increment": 7630750,
+            "after_request_ms": 23.35
+          },
+          {
+            "stream": 1,
+            "increment": 3062125,
+            "after_request_ms": 23.35
+          }
+        ],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 75.92
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            1019
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            9242,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 1033
+      },
+      {
+        "name": "ours-cancel-download-stream-one",
+        "conn_id": 6,
+        "request_t_ms": 0.52,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 1.04
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            14
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 26
+      },
+      {
+        "name": "ours-cancel-download-stream-up",
+        "conn_id": 7,
+        "request_t_ms": 1.04,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 1.03
+          },
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 1.03
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            16401,
+            20
+          ],
+          [
+            5727,
+            2
+          ],
+          [
+            15435,
+            1
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 33
+      },
+      {
+        "name": "ours-cancel-upload-stream-one",
+        "conn_id": 8,
+        "request_t_ms": 0.52,
+        "data_nonzero_frames": 61,
+        "data_bytes": 3721,
+        "data_sizes": [
+          [
+            8192,
+            61
+          ]
+        ],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 79.39,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 80.45
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 1
+      },
+      {
+        "name": "ours-cancel-upload-stream-up",
+        "conn_id": 9,
+        "request_t_ms": 1.1,
+        "data_nonzero_frames": 58,
+        "data_bytes": 3364,
+        "data_sizes": [
+          [
+            8192,
+            58
+          ]
+        ],
+        "data_end_stream_frames": 1,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": 79.82,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 3,
+            "code": "CANCEL",
+            "after_request_ms": 81.04
+          },
+          {
+            "stream": 1,
+            "code": "CANCEL",
+            "after_request_ms": 81.04
+          }
+        ],
+        "s2c_tls_big": [],
+        "s2c_tls_records_total": 2
+      },
+      {
+        "name": "ours-idle",
+        "conn_id": 10,
+        "request_t_ms": 1.47,
+        "data_nonzero_frames": 0,
+        "data_bytes": 0,
+        "data_sizes": [],
+        "data_end_stream_frames": 0,
+        "data_padded_frames": 0,
+        "data_first_to_last_ms": null,
+        "window_updates": [],
+        "reset": [
+          {
+            "stream": 1,
+            "code": "NO_ERROR",
+            "after_request_ms": 1500.38
+          }
+        ],
+        "s2c_tls_big": [
+          [
+            5727,
+            2
+          ],
+          [
+            13063,
+            1
+          ],
+          [
+            10691,
+            1
+          ],
+          [
+            8319,
+            1
+          ],
+          [
+            8099,
+            1
+          ],
+          [
+            5947,
+            1
+          ],
+          [
+            4761,
+            1
+          ],
+          [
+            3355,
+            1
+          ]
+        ],
+        "s2c_tls_records_total": 11
+      }
+    ]
+  }
+]

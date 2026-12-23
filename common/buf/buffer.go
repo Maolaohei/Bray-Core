@@ -101,6 +101,13 @@ func (b *Buffer) Release() {
 	b.UDP = nil
 }
 
+// IsUnmanaged reports whether the buffer only references caller-owned memory.
+// Releasing an unmanaged buffer is a no-op, so its bytes remain valid until
+// the caller invalidates them.
+func (b *Buffer) IsUnmanaged() bool {
+	return b != nil && b.ownership == unmanaged
+}
+
 // Clear clears the content of the buffer, results an empty buffer with
 // Len() = 0.
 func (b *Buffer) Clear() {

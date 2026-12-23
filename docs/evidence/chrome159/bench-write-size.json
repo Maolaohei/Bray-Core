@@ -1,0 +1,134 @@
+{
+  "BenchmarkStreamWireUploadWriteSize/stream-one/full/65536": {
+    "ns": 3850368.0,
+    "mb": 544.36,
+    "bytes": 28795,
+    "allocs": 1015,
+    "samples": 3,
+    "ns_min": 3755337.0,
+    "ns_max": 4553367.0,
+    "mb_min": 460.32,
+    "mb_max": 558.14
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-one/full/8192": {
+    "ns": 4547984.0,
+    "mb": 460.86,
+    "bytes": 41971,
+    "allocs": 1229,
+    "samples": 3,
+    "ns_min": 4050138.0,
+    "ns_max": 4595568.0,
+    "mb_min": 456.09,
+    "mb_max": 517.51
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-one/source/65536": {
+    "ns": 4504325.0,
+    "mb": 465.33,
+    "bytes": 27951,
+    "allocs": 1025,
+    "samples": 3,
+    "ns_min": 3990758.0,
+    "ns_max": 4850674.0,
+    "mb_min": 432.1,
+    "mb_max": 525.21
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-one/source/8192": {
+    "ns": 5581247.0,
+    "mb": 375.54,
+    "bytes": 44052,
+    "allocs": 1774,
+    "samples": 3,
+    "ns_min": 4778588.0,
+    "ns_max": 5736017.0,
+    "mb_min": 365.41,
+    "mb_max": 438.62
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/65536": {
+    "ns": 4236554.0,
+    "mb": 494.74,
+    "bytes": 27181,
+    "allocs": 1022,
+    "samples": 3,
+    "ns_min": 4116784.0,
+    "ns_max": 4300062.0,
+    "mb_min": 487.43,
+    "mb_max": 509.14
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-one/uncoalesced/8192": {
+    "ns": 5200540.0,
+    "mb": 403.04,
+    "bytes": 43022,
+    "allocs": 1766,
+    "samples": 3,
+    "ns_min": 4994045.0,
+    "ns_max": 5340746.0,
+    "mb_min": 392.45,
+    "mb_max": 419.7
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-up/full/65536": {
+    "ns": 4018679.0,
+    "mb": 521.56,
+    "bytes": 29419,
+    "allocs": 1024,
+    "samples": 3,
+    "ns_min": 3887387.0,
+    "ns_max": 4072401.0,
+    "mb_min": 514.68,
+    "mb_max": 539.18
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-up/full/8192": {
+    "ns": 4548808.0,
+    "mb": 460.78,
+    "bytes": 42526,
+    "allocs": 1230,
+    "samples": 3,
+    "ns_min": 4187253.0,
+    "ns_max": 4614530.0,
+    "mb_min": 454.22,
+    "mb_max": 500.57
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-up/source/65536": {
+    "ns": 4154932.0,
+    "mb": 504.46,
+    "bytes": 28365,
+    "allocs": 1031,
+    "samples": 3,
+    "ns_min": 3907221.0,
+    "ns_max": 4339006.0,
+    "mb_min": 483.06,
+    "mb_max": 536.44
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-up/source/8192": {
+    "ns": 5097974.0,
+    "mb": 411.14,
+    "bytes": 45610,
+    "allocs": 1775,
+    "samples": 3,
+    "ns_min": 4583772.0,
+    "ns_max": 5456203.0,
+    "mb_min": 384.15,
+    "mb_max": 457.27
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/65536": {
+    "ns": 4006417.0,
+    "mb": 523.16,
+    "bytes": 28276,
+    "allocs": 1026,
+    "samples": 3,
+    "ns_min": 3901237.0,
+    "ns_max": 4158158.0,
+    "mb_min": 504.07,
+    "mb_max": 537.27
+  },
+  "BenchmarkStreamWireUploadWriteSize/stream-up/uncoalesced/8192": {
+    "ns": 4870793.0,
+    "mb": 430.32,
+    "bytes": 44226,
+    "allocs": 1789,
+    "samples": 3,
+    "ns_min": 4543743.0,
+    "ns_max": 4931489.0,
+    "mb_min": 425.02,
+    "mb_max": 461.29
+  }
+}

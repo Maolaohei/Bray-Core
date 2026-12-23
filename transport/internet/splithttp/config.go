@@ -1,7 +1,6 @@
 package splithttp
 
 import (
-	"bytes"
 	"encoding/base64"
 	"io"
 	"math/rand/v2"
@@ -11,9 +10,15 @@ import (
 
 	"github.com/xtls/xray-core/common/buf"
 	"github.com/xtls/xray-core/common/crypto"
+	"github.com/xtls/xray-core/common/http2"
 	"github.com/xtls/xray-core/common/utils"
 	"github.com/xtls/xray-core/common/uuid"
 )
+
+func (c *Config) parseH2Params() (*http.HTTP2Config, error) {
+	config, _, err := DecodeH2Params(c.H2Params)
+	return config, err
+}
 
 func (c *Config) GetNormalizedPath() string {
 	pathAndQuery := strings.SplitN(c.Path, "?", 2)
@@ -290,6 +295,13 @@ func (c *Config) ApplyMetaToRequest(req *http.Request, sessionId string, seqStr 
 }
 
 func (c *Config) FillStreamRequest(request *http.Request, sessionId string, seqStr string) {
+	c.fillStreamRequest(request, sessionId, seqStr, http2.Golang)
+}
+
+// fillStreamRequest applies request framing for the negotiated profile.
+// Browser profiles do not claim a gRPC content type for a raw fetch stream;
+// an explicitly configured Content-Type is preserved for every profile.
+func (c *Config) fillStreamRequest(request *http.Request, sessionId string, seqStr string, browser http2.Browser) {
 	request.Header = c.GetRequestHeader()
 	length := int(c.GetNormalizedXPaddingBytes().rand())
 	config := XPaddingConfig{Length: length}
@@ -314,24 +326,35 @@ func (c *Config) FillStreamRequest(request *http.Request, sessionId string, seqS
 	c.ApplyXPaddingToRequest(request, config)
 	c.ApplyMetaToRequest(request, sessionId, "")
 
-	if request.Body != nil && !c.NoGRPCHeader { // stream-up/one
-		request.Header.Set("Content-Type", "application/grpc")
+	browserLike := browser == http2.Chromium || browser == http2.Firefox
+	if request.Body != nil && !c.NoGRPCHeader && !browserLike { // stream-up/one, legacy Go profile
+		if request.Header.Get("Content-Type") == "" {
+			request.Header.Set("Content-Type", "application/grpc")
+		}
 	}
 }
 
 func (c *Config) FillPacketRequest(request *http.Request, sessionId string, seqStr string, payload buf.MultiBuffer) error {
 	dataPlacement := c.GetNormalizedUplinkDataPlacement()
 
-	data := make([]byte, payload.Len())
-	payload.Copy(data)
-	buf.ReleaseMulti(payload)
+	var data []byte
+	if len(payload) == 1 && payload[0].IsUnmanaged() {
+		// buf.FromBytes wraps caller-owned memory and Release is a no-op. The
+		// packet-up hot path passes exactly one such buffer, so retain its
+		// bytes for the memory body instead of allocating and copying them.
+		data = payload[0].Bytes()
+	} else {
+		data = make([]byte, payload.Len())
+		payload.Copy(data)
+		buf.ReleaseMulti(payload)
+	}
 
 	if dataPlacement == PlacementBody || dataPlacement == PlacementAuto {
 		request.Header = c.GetRequestHeader()
-		request.Body = io.NopCloser(bytes.NewReader(data))
+		request.Body = http2.NewMemoryBody(data)
 		request.ContentLength = int64(len(data))
 		request.GetBody = func() (io.ReadCloser, error) {
-			return io.NopCloser(bytes.NewReader(data)), nil
+			return http2.NewMemoryBody(data), nil
 		}
 	} else {
 		switch dataPlacement {
