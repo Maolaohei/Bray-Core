@@ -189,9 +189,10 @@ type h2Conn struct {
 
 func (c *h2Conn) serve() {
 	tr := c.trace
-	c.tls = tls.Server(&rawRecorder{Conn: c.raw,
-		in:  &tlsRecorder{trace: tr, dir: "c2s"},
-		out: &tlsRecorder{trace: tr, dir: "s2c"},
+	c.tls = tls.Server(&rawRecorder{
+		Conn: c.raw,
+		in:   &tlsRecorder{trace: tr, dir: "c2s"},
+		out:  &tlsRecorder{trace: tr, dir: "s2c"},
 	}, c.srv.tlsCfg)
 	c.flowCond = sync.NewCond(&c.flowMu)
 	c.connSend = 65535

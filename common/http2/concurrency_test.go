@@ -181,5 +181,4 @@ func BenchmarkHTTP2DownloadStreams(b *testing.B) {
 			})
 		}
 	}
-
 }
