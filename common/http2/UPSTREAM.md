@@ -11,9 +11,10 @@ can be tuned without changing the root module's `golang.org/x/net` version
 | --- | --- | --- |
 | `58d5fcd6` (2026-12-20) | #7613 | Extracted the client from the `x/net v0.63.0` HTTP/2 snapshot into `common/http2`; added `h2Params` and ALPN integration; reduced the default unknown-length upload scratch to 8 KiB. |
 | `0d9a2f51` (2026-12-22) | #7674 | Added the Chromium HTTP/2 imitation and made unknown-length DATA scratch 16,375 bytes so one DATA frame plus its header fills a TLS record. `finalmask/` and `xdrive/` from this commit are deliberately not imported. |
+| `9ace5d9c` (2026-12-27) | #7733 | Added the Firefox and Safari HTTP/2 imitations and paired them with the TLS fingerprint and special User-Agent in TLS, REALITY and XHTTP. Replaced the local Firefox approximation. The `finalmask/` and `xdrive/` hunks from this commit are deliberately not imported. |
 
 The import is a source snapshot plus later local edits, not a clean vendor
-drop. When comparing against upstream, diff this directory against the two
+drop. When comparing against upstream, diff this directory against the three
 commits above and against the matching `golang.org/x/net/http2` sources before
 changing its defaults.
 
@@ -45,20 +46,25 @@ changing its defaults.
   buffers to the HTTP/2 writer; `WriteDataBuffer` sends their reserved header
   and payload without copying through the Framer scratch buffer, and flow
   control can be reserved in a burst for the handed-out frames.
-- Added an optional Firefox profile (`firefox.go`): initial SETTINGS, 12 MiB
-  connection/effective stream windows with the per-stream WINDOW_UPDATE,
-  ordinary-request HEADERS priority weight and deterministic header ordering.
-  Reference points are Mozilla's `Http2Session` and `Http2StreamBase` at
-  `mozilla-firefox/firefox` commit
-  `a7e2219c438f305ad65f3a031d2b8b63f5e55a9c`. This is an HTTP/2 approximation,
-  not a Firefox TLS fingerprint or a reproduction of every request class:
-  net/http does not retain original header insertion order and the Go HPACK
-  encoder is retained. Ordinary requests also advertise `te: trailers` when
-  the caller did not set TE explicitly, matching the pinned request path.
+- Replaced the earlier local Firefox approximation with upstream #7733's
+  Firefox and Safari profiles (`firefox.go`, `safari.go`, `chromium.go`). The
+  upstream profile-specific frame limits remain the defaults when
+  `MaxStreamBufferBytes` is zero; an explicit local cap is applied on top of
+  them and keeps the power-of-two scratch pools. `chromium.go` retains the
+  local `Golang` alias used by the Go/crypto-tls profile.
+- Extended the local `h2Browser` selector in
+  `transport/internet/splithttp/h2config.go` with `safari`. Auto selection now
+  follows Chrome/Chromium-derived, Firefox and Safari uTLS families, keeps Go
+  fingerprints on the local `golang` profile, and rejects an explicit profile
+  that conflicts with the selected TLS/REALITY family. The XHTTP dialer pairs
+  Firefox/Safari with their special User-Agent and Firefox's keepalive; the Go
+  and Chromium paths are unchanged.
 - Local tests: `buffer_budget_test.go`, `concurrency_test.go`,
-  `firefox_test.go`, `request_body_test.go`, `request_body_bench_test.go`,
-  and the configured-scratch cases in `chromium_test.go`. The Firefox selector
-  and option parsing tests live in `transport/internet/splithttp/h2config_test.go`.
+  `request_body_test.go`, `request_body_bench_test.go`, the configured-scratch
+  cases in `chromium_test.go`, and upstream `firefox_test.go` /
+  `safari_test.go`. Profile selection, option parsing and fingerprint pairing
+  tests live in `transport/internet/splithttp/h2config_test.go` and
+  `browser_test.go`.
 
 ## Verification and update checklist
 
