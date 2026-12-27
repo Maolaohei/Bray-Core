@@ -1,64 +1,79 @@
 package http2
 
-// Firefox HTTP/2 connection behavior used by the optional Firefox profile.
-// These are protocol defaults from Gecko's Http2Session and Http2StreamBase at
-// mozilla-firefox/firefox commit a7e2219c438f305ad65f3a031d2b8b63f5e55a9c.
-// This approximates an ordinary request, not every Firefox request class or a
-// TLS fingerprint. In particular the Go HPACK encoder is retained and Go's
-// http.Header map cannot recover Firefox's original insertion order; the
-// Firefox header order is a deterministic approximation.
-const (
-	firefoxHeaderTableSize  = 64 << 10
-	firefoxAdvertisedStream = 128 << 10
-	firefoxConnWindow       = 12 << 20
+import (
+	"math"
 
-	// Http2StreamBase::SetPriority maps PRIORITY_NORMAL (0) to wire weight 21
-	// with dependency 0 and no exclusive bit. Navigation/Leader requests use a
-	// different weight; this client's requests are ordinary requests.
-	firefoxNormalPriorityWeight = 21
+	"golang.org/x/net/http2/hpack"
 )
 
-// setFirefoxDefaults applies Firefox's receive defaults only where the caller
-// did not request an explicit value. MaxUploadBufferPerStream is the effective
-// receive window (12 MiB by default); the initial SETTINGS frame advertises
-// 128 KiB and each new stream is opened up with a WINDOW_UPDATE, as Firefox does.
+// What Firefox 162 sends, see netwerk/protocol/http/Http2Session.cpp and Http2StreamBase.cpp.
+const (
+	firefoxHeaderTableSize = 64 << 10
+	firefoxInitialWindow   = 128 << 10
+	firefoxWindow          = 12 << 20 // of the connection and, with a WINDOW_UPDATE after its HEADERS, of a stream
+	firefoxFirstStream     = 3
+	firefoxMaxData         = 16000 // whatever the frame size of the server
+)
+
+// firefoxPath encodes :path as Firefox does: a literal that is not indexed (RFC 7541, 6.2.2), the encoder of x/net always indexes it.
+func firefoxPath(path string) []byte {
+	const nameIndex, huffman = 5, 0x80
+	b := []byte{nameIndex}
+	n := hpack.HuffmanEncodeLength(path)
+	if n < 127 {
+		b = append(b, huffman|byte(n))
+	} else {
+		b = append(b, huffman|127)
+		for n -= 127; n >= 128; n >>= 7 {
+			b = append(b, byte(n)|128)
+		}
+		b = append(b, byte(n))
+	}
+	return hpack.AppendHuffmanString(b, path)
+}
+
+// firefoxSensitive reports whether Firefox sends a header as never indexed.
+func firefoxSensitive(name, value string) bool {
+	return name == "authorization" || name == "cookie" && len(value) < 20
+}
+
+func (t *Transport) firstStreamID() uint32 {
+	if t.Browser == Firefox {
+		return firefoxFirstStream
+	}
+	return 1
+}
+
+// firefoxHold makes a window go back once a third of it is used, 4 MiB by default.
+func firefoxHold(window int32) int32 {
+	return max(window/3-1, 0)
+}
+
+// firefoxPriority is what Firefox puts on the HEADERS: 42 for a navigation, that is "u=0" in the priority header, and 22 for a fetch().
+func firefoxPriority(header string) PriorityParam {
+	if urgency(header, 4) == 0 {
+		return PriorityParam{Weight: 42 - 1}
+	}
+	return PriorityParam{Weight: 22 - 1}
+}
+
 func (conf *http2Config) setFirefoxDefaults() {
-	setDefault(&conf.MaxDecoderHeaderTableSize, 1, conf.MaxDecoderHeaderTableSize, firefoxHeaderTableSize)
-	setDefault(&conf.MaxEncoderHeaderTableSize, 1, conf.MaxEncoderHeaderTableSize, firefoxHeaderTableSize)
-	setDefault(&conf.MaxReadFrameSize, 1, conf.MaxReadFrameSize, minMaxFrameSize)
-	setDefault(&conf.MaxUploadBufferPerStream, 1, conf.MaxUploadBufferPerStream, firefoxConnWindow)
-	if conf.MaxUploadBufferPerConnection < initialWindowSize {
-		conf.MaxUploadBufferPerConnection = firefoxConnWindow
-	}
+	setDefault(&conf.MaxDecoderHeaderTableSize, 1, math.MaxUint32, firefoxHeaderTableSize)
+	setDefault(&conf.MaxReadFrameSize, 1, math.MaxUint32, minMaxFrameSize)
+	setDefault(&conf.MaxUploadBufferPerStream, 1, math.MaxInt32, firefoxWindow)
+	conf.defaultConnWindow(firefoxWindow)
 }
 
-// firefoxAdvertisedStreamWindow returns the stream window put in SETTINGS.
-// An explicit h2Params stream window below 128 KiB is respected; a larger
-// effective window uses Firefox's 128 KiB advertisement plus a stream update.
-func firefoxAdvertisedStreamWindow(effective int32) uint32 {
-	return uint32(min(effective, int32(firefoxAdvertisedStream)))
-}
-
-func firefoxStreamWindowUpdate(effective int32) uint32 {
-	advertised := firefoxAdvertisedStreamWindow(effective)
-	if uint32(effective) <= advertised {
-		return 0
-	}
-	return uint32(effective) - advertised
-}
-
-// firefoxSettings is the ordered initial SETTINGS payload observed for Firefox:
-// HEADER_TABLE_SIZE, ENABLE_PUSH=0, INITIAL_WINDOW_SIZE=128 KiB,
-// MAX_FRAME_SIZE=16 KiB. Firefox does not advertise MAX_HEADER_LIST_SIZE.
-func firefoxSettings(conf *http2Config) []Setting {
-	return []Setting{
+// firefoxSettings returns the settings in the order of Firefox. MAX_HEADER_LIST_SIZE is only there if it is set.
+func firefoxSettings(conf *http2Config, maxHeaderListSize uint32) []Setting {
+	s := []Setting{
 		{ID: SettingHeaderTableSize, Val: conf.MaxDecoderHeaderTableSize},
 		{ID: SettingEnablePush, Val: 0},
-		{ID: SettingInitialWindowSize, Val: firefoxAdvertisedStreamWindow(conf.MaxUploadBufferPerStream)},
+		{ID: SettingInitialWindowSize, Val: uint32(min(conf.MaxUploadBufferPerStream, firefoxInitialWindow))},
 		{ID: SettingMaxFrameSize, Val: conf.MaxReadFrameSize},
 	}
-}
-
-func firefoxPriority() PriorityParam {
-	return PriorityParam{StreamDep: 0, Exclusive: false, Weight: firefoxNormalPriorityWeight}
+	if maxHeaderListSize != 0 {
+		s = append(s, Setting{ID: SettingMaxHeaderListSize, Val: maxHeaderListSize})
+	}
+	return s
 }

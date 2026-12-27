@@ -186,7 +186,7 @@ func decideHTTPVersion(tlsConfig *tls.Config, realityConfig *reality.Config) str
 	return "auto"
 }
 
-func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig, h2Config *http.HTTP2Config, h2Options H2Options, browser http2.Browser) DialerClient {
+func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSettings *internet.MemoryStreamConfig, h2Config *http.HTTP2Config, h2Options H2Options, resolvedBrowser http2.Browser) DialerClient {
 	tlsConfig := tls.ConfigFromStreamSettings(streamSettings)
 	realityConfig := reality.ConfigFromStreamSettings(streamSettings)
 
@@ -196,12 +196,18 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 	}
 
 	var gotlsConfig *gotls.Config
-
 	if tlsConfig != nil {
 		gotlsConfig = tlsConfig.GetTLSConfig(tls.WithDestination(dest))
 	}
 
+	// resolvedBrowser is either explicit h2Browser or inferred from the TLS/REALITY
+	// fingerprint by ResolveH2Browser. Keep that profile and only pair the non-Chromium
+	// profiles with their special User-Agent.
+	browser := resolvedBrowser
 	transportConfig := streamSettings.ProtocolSettings.(*Config)
+	if userAgent := h2BrowserUserAgent(browser); userAgent != "" && httpVersion != "3" {
+		transportConfig = transportConfig.withUserAgent(userAgent)
+	}
 
 	dialContext := func(ctxInner context.Context) (net.Conn, error) {
 		conn, err := streamSettings.FinalMask.DialTCP(ctxInner, dest)
@@ -238,7 +244,7 @@ func createHTTPClient(parentCtx context.Context, dest net.Destination, streamSet
 		keepAlivePeriod = 0
 	}
 	if keepAlivePeriod == 0 {
-		keepAlivePeriod = net.ChromeH2KeepAlivePeriod
+		keepAlivePeriod = tls.BrowserKeepAlivePeriod(browser)
 		if netmon.Epoch() > 0 {
 			keepAlivePeriod = defaultH2ReadIdleTimeout
 		}
@@ -757,4 +763,16 @@ func (w uploadWriter) Write(b []byte) (int, error) {
 		writed += n
 	}
 	return writed, nil
+}
+
+// h2BrowserUserAgent returns the special User-Agent token that goes with the
+// Firefox and Safari HTTP/2 profiles, or "" when the default headers are kept.
+func h2BrowserUserAgent(browser http2.Browser) string {
+	switch browser {
+	case http2.Firefox:
+		return "firefox"
+	case http2.Safari:
+		return "safari"
+	}
+	return ""
 }

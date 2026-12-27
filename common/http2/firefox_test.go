@@ -7,36 +7,29 @@ import (
 	"io"
 	"net"
 	"net/http"
-	"net/http/httptest"
 	"slices"
+	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"golang.org/x/net/http2/hpack"
 )
 
+// The frames and the order of headers are those of Firefox 162 on Linux for a POST of a fetch() with cache: "no-store".
 func TestFirefoxFirstFrames(t *testing.T) {
 	client, server := net.Pipe()
 	defer server.Close()
-	tr := &Transport{Browser: Firefox, DialTLSContext: func(context.Context, string, string, *tls.Config) (net.Conn, error) {
-		return client, nil
-	}}
-	done := make(chan struct{})
+	tr := &Transport{Browser: Firefox, DialTLSContext: func(context.Context, string, string, *tls.Config) (net.Conn, error) { return client, nil }}
 	go func() {
-		defer close(done)
-		req, _ := http.NewRequest("POST", "https://example.com/x?y", bytes.NewReader(make([]byte, 10)))
-		for _, k := range []string{"TE", "Priority", "Cookie", "Authorization", "Origin", "Content-Type", "Referer", "Accept-Language", "Accept", "User-Agent", "X-Own"} {
-			req.Header.Set(k, "v")
+		req, _ := http.NewRequest("POST", "https://example.com/x?y", bytes.NewReader(make([]byte, 5)))
+		for _, k := range []string{
+			"Pragma", "Sec-Fetch-Site", "Cookie", "X-Own", "Origin", "User-Agent", "Cache-Control", "Authorization", "Sec-Fetch-Dest",
+			"Accept-Language", "Content-Type", "Referer", "Accept", "Sec-Fetch-Mode",
+		} {
+			req.Header[k] = []string{"v"}
 		}
 		tr.RoundTrip(req)
-	}()
-	defer func() {
-		server.Close()
-		select {
-		case <-done:
-		case <-time.After(5 * time.Second):
-			t.Error("RoundTrip did not return after closing the test peer")
-		}
 	}()
 
 	server.SetDeadline(time.Now().Add(10 * time.Second))
@@ -45,156 +38,171 @@ func TestFirefoxFirstFrames(t *testing.T) {
 	}
 	fr := NewFramer(server, server)
 	fr.ReadMetaHeaders = hpack.NewDecoder(firefoxHeaderTableSize, nil)
-	f, err := fr.ReadFrame()
-	if err != nil {
-		t.Fatal(err)
+	read := func() Frame {
+		f, err := fr.ReadFrame()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return f
 	}
 	var settings []Setting
-	f.(*SettingsFrame).ForeachSetting(func(s Setting) error { settings = append(settings, s); return nil })
+	read().(*SettingsFrame).ForeachSetting(func(s Setting) error { settings = append(settings, s); return nil })
 	if want := []Setting{{1, 65536}, {2, 0}, {4, 131072}, {5, 16384}}; !slices.Equal(settings, want) {
 		t.Error("settings ", settings, ", want ", want)
 	}
-	if f, err = fr.ReadFrame(); err != nil {
-		t.Fatal(err)
+	if f := read().(*WindowUpdateFrame); f.StreamID != 0 || f.Increment != 12517377 {
+		t.Error("connection window ", f)
 	}
-	if wu, ok := f.(*WindowUpdateFrame); !ok || wu.Increment != 12517377 {
-		t.Errorf("connection window update = %v, want increment 12517377", f)
-	}
-	if f, err = fr.ReadFrame(); err != nil {
-		t.Fatal(err)
-	}
-	h := f.(*MetaHeadersFrame)
-	if want := (PriorityParam{Exclusive: false, StreamDep: 0, Weight: firefoxNormalPriorityWeight}); h.Priority != want {
-		t.Error("priority ", h.Priority, ", want ", want)
+	h := read().(*MetaHeadersFrame)
+	if want := (PriorityParam{Weight: 21}); h.StreamID != 3 || h.Priority != want {
+		t.Error("stream ", h.StreamID, " priority ", h.Priority)
 	}
 	var names []string
-	var encoding []string
-	for _, field := range h.Fields {
-		names = append(names, field.Name)
-		if field.Name == "accept-encoding" {
-			encoding = append(encoding, field.Value)
-		}
+	for _, f := range h.Fields {
+		names = append(names, f.Name)
 	}
 	if want := []string{
-		":method", ":path", ":authority", ":scheme", "user-agent", "accept", "accept-language",
-		"accept-encoding", "referer", "content-type", "content-length", "origin", "authorization",
-		"cookie", "priority", "te", "x-own",
+		":method", ":path", ":authority", ":scheme", "user-agent", "accept", "accept-language", "accept-encoding", "referer", "x-own",
+		"content-type", "authorization", "content-length", "origin", "cookie", "sec-fetch-dest", "sec-fetch-mode", "sec-fetch-site",
+		"pragma", "cache-control", "te",
 	}; !slices.Equal(names, want) {
 		t.Error("headers ", names, ", want ", want)
 	}
-	if !slices.Equal(encoding, []string{"gzip"}) {
-		t.Error("accept-encoding ", encoding, ", want [gzip]")
-	}
-	if f, err = fr.ReadFrame(); err != nil {
-		t.Fatal(err)
-	}
-	if wu, ok := f.(*WindowUpdateFrame); !ok || wu.StreamID != 1 || wu.Increment != firefoxConnWindow-firefoxAdvertisedStream {
-		t.Errorf("stream window update = %v, want stream 1 increment %d", f, firefoxConnWindow-firefoxAdvertisedStream)
+	if f := read().(*WindowUpdateFrame); f.StreamID != 3 || f.Increment != 12451840 {
+		t.Error("stream window ", f)
 	}
 }
 
-func TestFirefoxWindowDefaultsAndOverrides(t *testing.T) {
-	conf := configFromTransport(&Transport{Browser: Firefox})
-	if conf.MaxDecoderHeaderTableSize != firefoxHeaderTableSize || conf.MaxEncoderHeaderTableSize != firefoxHeaderTableSize ||
-		conf.MaxReadFrameSize != minMaxFrameSize || conf.MaxUploadBufferPerStream != firefoxConnWindow ||
-		conf.MaxUploadBufferPerConnection != firefoxConnWindow || conf.refundOnArrival {
-		t.Fatalf("unexpected Firefox defaults: %+v", conf)
-	}
-	if got := firefoxSettings(&conf); !slices.Equal(got, []Setting{{1, 65536}, {2, 0}, {4, 131072}, {5, 16384}}) {
-		t.Fatalf("Firefox settings = %v", got)
-	}
-	if got := firefoxStreamWindowUpdate(conf.MaxUploadBufferPerStream); got != 12451840 {
-		t.Fatalf("default stream update = %d, want 12451840", got)
-	}
-
-	// Explicit smaller values are respected. A larger effective stream window
-	// keeps the advertised 128 KiB but is expanded immediately per stream.
-	conf = http2Config{
-		MaxDecoderHeaderTableSize:    8192,
-		MaxEncoderHeaderTableSize:    16384,
-		MaxReadFrameSize:             32768,
-		MaxUploadBufferPerStream:     262144,
-		MaxUploadBufferPerConnection: 8 << 20,
-	}
-	conf.setFirefoxDefaults()
-	if conf.MaxDecoderHeaderTableSize != 8192 || conf.MaxEncoderHeaderTableSize != 16384 || conf.MaxReadFrameSize != 32768 ||
-		conf.MaxUploadBufferPerStream != 262144 || conf.MaxUploadBufferPerConnection != 8<<20 {
-		t.Fatalf("explicit Firefox values overwritten: %+v", conf)
-	}
-	if got := firefoxSettings(&conf); !slices.Equal(got, []Setting{{1, 8192}, {2, 0}, {4, 131072}, {5, 32768}}) {
-		t.Fatalf("custom Firefox settings = %v", got)
-	}
-	if got := firefoxStreamWindowUpdate(conf.MaxUploadBufferPerStream); got != 131072 {
-		t.Fatalf("expanded stream update = %d, want 131072", got)
-	}
-	for effective, want := range map[int32]uint32{65536: 0, 131072: 0, 131073: 1, 262144: 131072} {
-		if got := firefoxStreamWindowUpdate(effective); got != want {
-			t.Errorf("firefoxStreamWindowUpdate(%d) = %d, want %d", effective, got, want)
+func TestFirefoxWindowUpdates(t *testing.T) {
+	f := inflow{hold: firefoxHold(firefoxWindow)}
+	f.init(firefoxWindow)
+	for got := 0; got < firefoxWindow; got += minMaxFrameSize {
+		f.take(minMaxFrameSize)
+		if n := f.add(minMaxFrameSize); n != 0 && n != 4<<20 {
+			t.Fatal("window update of ", n, ", want 4 MiB")
 		}
+	}
+	if f.unsent != 0 {
+		t.Error("not given back: ", f.unsent)
 	}
 }
 
-func TestFirefoxAcceptEncoding(t *testing.T) {
-	for _, vv := range [][]string{nil, {""}} {
-		req, _ := http.NewRequest("GET", "https://example.com/", nil)
-		if vv != nil {
-			req.Header["Accept-Encoding"] = vv
-		}
-		var got []string
-		encodeRequestHeaders(req, true, Firefox, 1<<20, func(name, value string) {
-			if name == "accept-encoding" {
-				got = append(got, value)
-			}
-		})
-		if want := append(slices.Clone(vv), "gzip"); !slices.Equal(got, want) {
-			t.Errorf("accept-encoding %q, want %q", got, want)
-		}
-	}
-}
-
-func TestFirefoxDefaultTE(t *testing.T) {
-	req, _ := http.NewRequest("GET", "https://example.com/", nil)
-	collectTE := func() []string {
-		var got []string
-		encodeRequestHeaders(req, true, Firefox, 1<<20, func(name, value string) {
-			if name == "te" {
-				got = append(got, value)
-			}
-		})
-		return got
-	}
-	if got := collectTE(); !slices.Equal(got, []string{"trailers"}) {
-		t.Errorf("default te %q, want [trailers]", got)
-	}
-	req.Header.Set("TE", "custom")
-	if got := collectTE(); !slices.Equal(got, []string{"custom"}) {
-		t.Errorf("explicit te %q, want [custom]", got)
-	}
-}
-
-func TestFirefoxRoundTrip(t *testing.T) {
-	s := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(r.Body)
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
-			return
-		}
-		w.Write(body)
-	}))
-	s.EnableHTTP2 = true
-	s.StartTLS()
-	defer s.Close()
-	tr := &Transport{Browser: Firefox, TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}
-	defer tr.CloseIdleConnections()
-	payload := bytes.Repeat([]byte("firefox-h2-"), 4096)
-	req, _ := http.NewRequest("POST", s.URL+"/echo", bytes.NewReader(payload))
-	resp, err := tr.RoundTrip(req)
+// firefoxAgainst is a client whose connections all go to serve.
+func firefoxAgainst(t *testing.T, serve func(*Framer)) (*Transport, *atomic.Int32) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
-	got, err := io.ReadAll(resp.Body)
-	if err != nil || !bytes.Equal(got, payload) {
-		t.Fatalf("round trip response: %d bytes, err=%v; want %d matching bytes", len(got), err, len(payload))
+	t.Cleanup(func() { ln.Close() })
+	go func() {
+		for {
+			conn, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer conn.Close()
+				io.ReadFull(conn, make([]byte, len(clientPreface)))
+				fr := NewFramer(conn, conn)
+				fr.WriteSettings(Setting{SettingMaxFrameSize, 1 << 20})
+				serve(fr)
+			}()
+		}
+	}()
+	var dials atomic.Int32
+	tr := &Transport{Browser: Firefox, DialTLSContext: func(context.Context, string, string, *tls.Config) (net.Conn, error) {
+		dials.Add(1)
+		return net.Dial("tcp", ln.Addr().String())
+	}}
+	t.Cleanup(tr.CloseIdleConnections)
+	return tr, &dials
+}
+
+func TestFirefoxInformationalResponse(t *testing.T) {
+	tr, _ := firefoxAgainst(t, func(fr *Framer) {
+		for {
+			f, err := fr.ReadFrame()
+			if err != nil {
+				return
+			}
+			if h, ok := f.(*HeadersFrame); ok {
+				var b bytes.Buffer
+				enc := hpack.NewEncoder(&b)
+				for i, status := range []string{"103", "204"} {
+					b.Reset()
+					enc.WriteField(hpack.HeaderField{Name: ":status", Value: status})
+					fr.WriteHeaders(HeadersFrameParam{StreamID: h.StreamID, BlockFragment: b.Bytes(), EndHeaders: true, EndStream: i == 1})
+				}
+			}
+		}
+	})
+	req, _ := http.NewRequest("GET", "https://example.com/", nil)
+	if resp, err := tr.RoundTrip(req); err != nil || resp.StatusCode != 204 {
+		t.Fatal(resp, err)
+	}
+}
+
+func TestFirefoxFirstStreamIsNotRetriedAfterGoAway(t *testing.T) {
+	tr, dials := firefoxAgainst(t, func(fr *Framer) {
+		for {
+			f, err := fr.ReadFrame()
+			if err != nil {
+				return
+			}
+			if _, ok := f.(*HeadersFrame); ok {
+				fr.WriteGoAway(0, ErrCodeEnhanceYourCalm, nil)
+			}
+		}
+	})
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	req, _ := http.NewRequestWithContext(ctx, "GET", "https://example.com/", nil)
+	if _, err := tr.RoundTrip(req); err == nil || dials.Load() != 1 {
+		t.Fatal(dials.Load(), " dials, ", err)
+	}
+}
+
+func TestFirefoxDataSize(t *testing.T) {
+	for _, length := range []int64{-1, 1 << 20} {
+		sizes := make(chan int, 100)
+		tr, _ := firefoxAgainst(t, func(fr *Framer) {
+			fr.SetMaxReadFrameSize(1 << 20)
+			for {
+				f, err := fr.ReadFrame()
+				if err != nil {
+					return
+				}
+				if d, ok := f.(*DataFrame); ok {
+					sizes <- len(d.Data())
+				}
+			}
+		})
+		req, _ := http.NewRequest("POST", "https://example.com/", io.NopCloser(bytes.NewReader(make([]byte, 1<<20))))
+		req.ContentLength = length
+		go tr.RoundTrip(req)
+		if n := <-sizes; n != firefoxMaxData {
+			t.Errorf("length %d: DATA of %d", length, n)
+		}
+	}
+}
+
+// The first byte has the kind of the literal and the index of the name, as captured from the browsers.
+func TestBrowserPathIsNotIndexed(t *testing.T) {
+	for browser, first := range map[Browser]byte{Chromium: 4, Firefox: 5, Safari: 4} {
+		cc := &ClientConn{t: &Transport{Browser: browser}}
+		cc.henc = hpack.NewEncoder(&cc.hbuf)
+		for _, path := range []string{"/a?b=c", "/&&&&", "/" + strings.Repeat("x", 100), "/" + strings.Repeat("path/", 300)} {
+			for range 2 {
+				cc.hbuf.Reset()
+				cc.writeHeader(":path", path)
+				fields, err := hpack.NewDecoder(4096, nil).DecodeFull(cc.hbuf.Bytes())
+				if err != nil || len(fields) != 1 || fields[0].Name != ":path" || fields[0].Value != path {
+					t.Fatal(browser, fields, err)
+				}
+				if cc.hbuf.Bytes()[0] != first {
+					t.Errorf("browser %d, %s: first byte %#x, want %d", browser, path, cc.hbuf.Bytes()[0], first)
+				}
+			}
+		}
 	}
 }

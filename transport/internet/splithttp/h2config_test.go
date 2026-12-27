@@ -72,7 +72,7 @@ func TestDecodeH2ParamsRejectsInvalidInput(t *testing.T) {
 		{"null", `null`, "expected a JSON object"},
 		{"array", `[]`, "invalid h2Params"},
 		{"scalar", `"chromium"`, "invalid h2Params"},
-		{"unknown browser", `{"h2Browser":"safari"}`, "invalid h2Browser"},
+		{"unknown browser", `{"h2Browser":"opera"}`, "invalid h2Browser"},
 		{"non-string browser", `{"h2Browser":5}`, "expected a string"},
 		{"string flush delay", `{"streamFlushDelayMicros":"250"}`, "expected an integer"},
 		{"too large flush delay", `{"streamFlushDelayMicros":1000001}`, "expected -1 (disabled)"},
@@ -138,7 +138,7 @@ func TestNormalizeH2Params(t *testing.T) {
 	if _, err = NormalizeH2Params(embedded, "golang"); err == nil || !strings.Contains(err.Error(), "conflicts") {
 		t.Fatalf("conflicting browsers error = %v", err)
 	}
-	if _, err = NormalizeH2Params(nil, "safari"); err == nil || !strings.Contains(err.Error(), "invalid h2Browser") {
+	if _, err = NormalizeH2Params(nil, "opera"); err == nil || !strings.Contains(err.Error(), "invalid h2Browser") {
 		t.Fatalf("invalid top-level browser error = %v", err)
 	}
 	if _, err = NormalizeH2Params([]byte(`{"typo":1}`), ""); err == nil || !strings.Contains(err.Error(), "unsupported h2Params field") {
@@ -173,15 +173,17 @@ func TestResolveH2BrowserUnifiedTLSFamily(t *testing.T) {
 		{name: "Chrome explicit golang conflict", mode: "golang", hasTLS: true, tlsFP: "chrome", wantErr: `family Chrome requires h2Browser "chromium"`},
 		{name: "Chrome explicit firefox conflict", mode: "firefox", hasTLS: true, tlsFP: "hellochrome_120", wantErr: `family Chrome requires h2Browser "chromium"`},
 		{name: "Firefox explicit chromium conflict", mode: "chromium", hasTLS: true, tlsFP: "firefox", wantErr: `family Firefox requires h2Browser "firefox"`},
-		{name: "Safari has no matching profile auto fallback", hasTLS: true, tlsFP: "safari", want: http2.Golang},
-		{name: "Safari explicit chromium rejected", mode: "chromium", hasTLS: true, tlsFP: "safari", wantErr: "incompatible"},
-		{name: "Safari explicit firefox rejected", mode: "firefox", hasTLS: true, tlsFP: "safari", wantErr: "incompatible"},
-		{name: "Safari explicit golang rejected", mode: "golang", hasTLS: true, tlsFP: "safari", wantErr: "incompatible"},
+		{name: "Safari auto", hasTLS: true, tlsFP: "safari", want: http2.Safari},
+		{name: "Safari explicit", mode: "safari", hasTLS: true, tlsFP: "hellosafari_16_0", want: http2.Safari},
+		{name: "Safari explicit chromium rejected", mode: "chromium", hasTLS: true, tlsFP: "safari", wantErr: `family Safari requires h2Browser "safari"`},
+		{name: "Safari explicit firefox rejected", mode: "firefox", hasTLS: true, tlsFP: "safari", wantErr: `family Safari requires h2Browser "safari"`},
+		{name: "Safari explicit golang rejected", mode: "golang", hasTLS: true, tlsFP: "safari", wantErr: `family Safari requires h2Browser "safari"`},
 		{name: "iOS explicit rejected", mode: "golang", hasTLS: true, tlsFP: "ios", wantErr: "incompatible"},
 		{name: "REALITY Chrome overrides unused TLS field", mode: "auto", tlsFP: "firefox", realityFP: "chrome", want: http2.Chromium},
 		{name: "REALITY Firefox auto", hasTLS: true, tlsFP: "chrome", realityFP: "firefox", want: http2.Firefox},
 		{name: "REALITY Chrome explicit firefox conflict", mode: "firefox", tlsFP: "firefox", realityFP: "chrome", wantErr: `family Chrome requires h2Browser "chromium"`},
-		{name: "REALITY unsupported explicit rejected", mode: "chromium", realityFP: "safari", wantErr: "incompatible"},
+		{name: "REALITY Safari auto", hasTLS: true, tlsFP: "chrome", realityFP: "safari", want: http2.Safari},
+		{name: "REALITY unsupported explicit rejected", mode: "chromium", realityFP: "ios", wantErr: "incompatible"},
 		{name: "unknown TLS fingerprint uses crypto/tls", hasTLS: true, tlsFP: "not-a-fingerprint", want: http2.Golang},
 		{name: "invalid explicit selector", mode: "unknown", hasTLS: true, tlsFP: "chrome", wantErr: "invalid h2Browser"},
 	}

@@ -21,6 +21,7 @@ const (
 	H2BrowserChromium = "chromium"
 	H2BrowserFirefox  = "firefox"
 	H2BrowserGolang   = "golang"
+	H2BrowserSafari   = "safari"
 
 	h2BrowserField         = "h2Browser"
 	h2MaxBufferedField     = "maxBufferedBytes"
@@ -93,8 +94,10 @@ func NormalizeH2Browser(value string) (string, error) {
 		return H2BrowserFirefox, nil
 	case H2BrowserGolang:
 		return H2BrowserGolang, nil
+	case H2BrowserSafari:
+		return H2BrowserSafari, nil
 	default:
-		return "", fmt.Errorf("invalid h2Browser %q: expected auto, chromium, firefox, or golang", value)
+		return "", fmt.Errorf("invalid h2Browser %q: expected auto, chromium, firefox, safari, or golang", value)
 	}
 }
 
@@ -370,10 +373,14 @@ func fingerprintH2Browser(tlsConfig *tls.Config, realityConfig *reality.Config) 
 	switch fingerprint.Client {
 	case "Golang":
 		return http2.Golang, fingerprint.Client, true
-	case "Chrome", "Edge", "360Browser", "QQBrowser":
+	case "Chrome":
 		return http2.Chromium, fingerprint.Client, true
 	case "Firefox":
 		return http2.Firefox, fingerprint.Client, true
+	case "Safari":
+		return http2.Safari, fingerprint.Client, true
+	case "Edge", "360Browser", "QQBrowser":
+		return http2.Chromium, fingerprint.Client, true
 	default:
 		return http2.Golang, fingerprint.Client, false
 	}
@@ -385,6 +392,8 @@ func h2BrowserOption(browser http2.Browser) string {
 		return H2BrowserChromium
 	case http2.Firefox:
 		return H2BrowserFirefox
+	case http2.Safari:
+		return H2BrowserSafari
 	default:
 		return H2BrowserGolang
 	}
@@ -411,6 +420,8 @@ func ResolveH2Browser(mode string, tlsConfig *tls.Config, realityConfig *reality
 			return http2.Chromium, nil
 		case H2BrowserFirefox:
 			return http2.Firefox, nil
+		case H2BrowserSafari:
+			return http2.Safari, nil
 		default:
 			return http2.Golang, nil
 		}
