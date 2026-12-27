@@ -82,17 +82,27 @@ struct udphdr_min {
 	__u16 check;
 } __attribute__((packed));
 
-/* Key for the per-source SYN token bucket. IPv4 uses addr[0] and leaves
- * addr[1..3] zero; IPv6 fills all four words. Family makes them distinct. */
+/* Key for the per-source, per-destination-port SYN token bucket. IPv4 uses
+ * addr[0] and leaves addr[1..3] zero; IPv6 fills all four words. Family and
+ * dport make buckets from different ports distinct. */
 struct flow_key {
 	__u32 addr[4];
 	__u32 family;
+	__u16 dport;
+	__u16 pad;
 };
 
 struct syn_bucket {
 	__u64 last_ns;
 	__u32 tokens;
 	__u32 pad;
+};
+
+/* Per-destination-port SYN bucket policy. Missing entry or zero rate means
+ * the SYN bucket is disabled for that port. */
+struct syn_limit {
+	__u32 rate;
+	__u32 burst;
 };
 
 /* Value of xdp_cfg[0]. Field order must match loader_linux.go's cfgValue. */
@@ -126,6 +136,13 @@ struct {
 	__type(key, struct flow_key);
 	__type(value, struct syn_bucket);
 } xdp_syn SEC(".maps");
+
+struct {
+	__uint(type, BPF_MAP_TYPE_HASH);
+	__uint(max_entries, 1024);
+	__type(key, __u16);
+	__type(value, struct syn_limit);
+} xdp_syn_limit SEC(".maps");
 
 struct {
 	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
@@ -183,11 +200,8 @@ static __always_inline int invalid_tcp_flags(__u8 flags)
 
 static __always_inline int syn_rate_allow(struct flow_key *key)
 {
-	__u32 zero = 0;
-	struct xdp_cfg *cfg = bpf_map_lookup_elem(&xdp_cfg, &zero);
-	if (!cfg)
-		return 1;
-	if (cfg->syn_rate == 0 || cfg->syn_burst == 0)
+	struct syn_limit *limit = bpf_map_lookup_elem(&xdp_syn_limit, &key->dport);
+	if (!limit || limit->rate == 0 || limit->burst == 0)
 		return 1;
 
 	__u64 now = bpf_ktime_get_ns();
@@ -195,7 +209,7 @@ static __always_inline int syn_rate_allow(struct flow_key *key)
 	if (!bucket) {
 		struct syn_bucket fresh = {};
 		fresh.last_ns = now;
-		fresh.tokens = cfg->syn_burst - 1;
+		fresh.tokens = limit->burst - 1;
 		bpf_map_update_elem(&xdp_syn, key, &fresh, BPF_ANY);
 		return 1;
 	}
@@ -203,19 +217,19 @@ static __always_inline int syn_rate_allow(struct flow_key *key)
 	__u64 elapsed = now - bucket->last_ns;
 	__u64 tokens;
 	if (elapsed >= 1000000000ULL) {
-		tokens = cfg->syn_burst;
+		tokens = limit->burst;
 	} else {
-		tokens = (__u64)bucket->tokens + elapsed * (__u64)cfg->syn_rate / 1000000000ULL;
-		if (tokens > cfg->syn_burst)
-			tokens = cfg->syn_burst;
+		tokens = (__u64)bucket->tokens + elapsed * (__u64)limit->rate / 1000000000ULL;
+		if (tokens > limit->burst)
+			tokens = limit->burst;
 	}
 
-	bucket->last_ns = now;
 	if (tokens == 0) {
 		bucket->tokens = 0;
 		return 0;
 	}
 	bucket->tokens = (__u32)(tokens - 1);
+	bucket->last_ns = now;
 	return 1;
 }
 
@@ -319,6 +333,7 @@ int xdp_filter(struct xdp_md *ctx)
 	__u8 *mask = bpf_map_lookup_elem(&xdp_ports, &dport);
 	if (!mask)
 		return XDP_PASS;
+	key.dport = dport;
 	__u8 port_mask = *mask;
 	bump_stat(STAT_PROTECTED_HIT);
 

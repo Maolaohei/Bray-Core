@@ -38,7 +38,8 @@ func TestEmbeddedBPFObject(t *testing.T) {
 		valueSize uint32
 	}{
 		{"xdp_ports", ebpf.Hash, 1024, 2, 1},
-		{"xdp_syn", ebpf.LRUHash, 65536, 20, 16},
+		{"xdp_syn", ebpf.LRUHash, 65536, 24, 16},
+		{"xdp_syn_limit", ebpf.Hash, 1024, 2, 8},
 		{"xdp_stats", ebpf.PerCPUArray, 8, 4, 8},
 		{"xdp_cfg", ebpf.Array, 1, 4, 16},
 		{"xdp_exempt_v4", ebpf.LPMTrie, 1024, 8, 1},

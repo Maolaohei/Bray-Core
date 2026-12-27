@@ -32,6 +32,11 @@ type cfgValue struct {
 	UDPFilter     uint32
 }
 
+type synLimitValue struct {
+	Rate  uint32
+	Burst uint32
+}
+
 type lpmV4Key struct {
 	PrefixLen uint32
 	Addr      [4]byte
@@ -214,10 +219,11 @@ func Attach(c *Config) (Handle, error) {
 
 	cfgMap := coll.Maps["xdp_cfg"]
 	portMap := coll.Maps["xdp_ports"]
+	synLimitMap := coll.Maps["xdp_syn_limit"]
 	statsMap := coll.Maps["xdp_stats"]
 	ex4 := coll.Maps["xdp_exempt_v4"]
 	ex6 := coll.Maps["xdp_exempt_v6"]
-	if cfgMap == nil || portMap == nil || statsMap == nil || ex4 == nil || ex6 == nil {
+	if cfgMap == nil || portMap == nil || synLimitMap == nil || statsMap == nil || ex4 == nil || ex6 == nil {
 		return cleanup(errors.New("xdp: embedded object is missing required maps"))
 	}
 
@@ -228,12 +234,20 @@ func Attach(c *Config) (Handle, error) {
 		TCPFlagFilter: boolToU32(c.DropInvalidTCPFlagsEnabled()),
 		UDPFilter:     boolToU32(c.UDPFilterEnabled()),
 	}
-	if r := c.SynRateLimit; r != nil {
-		cfg.SynRate = r.PerSecond
-		cfg.SynBurst = r.Burst
-	}
 	if err := cfgMap.Put(&zero, &cfg); err != nil {
 		return cleanup(fmt.Errorf("xdp: write xdp_cfg: %w", err))
+	}
+	if r := c.SynRateLimit; r != nil && r.PerSecond != 0 {
+		limitPorts := r.Ports
+		if len(limitPorts) == 0 {
+			limitPorts = c.AllowedPorts
+		}
+		for _, p := range limitPorts {
+			limit := synLimitValue{Rate: r.PerSecond, Burst: r.Burst}
+			if err := synLimitMap.Put(&p, &limit); err != nil {
+				return cleanup(fmt.Errorf("xdp: put syn limit for port %d: %w", p, err))
+			}
+		}
 	}
 
 	udpSet := make(map[uint16]bool, len(c.UDPPorts))

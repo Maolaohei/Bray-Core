@@ -32,6 +32,8 @@ func TestValidateConfig(t *testing.T) {
 		{"burst without rate", &Config{Enabled: true, Interfaces: []string{"eth0"}, SynRateLimit: &SynRateLimit{Burst: 10}}, true},
 		{"small burst is valid", &Config{Enabled: true, Interfaces: []string{"eth0"}, SynRateLimit: &SynRateLimit{PerSecond: 100, Burst: 10}}, false},
 		{"rate only ok", &Config{Enabled: true, Interfaces: []string{"eth0"}, SynRateLimit: &SynRateLimit{PerSecond: 100}}, false},
+		{"syn limit port must be allowed", &Config{Enabled: true, Interfaces: []string{"eth0"}, AllowedPorts: []uint16{443}, SynRateLimit: &SynRateLimit{PerSecond: 100, Burst: 10, Ports: []uint16{8443}}}, true},
+		{"syn limit per port valid", &Config{Enabled: true, Interfaces: []string{"eth0"}, AllowedPorts: []uint16{443, 8443}, SynRateLimit: &SynRateLimit{PerSecond: 100, Burst: 10, Ports: []uint16{8443}}}, false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

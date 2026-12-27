@@ -10,10 +10,14 @@ import (
 	"strings"
 )
 
-// SynRateLimit is a per-source-IP token bucket for new TCP connections.
+// SynRateLimit is a per-source-IP, per-destination-port token bucket for new
+// TCP connections. Ports filters which destination ports it applies to.
 type SynRateLimit struct {
 	PerSecond uint32 `json:"perSecond"`
 	Burst     uint32 `json:"burst"`
+	// Ports limits the bucket to these destination ports. Empty means all
+	// allowedPorts (the historical behaviour).
+	Ports []uint16 `json:"ports,omitempty"`
 }
 
 // Config is the top-level "xdp" block of the JSON configuration. It is
@@ -31,6 +35,7 @@ type Config struct {
 	// Any other UDP packet to an allowed port is dropped when UDPFilter is on.
 	UDPPorts []uint16 `json:"udpPorts"`
 	// SynRateLimit enables the per-source-IP SYN token bucket when non-nil.
+	// When Ports is empty, it applies to every allowedPort.
 	SynRateLimit *SynRateLimit `json:"synRateLimit"`
 	// DropInvalidTCPFlags drops NULL/Xmas/SYN+FIN/SYN+RST/FIN+RST packets.
 	// It defaults to true and can be turned off with an explicit false.
@@ -118,6 +123,18 @@ func (c *Config) Validate() error {
 	if c.SynRateLimit != nil {
 		if c.SynRateLimit.PerSecond == 0 && c.SynRateLimit.Burst != 0 {
 			return fmt.Errorf("xdp: synRateLimit.perSecond must be > 0 when burst is set")
+		}
+		allowed := make(map[uint16]bool, len(c.AllowedPorts))
+		for _, p := range c.AllowedPorts {
+			allowed[p] = true
+		}
+		for _, p := range c.SynRateLimit.Ports {
+			if p == 0 {
+				return fmt.Errorf("xdp: synRateLimit.ports contains port 0")
+			}
+			if !allowed[p] {
+				return fmt.Errorf("xdp: synRateLimit.ports contains %d which is not in allowedPorts", p)
+			}
 		}
 	}
 	for _, cidr := range c.ExemptCIDRs {

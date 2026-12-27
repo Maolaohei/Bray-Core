@@ -87,7 +87,8 @@ main/run.go                    executeRun(): server.Start() 之前调用 startXD
 | map | 类型 | key → value | max_entries | 说明 |
 |---|---|---|---:|---|
 | `xdp_ports` | HASH | `u16 dport`（host order）→ `u8 mask`（bit0 TCP，bit1 UDP） | 1024 | 受保护端口与协议掩码 |
-| `xdp_syn` | LRU_HASH | `flow_key{__u32 addr[4]; __u32 family}`（20B）→ `{u64 last_ns; u32 tokens; u32 pad}`（16B） | 65536 | 每源 SYN token bucket；LRU 自动淘汰 |
+| `xdp_syn` | LRU_HASH | `flow_key{__u32 addr[4]; __u32 family; __u16 dport; __u16 pad}`（24B）→ `{u64 last_ns; u32 tokens; u32 pad}`（16B） | 65536 | 每源 IP、每目的端口 SYN token bucket；LRU 自动淘汰 |
+| `xdp_syn_limit` | HASH | `u16 dport` → `{u32 rate; u32 burst}`（8B） | 1024 | 每目的端口的 SYN 桶阈值；无条目或 rate=0 表示该端口不限速 |
 | `xdp_stats` | PERCPU_ARRAY | `u32 index` → `u64` | 8 | 0 总包、1 非法 flag 丢弃、2 SYN 限速丢弃、3 UDP 丢弃、4 命中受保护端口；用户态对所有 CPU 求和 |
 | `xdp_cfg` | ARRAY | `u32 0` → `{u32 syn_rate; u32 syn_burst; u32 tcp_flag_filter; u32 udp_filter}` | 1 | 内核程序运行时配置 |
 | `xdp_exempt_v4` | LPM_TRIE（NO_PREALLOC） | `{u32 prefixlen; u32 addr}` → `u8` | 1024 | IPv4 源豁免 |
