@@ -12,6 +12,9 @@ can be tuned without changing the root module's `golang.org/x/net` version
 | `58d5fcd6` (2026-12-20) | #7613 | Extracted the client from the `x/net v0.63.0` HTTP/2 snapshot into `common/http2`; added `h2Params` and ALPN integration; reduced the default unknown-length upload scratch to 8 KiB. |
 | `0d9a2f51` (2026-12-22) | #7674 | Added the Chromium HTTP/2 imitation and made unknown-length DATA scratch 16,375 bytes so one DATA frame plus its header fills a TLS record. `finalmask/` and `xdrive/` from this commit are deliberately not imported. |
 | `9ace5d9c` (2026-12-27) | #7733 | Added the Firefox and Safari HTTP/2 imitations and paired them with the TLS fingerprint and special User-Agent in TLS, REALITY and XHTTP. Replaced the local Firefox approximation. The `finalmask/` and `xdrive/` hunks from this commit are deliberately not imported. |
+| `bc7ab831` (2026-12-30) | #7821 | Imported the common/http2 stalled-request and idle-connection fixes (`client_conn_pool.go`, `transport.go`, `transport_test.go`). |
+| `632c549b` (2026-12-30) | #7824 | Imported the gRPC transport switch to the common/http2 client and net/http server. |
+| `06479763` (partial, 2026-12-30) | #7818 | Imported only the common/http2 general fixes (CONNECT ignores Content-Length, closeErr reporting, MaxWindowUpdate); the MASQUE changes are omitted with the module. |
 
 The import is a source snapshot plus later local edits, not a clean vendor
 drop. When comparing against upstream, diff this directory against the three
