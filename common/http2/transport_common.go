@@ -104,6 +104,9 @@ type Transport struct {
 	// the priority of requests and the order of headers. What is set in HTTP2 still applies.
 	Browser Browser
 
+	// MaxWindowUpdate, if set, gives windows back at least this often, more often than the browser does.
+	MaxWindowUpdate int32
+
 	// MaxBufferedBytes bounds response data held in stream buffers on each
 	// connection when Chromium's refund-on-arrival flow control is active.
 	// The peer's initial connection window is always available; only credit
@@ -401,7 +404,7 @@ func (t *Transport) roundTripViaPool(req *http.Request, opt RoundTripOpt, pool C
 				}
 			}
 		}
-		if err == errClientConnNotEstablished {
+		if errors.Is(err, errClientConnNotEstablished) {
 			// This ClientConn was created recently,
 			// this is the first request to use it,
 			// and the connection is closed and not usable.
