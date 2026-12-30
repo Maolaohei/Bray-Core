@@ -38,6 +38,9 @@ func TestPacketUpHTTP1RequestBufferPool(t *testing.T) {
 				return
 			}
 			received <- body
+			if _, err := serverConn.Write([]byte("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")); err != nil {
+				return
+			}
 		}
 	}()
 

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/xtls/xray-core/common/buf"
 	"github.com/xtls/xray-core/common/crypto"
@@ -72,13 +73,20 @@ func (c *Config) withUserAgent(userAgent string) *Config {
 	return c
 }
 
+var requestHeaderTemplates sync.Map // *Config -> *http.Header
+
 func (c *Config) GetRequestHeader() http.Header {
+	if cached, ok := requestHeaderTemplates.Load(c); ok {
+		return cached.(*http.Header).Clone()
+	}
+
 	header := http.Header{}
 	for k, v := range c.Headers {
 		header.Add(k, v)
 	}
 	utils.TryDefaultHeadersWith(header, "fetch")
-	return header
+	stored, _ := requestHeaderTemplates.LoadOrStore(c, &header)
+	return stored.(*http.Header).Clone()
 }
 
 func (c *Config) GetRequestHeaderWithPayload(payload []byte) http.Header {

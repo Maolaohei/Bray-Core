@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptrace"
+	neturl "net/url"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -52,9 +53,17 @@ type DefaultDialerClient struct {
 	closed          atomic.Bool
 
 	// Raw HTTP/1.1 connections for packet-up.
-	uploadRawPool  *sync.Pool
-	dialUploadConn http2.DialFunc
-	uploadBufPool  sync.Pool // *bytes.Buffer for serialized HTTP/1.1 packet-up requests
+	uploadRawPool      *sync.Pool
+	dialUploadConn     http2.DialFunc
+	uploadBufPool      sync.Pool // *bytes.Buffer for serialized HTTP/1.1 packet-up requests
+	uploadConnsMu      sync.Mutex
+	uploadConns        []*H1Conn
+	cachedPacketURL    string
+	cachedPacketBase   string
+	cachedPacketHost   string
+	cachedPacketPrefix string
+	cachedPacketQuery  string
+	packetTemplate     atomic.Pointer[h1PacketTemplate]
 	// Non-zero enables Chromium-sized framing of stream-up/stream-one uploads.
 	streamUploadChunk int
 	streamFlushDelay  time.Duration
@@ -139,6 +148,39 @@ func (c *DefaultDialerClient) OpenStream(ctx context.Context, url string, sessio
 }
 
 func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessionId string, seqStr string, payload buf.MultiBuffer) error {
+	if data, ok := fastPacketUpPayload(payload); ok &&
+		c.transportConfig.canUsePacketUpH1FastPath() &&
+		isSafePacketPathSegment(sessionId) && isSafePacketPathSegment(seqStr) &&
+		c.dialUploadConn != nil {
+		if base, host, pathPrefix, query, ok := c.packetURLParts(url); ok {
+			reqCtx, _ := xctx.ContextWithParents(context.WithoutCancel(ctx), c.ctx)
+			dialH1 := c.dialUploadConn
+			if t, ok := c.client.Transport.(*http2.ALPNTransport); ok {
+				var err error
+				dialH1, err = t.HTTP1Dialer(reqCtx)
+				if err != nil {
+					c.closed.Store(true)
+					return err
+				}
+			}
+			if dialH1 != nil {
+				requestBuff := c.acquireUploadRequestBuffer()
+				defer c.releaseUploadRequestBuffer(requestBuff)
+				reqURI := pathPrefix + sessionId + "/" + seqStr
+				if query != "" {
+					reqURI += "?" + query
+				}
+				tmpl := c.packetTemplate.Load()
+				if tmpl == nil {
+					tmpl = c.transportConfig.getPacketUpH1Template()
+					c.packetTemplate.Store(tmpl)
+				}
+				c.transportConfig.writePacketUpH1Request(requestBuff, tmpl, c.transportConfig.GetNormalizedUplinkHTTPMethod(), base, reqURI, host, data)
+				return c.writeH1UploadRequest(reqCtx, dialH1, requestBuff)
+			}
+		}
+	}
+
 	method := c.transportConfig.GetNormalizedUplinkHTTPMethod()
 	reqCtx, cancelReq := xctx.ContextWithParents(context.WithoutCancel(ctx), c.ctx)
 	req, err := http.NewRequestWithContext(reqCtx, method, url, nil)
@@ -182,55 +224,129 @@ func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessio
 		defer c.releaseUploadRequestBuffer(requestBuff)
 		requestBuff.Grow(512 + int(req.ContentLength))
 		common.Must(req.Write(requestBuff))
+		return c.writeH1UploadRequest(reqCtx, dialH1, requestBuff)
+	}
+	return nil
+}
 
-		var uploadConn any
-		var h1UploadConn *H1Conn
+func (c *DefaultDialerClient) writeH1UploadRequest(reqCtx context.Context, dialH1 http2.DialFunc, requestBuff *bytes.Buffer) error {
+	var h1UploadConn *H1Conn
 
-		for {
-			uploadConn = c.uploadRawPool.Get()
-			newConnection := uploadConn == nil
-			if newConnection {
-				newConn, err := dialH1(reqCtx)
-				if err != nil {
-					return err
-				}
-				h1UploadConn = NewH1Conn(newConn)
-				uploadConn = h1UploadConn
-			} else {
-				h1UploadConn = uploadConn.(*H1Conn)
-
-				// TODO: Replace 0 here with a config value later
-				// Or add some other condition for optimization purposes
-				if h1UploadConn.UnreadedResponsesCount > 0 {
-					resp, err := http.ReadResponse(h1UploadConn.RespBufReader, req)
-					if err != nil {
-						c.closed.Store(true)
-						return fmt.Errorf("error while reading response: %w", err)
-					}
-					io.Copy(io.Discard, resp.Body)
-					defer resp.Body.Close()
-					if resp.StatusCode != 200 {
-						return &packetHTTPStatusError{code: resp.StatusCode}
-					}
-				}
-			}
-
-			_, err := h1UploadConn.Write(requestBuff.Bytes())
-			// if the write failed, we try another connection from
-			// the pool, until the write on a new connection fails.
-			// failed writes to a pooled connection are normal when
-			// the connection has been closed in the meantime.
-			if err == nil {
-				break
-			} else if newConnection {
+	for {
+		h1UploadConn = c.takeUploadConn()
+		newConnection := h1UploadConn == nil
+		if newConnection {
+			newConn, err := dialH1(reqCtx)
+			if err != nil {
 				return err
+			}
+			h1UploadConn = NewH1Conn(newConn)
+		} else if h1UploadConn.UnreadedResponsesCount > 0 {
+			statusCode, err := readH1Response(h1UploadConn.RespBufReader)
+			if err != nil {
+				c.closed.Store(true)
+				return fmt.Errorf("error while reading response: %w", err)
+			}
+			h1UploadConn.UnreadedResponsesCount--
+			if statusCode != 200 {
+				return &packetHTTPStatusError{code: statusCode}
 			}
 		}
 
-		c.uploadRawPool.Put(uploadConn)
+		_, err := h1UploadConn.Write(requestBuff.Bytes())
+		// If the write failed, try another connection from the pool until
+		// the write on a new connection fails. Failed writes to a pooled
+		// connection are normal when it has been closed in the meantime.
+		if err == nil {
+			h1UploadConn.UnreadedResponsesCount++
+			c.putUploadConn(h1UploadConn)
+			return nil
+		} else if newConnection {
+			return err
+		}
+		h1UploadConn.Close()
 	}
+}
 
-	return nil
+func fastPacketUpPayload(payload buf.MultiBuffer) ([]byte, bool) {
+	if len(payload) != 1 || !payload[0].IsUnmanaged() {
+		return nil, false
+	}
+	return payload[0].Bytes(), true
+}
+
+func isSafePacketPathSegment(s string) bool {
+	if s == "" {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_' || c == '.' || c == '~' {
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+func (c *DefaultDialerClient) packetURLParts(rawURL string) (base, host, pathPrefix, query string, ok bool) {
+	c.uploadConnsMu.Lock()
+	if c.cachedPacketURL == rawURL {
+		base, host, pathPrefix, query = c.cachedPacketBase, c.cachedPacketHost, c.cachedPacketPrefix, c.cachedPacketQuery
+		c.uploadConnsMu.Unlock()
+		return base, host, pathPrefix, query, true
+	}
+	c.uploadConnsMu.Unlock()
+
+	u, err := neturl.Parse(rawURL)
+	if err != nil || u.Host == "" {
+		return "", "", "", "", false
+	}
+	base = u.Scheme + "://" + u.Host + u.EscapedPath()
+	pathPrefix = u.EscapedPath()
+	if pathPrefix == "" {
+		pathPrefix = "/"
+	}
+	if pathPrefix[len(pathPrefix)-1] != '/' {
+		pathPrefix += "/"
+	}
+	query = u.RawQuery
+
+	c.uploadConnsMu.Lock()
+	if c.cachedPacketURL != rawURL {
+		c.cachedPacketURL = rawURL
+		c.cachedPacketBase = base
+		c.cachedPacketHost = u.Host
+		c.cachedPacketPrefix = pathPrefix
+		c.cachedPacketQuery = query
+	}
+	base, host, pathPrefix, query = c.cachedPacketBase, c.cachedPacketHost, c.cachedPacketPrefix, c.cachedPacketQuery
+	c.uploadConnsMu.Unlock()
+	return base, host, pathPrefix, query, true
+}
+
+func (c *DefaultDialerClient) takeUploadConn() *H1Conn {
+	c.uploadConnsMu.Lock()
+	defer c.uploadConnsMu.Unlock()
+	n := len(c.uploadConns)
+	if n == 0 {
+		return nil
+	}
+	conn := c.uploadConns[n-1]
+	c.uploadConns[n-1] = nil
+	c.uploadConns = c.uploadConns[:n-1]
+	return conn
+}
+
+func (c *DefaultDialerClient) putUploadConn(conn *H1Conn) {
+	c.uploadConnsMu.Lock()
+	if len(c.uploadConns) < 16 {
+		c.uploadConns = append(c.uploadConns, conn)
+		c.uploadConnsMu.Unlock()
+		return
+	}
+	c.uploadConnsMu.Unlock()
+	_ = conn.Close()
 }
 
 // maxPooledUploadRequestBuffer avoids retaining unusually large packet

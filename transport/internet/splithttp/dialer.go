@@ -628,14 +628,6 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 					break
 				}
 
-				wroteRequest := done.New()
-
-				ctx := httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
-					WroteRequest: func(httptrace.WroteRequestInfo) {
-						wroteRequest.Close()
-					},
-				})
-
 				seqStr := strconv.FormatInt(seq, 10)
 				seq += 1
 				payload := make([]byte, chunk.Len())
@@ -660,18 +652,33 @@ func (d *dialer) Dial(ctx context.Context, dest net.Destination) (stat.Connectio
 					}
 				}
 
-				go func(hClient DialerClient) {
-					err := postPacketWithRetry(hClient, ctx, requestURL.String(), sessionId, seqStr, payload)
-					wroteRequest.Close()
-					if err != nil {
+				if _, ok := dynamicHTTPClient.(*DefaultDialerClient); ok {
+					// The direct dialer is already asynchronous at the socket
+					// level: its completed write means the request bytes were
+					// handed to the upload connection. There is no reason to
+					// start a goroutine and wait for a trace callback just to
+					// call the next synchronous PostPacket.
+					if err := postPacketWithRetry(dynamicHTTPClient, ctx, requestURL.String(), sessionId, seqStr, payload); err != nil {
 						errors.LogInfoInner(ctx, err, "failed to send upload")
 						uploadPipeReader.Interrupt()
 						doSplit.Store(false)
 					}
-				}(dynamicHTTPClient)
-
-				if _, ok := dynamicHTTPClient.(*DefaultDialerClient); ok {
-					<-wroteRequest.Wait()
+				} else {
+					wroteRequest := done.New()
+					traceCtx := httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
+						WroteRequest: func(httptrace.WroteRequestInfo) {
+							wroteRequest.Close()
+						},
+					})
+					go func(hClient DialerClient) {
+						err := postPacketWithRetry(hClient, traceCtx, requestURL.String(), sessionId, seqStr, payload)
+						wroteRequest.Close()
+						if err != nil {
+							errors.LogInfoInner(ctx, err, "failed to send upload")
+							uploadPipeReader.Interrupt()
+							doSplit.Store(false)
+						}
+					}(dynamicHTTPClient)
 				}
 			}
 		}
