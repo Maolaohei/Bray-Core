@@ -123,6 +123,22 @@ func (m *XmuxManager) removeXmuxClient(ctx context.Context, i int) {
 }
 
 func (m *XmuxManager) getXmuxClient(ctx context.Context, create bool) *XmuxClient {
+	// Fast path for the overwhelmingly common one-client pool. It avoids the
+	// rotating-cursor arithmetic and the outer loop while preserving every
+	// admission condition from the general path.
+	if n := len(m.xmuxClients); n == 1 && (m.connections == 0 || n >= int(m.connections)) {
+		xmuxClient := m.xmuxClients[0]
+		if (m.concurrency <= 0 || xmuxClient.Running.Load() < m.concurrency) &&
+			xmuxClient.leftUsage != 0 && xmuxClient.LeftRequests.Load() > 0 &&
+			(xmuxClient.UnreusableAt == (time.Time{}) || !time.Now().After(xmuxClient.UnreusableAt)) &&
+			!xmuxClient.XmuxConn.IsClosed() {
+			if xmuxClient.leftUsage > 0 {
+				xmuxClient.leftUsage -= 1
+			}
+			return xmuxClient
+		}
+	}
+
 outer:
 	for {
 		n := len(m.xmuxClients)
@@ -142,7 +158,10 @@ outer:
 		// Probe from a rotating cursor instead of validating every client on
 		// every acquisition. A healthy pool answers in O(1); an unhealthy
 		// client is removed lazily and the search resumes at the new slice.
-		start := m.next % n
+		start := m.next
+		if start >= n {
+			start = 0
+		}
 		for i := 0; i < n; i++ {
 			idx := start + i
 			if idx >= n {
