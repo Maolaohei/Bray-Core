@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"sync/atomic"
 
 	"golang.org/x/net/http2/hpack"
 )
@@ -23,6 +24,136 @@ const charsetBase62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstu
 const avgHuffmanBytesPerCharBase62 = 0.8
 
 const validationTolerance = 2
+
+// repeatXMax is backed by one static string so repeat-x padding never allocates.
+const repeatXMax = 4096
+
+const repeatXAll = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" +
+	"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+
+var defaultPaddingRing = newPaddingRing(defaultXPaddingBytes.From, defaultXPaddingBytes.To)
+
+type paddingRing struct {
+	values []int32
+	cursor atomic.Uint64
+}
+
+// newPaddingRing shuffles the supported lengths once, so the common default
+// range yields uniform, unpredictable padding lengths without a crypto/rand
+// syscall on every request.
+func newPaddingRing(from, to int32) *paddingRing {
+	if to <= from || to-from > repeatXMax {
+		return nil
+	}
+	n := int(to - from)
+	values := make([]int32, n)
+	for i := range values {
+		values[i] = from + int32(i)
+	}
+	for i := len(values) - 1; i > 0; i-- {
+		var b [4]byte
+		if _, err := rand.Read(b[:]); err != nil {
+			return nil
+		}
+		j := int(uint32(b[0])|uint32(b[1])<<8|uint32(b[2])<<16|uint32(b[3])<<24) % (i + 1)
+		values[i], values[j] = values[j], values[i]
+	}
+	return &paddingRing{values: values}
+}
+
+func (r *paddingRing) next() (int32, bool) {
+	if r == nil {
+		return 0, false
+	}
+	idx := r.cursor.Add(1) - 1
+	return r.values[idx%uint64(len(r.values))], true
+}
+
+func (c *Config) fastPaddingLength() (int32, bool) {
+	if c.XPaddingBytes != nil || c.XPaddingObfsMode || !isRepeatX(PaddingMethod(c.XPaddingMethod)) {
+		return 0, false
+	}
+	return defaultPaddingRing.next()
+}
+
+func isRepeatX(method PaddingMethod) bool {
+	return method == "" || method == PaddingMethodRepeatX
+}
+
+// fastRefererURL builds the query-in-header Referer value without url.Parse.
+// It preserves the original semantics of replacing RawQuery with x_padding.
+func fastRefererURL(rawURL, key, padding string) (string, bool) {
+	if strings.ContainsAny(rawURL, "#%") {
+		return "", false
+	}
+	base := rawURL
+	if i := strings.IndexByte(base, '?'); i >= 0 {
+		base = base[:i]
+	}
+	return base + "?" + key + "=" + padding, true
+}
 
 type XPaddingPlacement struct {
 	Placement string
@@ -133,14 +264,23 @@ func GeneratePadding(method PaddingMethod, length int) string {
 
 	switch method {
 	case PaddingMethodRepeatX:
+		if length > 0 && length <= repeatXMax {
+			return repeatXAll[:length]
+		}
 		return strings.Repeat("X", length)
 	case PaddingMethodTokenish:
 		paddingValue := GenerateTokenishPaddingBase62(length)
 		if paddingValue == "" {
+			if length > 0 && length <= repeatXMax {
+				return repeatXAll[:length]
+			}
 			return strings.Repeat("X", length)
 		}
 		return paddingValue
 	default:
+		if length > 0 && length <= repeatXMax {
+			return repeatXAll[:length]
+		}
 		return strings.Repeat("X", length)
 	}
 }
@@ -197,6 +337,14 @@ func (c *Config) ApplyXPaddingToHeader(h http.Header, config XPaddingConfig) {
 	case PlacementHeader:
 		h.Set(p.Header, paddingValue)
 	case PlacementQueryInHeader:
+		// The common path appends repeat-x padding to a plain URL with no
+		// fragment or percent-escapes; avoid url.Parse + url.Values + String.
+		if isRepeatX(config.Method) {
+			if referer, ok := fastRefererURL(p.RawURL, p.Key, paddingValue); ok {
+				h.Set(p.Header, referer)
+				return
+			}
+		}
 		u, err := url.Parse(p.RawURL)
 		if err != nil || u == nil {
 			return
@@ -256,12 +404,18 @@ func (c *Config) ExtractXPaddingFromRequest(req *http.Request, obfsMode bool) (s
 		referrer := req.Header.Get("Referer")
 
 		if referrer != "" {
+			if value, ok := fastXPaddingFromRaw(referrer); ok {
+				return value, PlacementQueryInHeader + "=Referer, key=x_padding"
+			}
 			if referrerURL, err := url.Parse(referrer); err == nil {
 				paddingValue := referrerURL.Query().Get("x_padding")
 				paddingPlacement := PlacementQueryInHeader + "=Referer, key=x_padding"
 				return paddingValue, paddingPlacement
 			}
 		} else {
+			if value, ok := fastXPaddingFromRaw(req.URL.RawQuery); ok {
+				return value, PlacementQuery + ", key=x_padding"
+			}
 			paddingValue := req.URL.Query().Get("x_padding")
 			return paddingValue, PlacementQuery + ", key=x_padding"
 		}
@@ -301,6 +455,30 @@ func (c *Config) ExtractXPaddingFromRequest(req *http.Request, obfsMode bool) (s
 	}
 
 	return "", ""
+}
+
+// fastXPaddingFromRaw extracts an unescaped x_padding value from a raw query
+// string without allocating url.Values. Any percent-encoding or '+' falls back
+// to url.Query().Get for exact decoding semantics.
+func fastXPaddingFromRaw(raw string) (string, bool) {
+	const key = "x_padding="
+	for {
+		i := strings.Index(raw, key)
+		if i < 0 {
+			return "", false
+		}
+		if i == 0 || raw[i-1] == '&' || raw[i-1] == '?' {
+			value := raw[i+len(key):]
+			if end := strings.IndexByte(value, '&'); end >= 0 {
+				value = value[:end]
+			}
+			if strings.IndexByte(value, '%') >= 0 || strings.IndexByte(value, '+') >= 0 {
+				return "", false
+			}
+			return value, true
+		}
+		raw = raw[i+1:]
+	}
 }
 
 func (c *Config) IsPaddingValid(paddingValue string, from, to int32, method PaddingMethod) bool {

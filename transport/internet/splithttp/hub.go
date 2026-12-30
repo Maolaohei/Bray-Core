@@ -7,7 +7,9 @@ import (
 	gotls "crypto/tls"
 	"encoding/base64"
 	"io"
+	stdnet "net"
 	"net/http"
+	"net/netip"
 	"runtime"
 	"slices"
 	"strconv"
@@ -114,7 +116,11 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 	}
 
 	h.config.WriteResponseHeader(writer, request.Method, request.Header)
-	length := int(h.config.GetNormalizedXPaddingBytes().rand())
+	padLen, ok := h.config.fastPaddingLength()
+	if !ok {
+		padLen = h.config.GetNormalizedXPaddingBytes().rand()
+	}
+	length := int(padLen)
 	config := XPaddingConfig{Length: length}
 
 	if h.config.XPaddingObfsMode {
@@ -166,21 +172,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		return
 	}
 
-	var remoteAddr net.Addr
-	var err error
-	remoteAddr, err = net.ResolveTCPAddr("tcp", request.RemoteAddr)
-	if err != nil {
-		remoteAddr = &net.TCPAddr{
-			IP:   []byte{0, 0, 0, 0},
-			Port: 0,
-		}
-	}
-	if request.ProtoMajor == 3 {
-		remoteAddr = &net.UDPAddr{
-			IP:   remoteAddr.(*net.TCPAddr).IP,
-			Port: remoteAddr.(*net.TCPAddr).Port,
-		}
-	}
+	remoteAddr := parseRemoteAddr(request.RemoteAddr, request.ProtoMajor)
 	var trustedXFF []string
 	if h.socketSettings != nil {
 		trustedXFF = h.socketSettings.TrustedXForwardedFor
@@ -193,6 +185,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 	}
 	scMaxEachPostBytes := int(h.ln.config.GetNormalizedScMaxEachPostBytes().To)
 	isUplinkRequest := false
+	var err error
 
 	switch request.Method {
 	case "GET":
@@ -328,14 +321,15 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 			return
 		}
 
-		seq, err := strconv.ParseUint(seqStr, 10, 64)
+		var seq uint64
+		seq, err = strconv.ParseUint(seqStr, 10, 64)
 		if err != nil {
 			errors.LogInfoInner(h.ln.ctx, err, "failed to upload (ParseUint)")
 			writer.WriteHeader(http.StatusInternalServerError)
 			return
 		}
 
-		err = currentSession.uploadQueue.Push(Packet{
+		err := currentSession.uploadQueue.Push(Packet{
 			Payload: payload,
 			Seq:     seq,
 		})
@@ -413,6 +407,28 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		errors.LogInfo(h.ln.ctx, "unsupported method: ", request.Method)
 		writer.WriteHeader(http.StatusMethodNotAllowed)
 	}
+}
+
+// parseRemoteAddr avoids net.ResolveTCPAddr's string splitting and DNS path
+// for the usual numeric host:port in request.RemoteAddr.
+func parseRemoteAddr(raw string, protoMajor int) net.Addr {
+	if ap, err := netip.ParseAddrPort(raw); err == nil {
+		if protoMajor == 3 {
+			return stdnet.UDPAddrFromAddrPort(ap)
+		}
+		return stdnet.TCPAddrFromAddrPort(ap)
+	}
+	tcpAddr, err := stdnet.ResolveTCPAddr("tcp", raw)
+	if err != nil {
+		if protoMajor == 3 {
+			return &net.UDPAddr{IP: stdnet.IPv4zero, Port: 0}
+		}
+		return &net.TCPAddr{IP: stdnet.IPv4zero, Port: 0}
+	}
+	if protoMajor == 3 {
+		return &net.UDPAddr{IP: tcpAddr.IP, Port: tcpAddr.Port}
+	}
+	return tcpAddr
 }
 
 type httpServerConn struct {

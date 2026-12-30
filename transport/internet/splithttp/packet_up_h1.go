@@ -104,7 +104,11 @@ func (c *Config) getPacketUpH1Template() *h1PacketTemplate {
 // absolute request URL before session/seq path segments are appended; reqURI is
 // the escaped request target (path + query) sent on the request line.
 func (c *Config) writePacketUpH1Request(dst *bytes.Buffer, tmpl *h1PacketTemplate, method, baseURL, reqURI, host string, payload []byte) {
-	paddingLen := int(c.GetNormalizedXPaddingBytes().rand())
+	padLen, ok := c.fastPaddingLength()
+	if !ok {
+		padLen = c.GetNormalizedXPaddingBytes().rand()
+	}
+	paddingLen := int(padLen)
 	dst.Grow(len(method) + len(reqURI) + len(host) + len(tmpl.beforeReferer) + len(tmpl.afterReferer) + len(payload) + paddingLen + 160)
 
 	dst.WriteString(method)

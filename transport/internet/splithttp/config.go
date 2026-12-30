@@ -327,7 +327,11 @@ func (c *Config) FillStreamRequest(request *http.Request, sessionId string, seqS
 // an explicitly configured Content-Type is preserved for every profile.
 func (c *Config) fillStreamRequest(request *http.Request, sessionId string, seqStr string, browser http2.Browser) {
 	request.Header = c.GetRequestHeader()
-	length := int(c.GetNormalizedXPaddingBytes().rand())
+	padLen, ok := c.fastPaddingLength()
+	if !ok {
+		padLen = c.GetNormalizedXPaddingBytes().rand()
+	}
+	length := int(padLen)
 	config := XPaddingConfig{Length: length}
 
 	if c.XPaddingObfsMode {
@@ -392,7 +396,11 @@ func (c *Config) FillPacketRequest(request *http.Request, sessionId string, seqS
 		}
 	}
 
-	length := int(c.GetNormalizedXPaddingBytes().rand())
+	padLen, ok := c.fastPaddingLength()
+	if !ok {
+		padLen = c.GetNormalizedXPaddingBytes().rand()
+	}
+	length := int(padLen)
 	config := XPaddingConfig{Length: length}
 
 	if c.XPaddingObfsMode {

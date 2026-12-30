@@ -23,6 +23,18 @@ import (
 	"github.com/xtls/xray-core/common/signal/done"
 )
 
+// streamHeaderCache holds immutable http.Header maps indexed by repeat-x
+// padding length for a stable (Config, URL, profile) stream request. Padding
+// lengths come from a shuffled ring, so every entry is still unpredictable.
+type streamHeaderCache struct {
+	url     string
+	grpc    bool
+	base    [2]atomic.Pointer[http.Header] // [0]=download, [1]=upload
+	entries [2][]atomic.Pointer[http.Header]
+}
+
+var streamHeaderCacheSize = int(defaultXPaddingBytes.To)
+
 // interface to abstract between use of browser dialer, vs net/http
 type DialerClient interface {
 	IsClosed() bool
@@ -64,6 +76,7 @@ type DefaultDialerClient struct {
 	cachedPacketPrefix string
 	cachedPacketQuery  string
 	packetTemplate     atomic.Pointer[h1PacketTemplate]
+	streamHeaders      atomic.Pointer[streamHeaderCache]
 	// Non-zero enables Chromium-sized framing of stream-up/stream-one uploads.
 	streamUploadChunk int
 	streamFlushDelay  time.Duration
@@ -73,6 +86,64 @@ type DefaultDialerClient struct {
 
 func (c *DefaultDialerClient) IsClosed() bool {
 	return c.closed.Load()
+}
+
+func (c *DefaultDialerClient) canUseStreamHeaderFastPath() bool {
+	cfg := c.transportConfig
+	return len(cfg.Headers) == 0 &&
+		!cfg.XPaddingObfsMode &&
+		isRepeatX(PaddingMethod(cfg.XPaddingMethod)) &&
+		(cfg.XPaddingBytes == nil || cfg.XPaddingBytes.To == 0) &&
+		c.client.Jar == nil
+}
+
+func (c *DefaultDialerClient) getStreamHeader(rawURL string, hasBody bool, padLen int32) *http.Header {
+	cache := c.streamHeaders.Load()
+	if cache == nil || cache.url != rawURL {
+		cache = &streamHeaderCache{
+			url:  rawURL,
+			grpc: c.browser == http2.Golang && !c.transportConfig.NoGRPCHeader,
+		}
+		cache.entries[0] = make([]atomic.Pointer[http.Header], streamHeaderCacheSize)
+		cache.entries[1] = make([]atomic.Pointer[http.Header], streamHeaderCacheSize)
+		c.streamHeaders.Store(cache)
+	}
+	slot := 0
+	if hasBody {
+		slot = 1
+	}
+	if hdr := cache.entries[slot][padLen].Load(); hdr != nil {
+		return hdr
+	}
+	base := cache.base[slot].Load()
+	if base == nil {
+		h := c.transportConfig.GetRequestHeader()
+		if hasBody && cache.grpc && h.Get("Content-Type") == "" {
+			h.Set("Content-Type", "application/grpc")
+		}
+		cache.base[slot].Store(&h)
+		base = &h
+	}
+	hdr := base.Clone()
+	if referer, ok := fastRefererURL(rawURL, "x_padding", repeatXAll[:padLen]); !ok {
+		return nil
+	} else {
+		hdr.Set("Referer", referer)
+	}
+	cache.entries[slot][padLen].Store(&hdr)
+	return &hdr
+}
+
+func (c *DefaultDialerClient) fillStreamRequestHeader(req *http.Request, rawURL, sessionId string, hasBody bool) {
+	if sessionId == "" && c.canUseStreamHeaderFastPath() {
+		if padLen, ok := c.transportConfig.fastPaddingLength(); ok {
+			if hdr := c.getStreamHeader(rawURL, hasBody, padLen); hdr != nil {
+				req.Header = *hdr
+				return
+			}
+		}
+	}
+	c.transportConfig.fillStreamRequest(req, sessionId, "", c.browser)
 }
 
 func (c *DefaultDialerClient) OpenStream(ctx context.Context, url string, sessionId string, body io.Reader, uploadOnly bool) (wrc io.ReadCloser, remoteAddr, localAddr net.Addr, err error) {
@@ -99,7 +170,7 @@ func (c *DefaultDialerClient) OpenStream(ctx context.Context, url string, sessio
 		errors.LogInfoInner(ctx, err, "failed to create HTTP request for "+url)
 		return nil, nil, nil, err
 	}
-	c.transportConfig.fillStreamRequest(req, sessionId, "", c.browser)
+	c.fillStreamRequestHeader(req, url, sessionId, body != nil)
 
 	waitReadCloser := &WaitReadCloser{wait: done.New(), cancel: cancelReq}
 	wrc = waitReadCloser
