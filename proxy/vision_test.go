@@ -75,7 +75,7 @@ func TestVisionWriterSwitchesOnBackToBackRecords(t *testing.T) {
 		state.IsTLS, state.IsTLS12orAbove, state.EnableXtls = true, true, true
 
 		padded, raw := &recordWriter{}, &recordConn{}
-		w := NewVisionWriter(padded, state, true, context.Background(), raw, nil, nil)
+		w := NewVisionWriter(padded, state, true, context.Background(), raw, nil)
 		for i, j := 0, 0; i < len(c.stream); j++ {
 			n := 65536
 			if j < len(c.batches) {
@@ -149,7 +149,7 @@ func TestVisionWriterSwitchesAfterRecordHeaderIsSplit(t *testing.T) {
 		state.NumberOfPacketToFilter = 0
 		state.IsTLS, state.IsTLS12orAbove, state.EnableXtls = true, true, true
 		padded, raw := &recordWriter{}, &recordConn{}
-		w := NewVisionWriter(padded, state, true, context.Background(), raw, nil, nil)
+		w := NewVisionWriter(padded, state, true, context.Background(), raw, nil)
 		for i, j := 0, 0; i < len(stream); j++ {
 			n := 65536
 			if j < len(cuts) {
@@ -191,7 +191,7 @@ func TestVisionWriterFlushesBufferedHeaderBeforeDirectCopy(t *testing.T) {
 	if _, err := buffered.Write([]byte(header)); err != nil {
 		t.Fatal(err)
 	}
-	w := NewVisionWriter(buffered, state, true, context.Background(), raw, nil, nil)
+	w := NewVisionWriter(buffered, state, true, context.Background(), raw, nil)
 	stream := tlsRecord(0x14, 1)
 	stream = append(stream, tlsRecord(0x17, 53)...)
 	stream = append(stream, tlsRecord(0x17, 100)...)

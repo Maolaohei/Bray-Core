@@ -48,9 +48,9 @@ func TestDialRetryStopsAtNonexistentDomain(t *testing.T) {
 				if err := h.Init(&Config{}, nil); err != nil {
 					t.Fatal(err)
 				}
-				ctx := session.ContextWithOutbounds(context.Background(), []*session.Outbound{{
+				ctx := session.ContextWithOutbound(context.Background(), &session.Outbound{
 					Target: net.TCPDestination(net.DomainAddress("nx.invalid"), 443),
-				}})
+				})
 				link := &buf.Link{Reader: buf.NewReader(bytes.NewReader(nil)), Writer: buf.Discard}
 				err := h.Process(ctx, link)
 				if err == nil || !strings.Contains(err.Error(), test.err.Error()) {
