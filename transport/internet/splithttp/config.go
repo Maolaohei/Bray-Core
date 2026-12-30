@@ -5,9 +5,11 @@ import (
 	"io"
 	"math/rand/v2"
 	"net/http"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
+	"weak"
 
 	"github.com/xtls/xray-core/common/buf"
 	"github.com/xtls/xray-core/common/crypto"
@@ -73,10 +75,13 @@ func (c *Config) withUserAgent(userAgent string) *Config {
 	return c
 }
 
-var requestHeaderTemplates sync.Map // *Config -> *http.Header
+// requestHeaderTemplates uses weak Config keys so short-lived cloned Configs
+// (e.g. withUserAgent during HTTP client creation) never pin templates forever.
+var requestHeaderTemplates sync.Map // weak.Pointer[Config] -> *http.Header
 
 func (c *Config) GetRequestHeader() http.Header {
-	if cached, ok := requestHeaderTemplates.Load(c); ok {
+	key := weak.Make(c)
+	if cached, ok := requestHeaderTemplates.Load(key); ok {
 		return cached.(*http.Header).Clone()
 	}
 
@@ -85,7 +90,12 @@ func (c *Config) GetRequestHeader() http.Header {
 		header.Add(k, v)
 	}
 	utils.TryDefaultHeadersWith(header, "fetch")
-	stored, _ := requestHeaderTemplates.LoadOrStore(c, &header)
+	stored, loaded := requestHeaderTemplates.LoadOrStore(key, &header)
+	if !loaded {
+		runtime.AddCleanup(c, func(k weak.Pointer[Config]) {
+			requestHeaderTemplates.Delete(k)
+		}, key)
+	}
 	return stored.(*http.Header).Clone()
 }
 

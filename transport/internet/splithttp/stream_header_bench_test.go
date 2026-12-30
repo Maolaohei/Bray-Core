@@ -50,7 +50,7 @@ func BenchmarkXHTTPStreamHeaderTemplate(b *testing.B) {
 		b.Fatal("no fast padding")
 	}
 	client.getStreamHeader(rawURL, true, padLen)
-	entries := client.streamHeaders.Load().entries[1]
+	entries := &client.streamHeaders.Load().entries[1]
 
 	b.Run("rebuild", func(b *testing.B) {
 		b.ReportAllocs()
@@ -62,7 +62,7 @@ func BenchmarkXHTTPStreamHeaderTemplate(b *testing.B) {
 	b.Run("cached", func(b *testing.B) {
 		b.ReportAllocs()
 		for i := 0; i < b.N; i++ {
-			xhttpStreamHeaderSink = entries[padLen].Load()
+			xhttpStreamHeaderSink = entries[int(padLen)&(streamHeaderCacheSlots-1)].Load()
 		}
 	})
 	b.Run("cached_lookup", func(b *testing.B) {

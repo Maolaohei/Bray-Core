@@ -178,7 +178,10 @@ func TestStreamHeaderFastPathConcurrent(t *testing.T) {
 					return
 				}
 				hdr := client.getStreamHeader(rawURL, true, padLen)
-				if hdr == nil || hdr.Get("Referer") != rawURL+"?x_padding="+repeatXAll[:padLen] {
+				idx := int(padLen) & (streamHeaderCacheSlots - 1)
+				slotPadLen := int32(defaultXPaddingBytes.From) +
+					int32(idx)*(int32(defaultXPaddingBytes.To)-int32(defaultXPaddingBytes.From))/streamHeaderCacheSlots
+				if hdr == nil || hdr.Get("Referer") != rawURL+"?x_padding="+repeatXAll[:slotPadLen] {
 					t.Errorf("bad header for padLen %d", padLen)
 					return
 				}

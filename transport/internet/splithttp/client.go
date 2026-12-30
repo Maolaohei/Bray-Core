@@ -23,17 +23,20 @@ import (
 	"github.com/xtls/xray-core/common/signal/done"
 )
 
-// streamHeaderCache holds immutable http.Header maps indexed by repeat-x
-// padding length for a stable (Config, URL, profile) stream request. Padding
-// lengths come from a shuffled ring, so every entry is still unpredictable.
+// streamHeaderCache holds a bounded set of immutable http.Header maps for a
+// stable (Config, URL, profile) stream request. Each slot uses its own repeat-x
+// padding length in [From, To), selected by the shuffled padding ring's index;
+// this keeps per-client memory bounded even when xmux creates many clients.
+const streamHeaderCacheSlots = 64
+
 type streamHeaderCache struct {
 	url     string
 	grpc    bool
 	base    [2]atomic.Pointer[http.Header] // [0]=download, [1]=upload
-	entries [2][]atomic.Pointer[http.Header]
+	entries [2][streamHeaderCacheSlots]atomic.Pointer[http.Header]
 }
 
-var streamHeaderCacheSize = int(defaultXPaddingBytes.To)
+var streamHeaderCacheSize = streamHeaderCacheSlots
 
 // interface to abstract between use of browser dialer, vs net/http
 type DialerClient interface {
@@ -104,33 +107,34 @@ func (c *DefaultDialerClient) getStreamHeader(rawURL string, hasBody bool, padLe
 			url:  rawURL,
 			grpc: c.browser == http2.Golang && !c.transportConfig.NoGRPCHeader,
 		}
-		cache.entries[0] = make([]atomic.Pointer[http.Header], streamHeaderCacheSize)
-		cache.entries[1] = make([]atomic.Pointer[http.Header], streamHeaderCacheSize)
 		c.streamHeaders.Store(cache)
 	}
-	slot := 0
+	profile := 0
 	if hasBody {
-		slot = 1
+		profile = 1
 	}
-	if hdr := cache.entries[slot][padLen].Load(); hdr != nil {
+	idx := int(padLen) & (streamHeaderCacheSlots - 1)
+	if hdr := cache.entries[profile][idx].Load(); hdr != nil {
 		return hdr
 	}
-	base := cache.base[slot].Load()
+	base := cache.base[profile].Load()
 	if base == nil {
 		h := c.transportConfig.GetRequestHeader()
 		if hasBody && cache.grpc && h.Get("Content-Type") == "" {
 			h.Set("Content-Type", "application/grpc")
 		}
-		cache.base[slot].Store(&h)
+		cache.base[profile].Store(&h)
 		base = &h
 	}
 	hdr := base.Clone()
-	if referer, ok := fastRefererURL(rawURL, "x_padding", repeatXAll[:padLen]); !ok {
+	slotPadLen := int32(defaultXPaddingBytes.From) +
+		int32(idx)*(int32(defaultXPaddingBytes.To)-int32(defaultXPaddingBytes.From))/streamHeaderCacheSlots
+	if referer, ok := fastRefererURL(rawURL, "x_padding", repeatXAll[:slotPadLen]); !ok {
 		return nil
 	} else {
 		hdr.Set("Referer", referer)
 	}
-	cache.entries[slot][padLen].Store(&hdr)
+	cache.entries[profile][idx].Store(&hdr)
 	return &hdr
 }
 
@@ -224,7 +228,8 @@ func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessio
 		isSafePacketPathSegment(sessionId) && isSafePacketPathSegment(seqStr) &&
 		c.dialUploadConn != nil {
 		if base, host, pathPrefix, query, ok := c.packetURLParts(url); ok {
-			reqCtx, _ := xctx.ContextWithParents(context.WithoutCancel(ctx), c.ctx)
+			reqCtx, cancelReq := xctx.ContextWithParents(context.WithoutCancel(ctx), c.ctx)
+			defer cancelReq()
 			dialH1 := c.dialUploadConn
 			if t, ok := c.client.Transport.(*http2.ALPNTransport); ok {
 				var err error
@@ -254,6 +259,7 @@ func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessio
 
 	method := c.transportConfig.GetNormalizedUplinkHTTPMethod()
 	reqCtx, cancelReq := xctx.ContextWithParents(context.WithoutCancel(ctx), c.ctx)
+	defer cancelReq()
 	req, err := http.NewRequestWithContext(reqCtx, method, url, nil)
 	if err != nil {
 		cancelReq()
@@ -272,7 +278,6 @@ func (c *DefaultDialerClient) PostPacket(ctx context.Context, url string, sessio
 	}
 
 	if dialH1 == nil {
-		defer cancelReq()
 		resp, err := c.client.Do(req)
 		if err != nil {
 			c.closed.Store(true)
@@ -410,8 +415,12 @@ func (c *DefaultDialerClient) takeUploadConn() *H1Conn {
 }
 
 func (c *DefaultDialerClient) putUploadConn(conn *H1Conn) {
+	if c.closed.Load() {
+		_ = conn.Close()
+		return
+	}
 	c.uploadConnsMu.Lock()
-	if len(c.uploadConns) < 16 {
+	if !c.closed.Load() && len(c.uploadConns) < 16 {
 		c.uploadConns = append(c.uploadConns, conn)
 		c.uploadConnsMu.Unlock()
 		return
@@ -441,6 +450,7 @@ func (c *DefaultDialerClient) releaseUploadRequestBuffer(requestBuff *bytes.Buff
 }
 
 func (c *DefaultDialerClient) Close() error {
+	c.closed.Store(true)
 	if c.cancel != nil {
 		c.cancel()
 	}
@@ -448,6 +458,16 @@ func (c *DefaultDialerClient) Close() error {
 	transport := c.client.Transport
 	if h3Transport, ok := transport.(*http3.Transport); ok {
 		h3Transport.Close()
+	}
+	c.streamHeaders.Store(nil)
+	c.uploadConnsMu.Lock()
+	conns := c.uploadConns
+	c.uploadConns = nil
+	c.uploadConnsMu.Unlock()
+	for _, conn := range conns {
+		if conn != nil {
+			_ = conn.Close()
+		}
 	}
 	return nil
 }

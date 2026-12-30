@@ -3,9 +3,11 @@ package splithttp
 import (
 	"bytes"
 	"net/textproto"
+	"runtime"
 	"sort"
 	"strings"
 	"sync"
+	"weak"
 )
 
 // h1PacketTemplate holds the immutable, wire-formatted static headers for the
@@ -20,7 +22,7 @@ type h1PacketTemplate struct {
 
 const h1XPaddingChunk = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 
-var packetUpH1Templates sync.Map // *Config -> *h1PacketTemplate
+var packetUpH1Templates sync.Map // weak.Pointer[Config] -> *h1PacketTemplate
 
 // canUsePacketUpH1FastPath reports whether PostPacket can serialize the request
 // directly into the reusable upload buffer without changing a single header or
@@ -63,7 +65,8 @@ func (c *Config) canUsePacketUpH1FastPath() bool {
 }
 
 func (c *Config) getPacketUpH1Template() *h1PacketTemplate {
-	if cached, ok := packetUpH1Templates.Load(c); ok {
+	key := weak.Make(c)
+	if cached, ok := packetUpH1Templates.Load(key); ok {
 		return cached.(*h1PacketTemplate)
 	}
 	header := c.GetRequestHeader()
@@ -96,7 +99,12 @@ func (c *Config) getPacketUpH1Template() *h1PacketTemplate {
 	}
 	tmpl.beforeReferer = before.Bytes()
 	tmpl.afterReferer = after.Bytes()
-	stored, _ := packetUpH1Templates.LoadOrStore(c, tmpl)
+	stored, loaded := packetUpH1Templates.LoadOrStore(key, tmpl)
+	if !loaded {
+		runtime.AddCleanup(c, func(k weak.Pointer[Config]) {
+			packetUpH1Templates.Delete(k)
+		}, key)
+	}
 	return stored.(*h1PacketTemplate)
 }
 
