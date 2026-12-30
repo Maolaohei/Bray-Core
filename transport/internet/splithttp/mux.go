@@ -3,7 +3,6 @@ package splithttp
 import (
 	"context"
 	"math"
-	mrand "math/rand/v2"
 	"sync/atomic"
 	"time"
 
@@ -46,6 +45,7 @@ type XmuxManager struct {
 	connections int32
 	newConnFunc func() XmuxConn
 	xmuxClients []*XmuxClient
+	next        int
 }
 
 func NewXmuxManager(xmuxConfig XmuxConfig, newConnFunc func() XmuxConn) *XmuxManager {
@@ -98,61 +98,75 @@ func (m *XmuxManager) GetExistingXmuxClient(ctx context.Context) *XmuxClient {
 	return m.getXmuxClient(ctx, false)
 }
 
+func (m *XmuxManager) isXmuxClientUsable(xmuxClient *XmuxClient) bool {
+	if xmuxClient.leftUsage == 0 || xmuxClient.LeftRequests.Load() <= 0 {
+		return false
+	}
+	if xmuxClient.UnreusableAt != (time.Time{}) && time.Now().After(xmuxClient.UnreusableAt) {
+		return false
+	}
+	return !xmuxClient.XmuxConn.IsClosed()
+}
+
+func (m *XmuxManager) removeXmuxClient(ctx context.Context, i int) {
+	xmuxClient := m.xmuxClients[i]
+	errors.LogDebug(ctx, "XMUX: removing xmuxClient, IsClosed() = ", xmuxClient.XmuxConn.IsClosed(),
+		", Running = ", xmuxClient.Running.Load(),
+		", leftUsage = ", xmuxClient.leftUsage,
+		", LeftRequests = ", xmuxClient.LeftRequests.Load(),
+		", UnreusableAt = ", xmuxClient.UnreusableAt)
+	xmuxClient.NotUsed.Store(true)
+	xmuxClient.maybeClose()
+	copy(m.xmuxClients[i:], m.xmuxClients[i+1:])
+	m.xmuxClients[len(m.xmuxClients)-1] = nil
+	m.xmuxClients = m.xmuxClients[:len(m.xmuxClients)-1]
+}
+
 func (m *XmuxManager) getXmuxClient(ctx context.Context, create bool) *XmuxClient {
-	for i := 0; i < len(m.xmuxClients); {
-		xmuxClient := m.xmuxClients[i]
-		if xmuxClient.XmuxConn.IsClosed() ||
-			xmuxClient.leftUsage == 0 ||
-			xmuxClient.LeftRequests.Load() <= 0 ||
-			(xmuxClient.UnreusableAt != time.Time{} && time.Now().After(xmuxClient.UnreusableAt)) {
-			errors.LogDebug(ctx, "XMUX: removing xmuxClient, IsClosed() = ", xmuxClient.XmuxConn.IsClosed(),
-				", Running = ", xmuxClient.Running.Load(),
-				", leftUsage = ", xmuxClient.leftUsage,
-				", LeftRequests = ", xmuxClient.LeftRequests.Load(),
-				", UnreusableAt = ", xmuxClient.UnreusableAt)
-			xmuxClient.NotUsed.Store(true)
-			xmuxClient.maybeClose()
-			m.xmuxClients = append(m.xmuxClients[:i], m.xmuxClients[i+1:]...)
-		} else {
-			i++
-		}
-	}
-
-	if len(m.xmuxClients) == 0 {
-		if !create {
-			return nil
-		}
-		errors.LogDebug(ctx, "XMUX: creating xmuxClient because xmuxClients is empty")
-		return m.newXmuxClient()
-	}
-
-	if create && m.connections > 0 && len(m.xmuxClients) < int(m.connections) {
-		errors.LogDebug(ctx, "XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = ", len(m.xmuxClients))
-		return m.newXmuxClient()
-	}
-
-	xmuxClients := make([]*XmuxClient, 0)
-	if m.concurrency > 0 {
-		for _, xmuxClient := range m.xmuxClients {
-			if xmuxClient.Running.Load() < m.concurrency {
-				xmuxClients = append(xmuxClients, xmuxClient)
+outer:
+	for {
+		n := len(m.xmuxClients)
+		if n == 0 {
+			if !create {
+				return nil
 			}
+			errors.LogDebug(ctx, "XMUX: creating xmuxClient because xmuxClients is empty")
+			return m.newXmuxClient()
 		}
-	} else {
-		xmuxClients = m.xmuxClients
-	}
 
-	if len(xmuxClients) == 0 {
+		if create && m.connections > 0 && n < int(m.connections) {
+			errors.LogDebug(ctx, "XMUX: creating xmuxClient because maxConnections was not hit, xmuxClients = ", n)
+			return m.newXmuxClient()
+		}
+
+		// Probe from a rotating cursor instead of validating every client on
+		// every acquisition. A healthy pool answers in O(1); an unhealthy
+		// client is removed lazily and the search resumes at the new slice.
+		start := m.next % n
+		for i := 0; i < n; i++ {
+			idx := start + i
+			if idx >= n {
+				idx -= n
+			}
+			xmuxClient := m.xmuxClients[idx]
+			if !m.isXmuxClientUsable(xmuxClient) {
+				m.removeXmuxClient(ctx, idx)
+				continue outer
+			}
+			if m.concurrency > 0 && xmuxClient.Running.Load() >= m.concurrency {
+				continue
+			}
+			m.next = idx + 1
+			if xmuxClient.leftUsage > 0 {
+				xmuxClient.leftUsage -= 1
+			}
+			return xmuxClient
+		}
+
 		if !create {
 			return nil
 		}
-		errors.LogDebug(ctx, "XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = ", len(m.xmuxClients))
+		errors.LogDebug(ctx, "XMUX: creating xmuxClient because maxConcurrency was hit, xmuxClients = ", n)
 		return m.newXmuxClient()
 	}
-
-	xmuxClient := xmuxClients[mrand.IntN(len(xmuxClients))]
-	if xmuxClient.leftUsage > 0 {
-		xmuxClient.leftUsage -= 1
-	}
-	return xmuxClient
 }
